@@ -18,6 +18,10 @@ class UserManager(DjangoUserManager["User"]):
             msg = "The given email must be set"
             raise ValueError(msg)
         email = self.normalize_email(email)
+        if "role" not in extra_fields and "role_id" not in extra_fields:
+            from .models import Role  # noqa: PLC0415
+
+            extra_fields["role"] = Role.get(extra_fields.pop("role_code", "INTERN"))
         user = self.model(email=email, **extra_fields)
         user.password = make_password(password)
         user.save(using=self._db)
@@ -31,6 +35,7 @@ class UserManager(DjangoUserManager["User"]):
     def create_superuser(self, email: str, password: str | None = None, **extra_fields):  # type: ignore[override]
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
+        extra_fields.setdefault("role_code", "COMPANY_MANAGER")
 
         if extra_fields.get("is_staff") is not True:
             msg = "Superuser must have is_staff=True."
@@ -40,7 +45,3 @@ class UserManager(DjangoUserManager["User"]):
             raise ValueError(msg)
 
         return self._create_user(email, password, **extra_fields)
-
-
-
-

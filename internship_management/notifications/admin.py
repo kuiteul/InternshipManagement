@@ -23,10 +23,10 @@ class NotificationAdmin(admin.ModelAdmin):
     search_fields = (
         "title",
         "message",
-        "intern__name",
-        "intern__user__email",
-        "supervisor__name",
-        "supervisor__user__email",
+        "intern__last_name",
+        "intern__email",
+        "supervisor__last_name",
+        "supervisor__email",
     )
 
     readonly_fields = (

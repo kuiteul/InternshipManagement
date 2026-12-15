@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from internship_management.users.models import Intern, Supervisor, User
+from internship_management.users.models import User
 from utils.email import EmailUtil
 
 from .forms import InvitationAccountSetupForm, InvitationForm
@@ -20,7 +20,7 @@ from .models import Invitation
 
 
 def _is_admin(user):
-    return user.is_authenticated and (user.is_superuser or user.role == "ADMIN")
+    return user.is_authenticated and user.has_access("user.invite")
 
 
 def admin_required(view):
@@ -53,13 +53,13 @@ def _decorate(invitation):
 def _invitation_context(invitation):
     return {
         "invitation": _decorate(invitation),
-        "role_label": invitation.get_role_display(),
+        "role_label": invitation.role.name,
     }
 
 
 @admin_required
 def invitation_list(request):
-    invitations = [_decorate(item) for item in Invitation.objects.select_related("invited_by")]
+    invitations = [_decorate(item) for item in Invitation.objects.select_related("invited_by", "role")]
     return render(request, "invitation/invitation_list.html", {"invitations": invitations})
 
 
@@ -78,7 +78,7 @@ def invitation_create(request):
         sent = EmailUtil.send_invitation(
             email=invitation.email,
             name=invitation.email,
-            role=invitation.get_role_display(),
+            role=invitation.role.name,
             invitation_link=link,
             expiration=invitation_expiration(invitation),
         )
@@ -125,7 +125,7 @@ def invitation_resend(request, invitation_id):
     sent = EmailUtil.send_invitation(
         email=invitation.email,
         name=invitation.email,
-        role=invitation.get_role_display(),
+        role=invitation.role.name,
         invitation_link=link,
         expiration=invitation_expiration(invitation),
     )
@@ -190,14 +190,11 @@ def invitation_setup(request, token):
                 user = User.objects.create_user(
                     email=invitation.email,
                     password=form.cleaned_data["password1"],
-                    name=form.cleaned_data["name"],
+                    first_name=form.cleaned_data["first_name"],
+                    last_name=form.cleaned_data["last_name"],
                     role=invitation.role,
                     is_active=True,
                 )
-                if invitation.role == "INTERN":
-                    Intern.objects.create(user=user, name=form.cleaned_data["name"])
-                else:
-                    Supervisor.objects.create(user=user, name=form.cleaned_data["name"])
                 invitation.status = "ACCEPTED"
                 invitation.accepted_at = timezone.now()
                 invitation.save(update_fields=["status", "accepted_at", "updated_at"])

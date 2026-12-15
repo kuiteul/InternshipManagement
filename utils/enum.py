@@ -2,15 +2,22 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 
-class UserRole(models.TextChoices):
-    ADMIN = "ADMIN", _("Admin")
-    SUPERVISOR = "SUPERVISOR", _("Supervisor")
+class RoleCode(models.TextChoices):
+    """The four standard roles of OWMP (FR-005). One role per user."""
+
+    COMPANY_MANAGER = "COMPANY_MANAGER", _("Company manager")
+    DEPARTMENT_MANAGER = "DEPARTMENT_MANAGER", _("Department manager")
+    EMPLOYEE = "EMPLOYEE", _("Employee")
     INTERN = "INTERN", _("Intern")
 
 
-class InvitationRole(models.TextChoices):
-    INTERN = "INTERN", _("Intern")
-    SUPERVISOR = "SUPERVISOR", _("Supervisor")
+class PermissionModule(models.TextChoices):
+    ACCOUNTS = "accounts", _("Accounts")
+    DEPARTMENTS = "departments", _("Departments")
+    PROJECTS = "projects", _("Projects")
+    TASKS = "tasks", _("Tasks")
+    REPORTS = "reports", _("Reports")
+    TRAINING = "training", _("Training")
 
 
 class InvitationStatus(models.TextChoices):

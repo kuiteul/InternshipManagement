@@ -19,7 +19,7 @@ class AssignmentSubmission(BaseModel):
     )
 
     intern = models.ForeignKey(
-        "users.Intern",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="assignment_submissions",
         verbose_name=_("intern"),
@@ -57,7 +57,7 @@ class AssignmentSubmission(BaseModel):
     )
 
     validated_by = models.ForeignKey(
-        "users.Supervisor",
+        "users.User",
         on_delete=models.SET_NULL,
         related_name="validated_submissions",
         verbose_name=_("validated by"),
@@ -82,7 +82,7 @@ class AssignmentSubmission(BaseModel):
 
 class DailyReport(BaseModel):
     intern = models.ForeignKey(
-        "users.Intern",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="daily_reports",
         verbose_name=_("intern"),
@@ -121,7 +121,7 @@ class DailyReport(BaseModel):
     )
 
     reviewed_by = models.ForeignKey(
-        "users.Supervisor",
+        "users.User",
         on_delete=models.SET_NULL,
         related_name="reviewed_daily_reports",
         verbose_name=_("reviewed by"),
@@ -152,7 +152,7 @@ class DailyReport(BaseModel):
 
 class Feedback(BaseModel):
     supervisor = models.ForeignKey(
-        "users.Supervisor",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="feedback_given",
         verbose_name=_("supervisor"),
@@ -213,7 +213,7 @@ class Feedback(BaseModel):
 class Progress(BaseModel):
 
     intern = models.ForeignKey(
-        "users.Intern",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="progress_records",
         verbose_name=_("intern"),

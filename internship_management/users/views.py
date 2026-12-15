@@ -11,9 +11,8 @@ from django.views.generic import DetailView
 from django.views.generic import RedirectView
 from django.views.generic import UpdateView
 from django.contrib.auth import authenticate
-from django.core.exceptions import PermissionDenied
 from django.contrib.auth import login, logout
-from django.db import connection
+from django.db.models import Q
 
 from .forms import LoginForm
 from .forms import SignupForm
@@ -24,7 +23,7 @@ from django.shortcuts import render, redirect
 from django.core.mail import send_mail
 from django.contrib import messages
 from .forms import OTPForm
-from .models import Intern, OTP, User
+from .models import OTP, User
 from internship_management.attendance.models import Attendance
 from internship_management.notifications.models import Notification
 from internship_management.organization.models import Group
@@ -36,7 +35,7 @@ from internship_management.submission.models import AssignmentSubmission
 from internship_management.submission.models import DailyReport
 from internship_management.submission.models import Progress
 from internship_management.training.models import Assignment
-from utils.enum import UserRole
+from utils.enum import RoleCode
 
 
 if TYPE_CHECKING:
@@ -54,7 +53,7 @@ user_detail_view = UserDetailView.as_view()
 
 class UserUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     model = User
-    fields = ["name"]
+    fields = ["first_name", "last_name", "phone_number", "job_title"]
     success_message = _("Information successfully updated")
 
     def get_success_url(self) -> str:
@@ -83,69 +82,56 @@ def notifications_view(request):
     if not request.user.is_authenticated:
         return redirect("users:login")
 
-    role = UserRole.ADMIN if request.user.is_superuser else (request.user.role or UserRole.INTERN)
-    if role == "INTERN":
-        notifications = Notification.objects.filter(intern__user=request.user)
-    elif role == "SUPERVISOR":
-        notifications = Notification.objects.filter(supervisor__user=request.user)
-    else:
-        notifications = Notification.objects.none()
-    return render(request, "dashboard/notifications.html", {"notifications": notifications, "unread_notifications": notifications.filter(is_read=False).count(), "role": role})
+    space = dashboard_space(request.user)
+    notifications = Notification.objects.filter(
+        Q(intern=request.user) | Q(supervisor=request.user),
+    )
+    return render(
+        request,
+        "dashboard/notifications.html",
+        {
+            "notifications": notifications,
+            "unread_notifications": notifications.filter(is_read=False).count(),
+            "role": space,
+            "role_label": request.user.role.name,
+        },
+    )
 
 
-def _dashboard_schema_ready():
-    """Return whether the domain tables have the fields used by the dashboard."""
-    required_tables = {
-        "attendance_attendance": "is_deleted",
-        "organization_group": "is_deleted",
-        "submission_progress": "is_deleted",
-        "training_assignment": "is_deleted",
-        "notifications_notification": "is_deleted",
-    }
-    table_names = set(connection.introspection.table_names())
-    if not required_tables.keys() <= table_names:
-        return False
+# Which dashboard each standard role sees. Department managers and employees
+# share the supervision space until their own OWMP dashboards are built.
+DASHBOARD_SPACES = {
+    RoleCode.COMPANY_MANAGER: "ADMIN",
+    RoleCode.DEPARTMENT_MANAGER: "SUPERVISOR",
+    RoleCode.EMPLOYEE: "SUPERVISOR",
+    RoleCode.INTERN: "INTERN",
+}
 
-    with connection.cursor() as cursor:
-        descriptions = {
-            table: {
-                column.name
-                for column in connection.introspection.get_table_description(cursor, table)
-            }
-            for table in required_tables
-        }
-    return all(descriptions[table] >= {column} for table, column in required_tables.items())
+
+def dashboard_space(user) -> str:
+    if user.is_superuser:
+        return "ADMIN"
+    return DASHBOARD_SPACES[user.role.code]
 
 
 def dashboard(request):
     if not request.user.is_authenticated:
         return redirect("users:login")
 
-    # Superusers are administrators. Existing accounts created before the role
-    # field was populated may have an empty value; give those accounts the
-    # model's least-privileged default while still rejecting unknown roles.
-    role = UserRole.ADMIN if request.user.is_superuser else (request.user.role or UserRole.INTERN)
-    if role not in UserRole.values:
-        raise PermissionDenied("Your account does not have a valid platform role.")
+    role = dashboard_space(request.user)
 
     context = {
         "user": request.user,
         "role": role,
+        "role_label": request.user.role.name,
         "notifications": [],
     }
 
-    # Keep the existing dashboard available while the separately pending domain
-    # migrations are repaired. The phone migration and authentication do not
-    # depend on those tables, and rendering an empty role dashboard is safer
-    # than allowing a missing domain column to turn login into a 500 response.
     dashboard_template = {
         "ADMIN": "dashboard/admin/page/index.html",
         "SUPERVISOR": "dashboard/supervisor/page/index.html",
         "INTERN": "dashboard/intern/page/index.html",
     }[role]
-
-    if not _dashboard_schema_ready():
-        return render(request, dashboard_template, context)
 
     if role == "ADMIN":
         total_attendance = Attendance.objects.count()
@@ -154,8 +140,8 @@ def dashboard(request):
         context.update(
             {
                 "stats": [
-                    {"label": "Total interns", "value": User.objects.filter(role="INTERN").count(), "tone": "blue"},
-                    {"label": "Supervisors", "value": User.objects.filter(role="SUPERVISOR").count(), "tone": "green"},
+                    {"label": "Total interns", "value": User.objects.filter(role__code=RoleCode.INTERN).count(), "tone": "blue"},
+                    {"label": "Employees", "value": User.objects.filter(role__code=RoleCode.EMPLOYEE).count(), "tone": "green"},
                     {"label": "Active groups", "value": Group.objects.filter(enrollments__is_active=True).distinct().count(), "tone": "navy"},
                     {"label": "Departments", "value": Speciality.objects.count(), "tone": "bright"},
                 ],
@@ -168,9 +154,9 @@ def dashboard(request):
             },
         )
     elif role == "SUPERVISOR":
-        supervisor = getattr(request.user, "supervisor_profile", None)
-        supervisions = Supervision.objects.filter(supervisor=supervisor, is_active=True) if supervisor else Supervision.objects.none()
-        enrollments = InternEnrollment.objects.filter(group__supervisions__in=supervisions, is_active=True).select_related("intern__user", "group")
+        supervisor = request.user
+        supervisions = Supervision.objects.filter(supervisor=supervisor, is_active=True)
+        enrollments = InternEnrollment.objects.filter(group__supervisions__in=supervisions, is_active=True).select_related("intern", "group")
         intern_ids = enrollments.values_list("intern_id", flat=True)
         total_attendance = Attendance.objects.filter(enrollment__in=enrollments).count()
         present_attendance = Attendance.objects.filter(enrollment__in=enrollments, status="PRESENT").count()
@@ -185,14 +171,14 @@ def dashboard(request):
                 "assigned_interns": enrollments[:8],
                 "active_groups": supervisions.select_related("group__speciality"),
                 "pending_reviews": AssignmentSubmission.objects.filter(intern_id__in=intern_ids, status="SUBMITTED").select_related("intern", "assignment").order_by("-submitted_at")[:5],
-                "unread_notifications": Notification.objects.filter(supervisor=supervisor, is_read=False).count() if supervisor else 0,
+                "unread_notifications": Notification.objects.filter(supervisor=supervisor, is_read=False).count(),
             },
         )
     else:
-        intern = getattr(request.user, "intern_profile", None)
-        enrollments = InternEnrollment.objects.filter(intern=intern, is_active=True).select_related("group__speciality") if intern else InternEnrollment.objects.none()
+        intern = request.user
+        enrollments = InternEnrollment.objects.filter(intern=intern, is_active=True).select_related("group__speciality")
         assignments = Assignment.objects.filter(module__training_program__group__enrollments__in=enrollments, status="PUBLISHED").distinct()
-        submissions = AssignmentSubmission.objects.filter(intern=intern) if intern else AssignmentSubmission.objects.none()
+        submissions = AssignmentSubmission.objects.filter(intern=intern)
         total_assignments = assignments.count()
         validated_assignments = submissions.filter(status="VALIDATED").count()
         attendance = Attendance.objects.filter(enrollment__in=enrollments)
@@ -206,9 +192,9 @@ def dashboard(request):
                     {"label": _("Submitted"), "value": submissions.filter(status__in=["SUBMITTED", "VALIDATED"]).count(), "tone": "navy", "icon": "report"},
                 ],
                 "enrollments": enrollments,
-                "recent_reports": DailyReport.objects.filter(intern=intern).order_by("-report_date")[:5] if intern else DailyReport.objects.none(),
+                "recent_reports": DailyReport.objects.filter(intern=intern).order_by("-report_date")[:5],
                 "recent_submissions": submissions.select_related("assignment").order_by("-updated_at")[:5],
-                "unread_notifications": Notification.objects.filter(intern=intern, is_read=False).count() if intern else 0,
+                "unread_notifications": Notification.objects.filter(intern=intern, is_read=False).count(),
             },
         )
     return render(
@@ -225,7 +211,6 @@ def signup(request):
             user = form.save(commit=False)
             user.is_active = False
             user.save()
-            Intern.objects.create(user=user, name=user.name)
 
             code = OTP.generate_code()
 
@@ -251,7 +236,7 @@ def signup(request):
                     "Please contact an administrator or retry after email is configured.",
                 )
 
-            request.session["otp_user_id"] = user.id
+            request.session["otp_user_id"] = str(user.id)
 
             return redirect("users:otp")
 

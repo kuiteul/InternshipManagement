@@ -7,8 +7,13 @@ from django.utils.translation import gettext_lazy as _
 
 from .forms import UserAdminChangeForm
 from .forms import UserAdminCreationForm
-from .models import Intern, OTP, Supervisor, User
-
+from .models import OTP
+from .models import Delegation
+from .models import DelegationPermission
+from .models import Permission
+from .models import Role
+from .models import RolePermission
+from .models import User
 
 if settings.DJANGO_ADMIN_FORCE_ALLAUTH:
     if "allauth.account" in settings.INSTALLED_APPS:
@@ -32,99 +37,22 @@ class UserAdmin(auth_admin.UserAdmin):
     add_form = UserAdminCreationForm
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        (_("Personal info"), {"fields": ("name",)}),
+        (
+            _("Personal info"),
+            {"fields": ("first_name", "last_name", "phone_number", "job_title")},
+        ),
         (_("Account role"), {"fields": ("role",)}),
         (
-            _("Permissions"),
-            {
-                "fields": (
-                    "is_active",
-                    "is_staff",
-                    "is_superuser",
-                    "groups",
-                    "user_permissions",
-                ),
-            },
+            _("Platform access"),
+            {"fields": ("is_active", "deactivated_at", "is_staff", "is_superuser")},
         ),
         (_("Important dates"), {"fields": ("last_login", "date_joined")}),
     )
-    list_display = ["email", "name", "role", "is_superuser"]
+    list_display = ["email", "first_name", "last_name", "role", "is_active"]
     list_filter = ["role", "is_active", "is_staff"]
-    search_fields = ["name"]
-    ordering = ["id"]
-    add_fieldsets = (
-        (
-            None,
-            {
-                "classes": ("wide",),
-                "fields": ("email", "password1", "password2"),
-            },
-        ),
-    )
-
-
-
-
-
-class UserAdmin(auth_admin.UserAdmin):
-    form = UserAdminChangeForm
-    add_form = UserAdminCreationForm
-
-    fieldsets = (
-        (None, {"fields": ("email", "password")}),
-        (
-            "Personal information",
-            {
-                "fields": (
-                    "name",
-                    "role",
-                )
-            },
-        ),
-        (
-            "Permissions",
-            {
-                "fields": (
-                    "is_active",
-                    "is_staff",
-                    "is_superuser",
-                    "groups",
-                    "user_permissions",
-                )
-            },
-        ),
-        (
-            "Important dates",
-            {
-                "fields": (
-                    "last_login",
-                    "date_joined",
-                )
-            },
-        ),
-    )
-
-    list_display = (
-        "email",
-        "name",
-        "role",
-        "is_active",
-        "is_staff",
-    )
-
-    list_filter = (
-        "role",
-        "is_active",
-        "is_staff",
-    )
-
-    search_fields = (
-        "email",
-        "name",
-    )
-
-    ordering = ("email",)
-
+    search_fields = ["email", "first_name", "last_name"]
+    ordering = ["email"]
+    readonly_fields = ["deactivated_at"]
     add_fieldsets = (
         (
             None,
@@ -132,16 +60,45 @@ class UserAdmin(auth_admin.UserAdmin):
                 "classes": ("wide",),
                 "fields": (
                     "email",
-                    "name",
+                    "first_name",
+                    "last_name",
                     "role",
                     "password1",
                     "password2",
-                    "is_staff",
-                    "is_active",
                 ),
             },
         ),
     )
+
+
+class RolePermissionInline(admin.TabularInline):
+    model = RolePermission
+    extra = 0
+
+
+@admin.register(Role)
+class RoleAdmin(admin.ModelAdmin):
+    list_display = ["code", "name"]
+    inlines = [RolePermissionInline]
+
+
+@admin.register(Permission)
+class PermissionAdmin(admin.ModelAdmin):
+    list_display = ["code", "name", "module"]
+    list_filter = ["module"]
+    search_fields = ["code", "name"]
+
+
+class DelegationPermissionInline(admin.TabularInline):
+    model = DelegationPermission
+    extra = 0
+
+
+@admin.register(Delegation)
+class DelegationAdmin(admin.ModelAdmin):
+    list_display = ["granted_by", "granted_to", "start_date", "end_date", "is_active"]
+    list_filter = ["is_active"]
+    inlines = [DelegationPermissionInline]
 
 
 @admin.register(OTP)
@@ -166,46 +123,4 @@ class OTPAdmin(admin.ModelAdmin):
     readonly_fields = (
         "created_at",
         "updated_at",
-    )
-
-
-@admin.register(Supervisor)
-class SupervisorAdmin(admin.ModelAdmin):
-    list_display = (
-        "name",
-        "user",
-        "phone_number",
-        "created_at",
-    )
-
-    search_fields = (
-        "name",
-        "user__email",
-        "phone_number",
-    )
-
-    list_filter = ("created_at",)
-
-
-@admin.register(Intern)
-class InternAdmin(admin.ModelAdmin):
-    list_display = (
-        "name",
-        "user",
-        "phone_number",
-        "start_date",
-        "end_date",
-        "leaving_date",
-    )
-
-    search_fields = (
-        "name",
-        "user__email",
-        "phone_number",
-    )
-
-    list_filter = (
-        "start_date",
-        "end_date",
-        "leaving_date",
     )

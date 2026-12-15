@@ -95,12 +95,12 @@
                                         flex items-center justify-center
                                         text-black font-semibold">
 
-                                {{ request.user.name|first|upper }}
+                                {{ request.user.first_name|first|upper }}
 
                             </div>
 
                             <span class="hidden sm:block font-medium">
-                                {{ request.user.name }}
+                                {{ request.user.get_full_name }}
                             </span>
 
                         </a>

@@ -2,10 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from core.models import BaseModel
-from utils.enum import (
-    InvitationRole,
-    InvitationStatus,
-)
+from utils.enum import InvitationStatus
 
 class Speciality(BaseModel):
     name = models.CharField(
@@ -91,10 +88,11 @@ class Invitation(BaseModel):
         _("email"),
     )
 
-    role = models.CharField(
-        _("role"),
-        max_length=20,
-        choices=InvitationRole.choices,
+    role = models.ForeignKey(
+        "users.Role",
+        on_delete=models.PROTECT,
+        related_name="invitations",
+        verbose_name=_("role"),
     )
 
     invited_by = models.ForeignKey(
@@ -102,7 +100,6 @@ class Invitation(BaseModel):
         on_delete=models.PROTECT,
         related_name="sent_invitations",
         verbose_name=_("invited by"),
-        limit_choices_to={"role": "ADMIN"},
     )
 
     token = models.CharField(
@@ -142,7 +139,7 @@ class Invitation(BaseModel):
 
 class InternEnrollment(BaseModel):
     intern = models.ForeignKey(
-        "users.Intern",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="enrollments",
         verbose_name=_("intern"),
@@ -183,7 +180,7 @@ class InternEnrollment(BaseModel):
 
 class Supervision(BaseModel):
     supervisor = models.ForeignKey(
-        "users.Supervisor",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="supervisions",
         verbose_name=_("supervisor"),

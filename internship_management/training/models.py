@@ -51,7 +51,7 @@ class TrainingProgram(BaseModel):
     )
 
     created_by = models.ForeignKey(
-        "users.Supervisor",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="created_training_programs",
         verbose_name=_("created by"),

@@ -7,7 +7,7 @@ from utils.enum import AttendanceStatus
 
 class Attendance(BaseModel):
     intern = models.ForeignKey(
-        "users.Intern",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="attendance_records",
         verbose_name=_("intern"),
@@ -23,7 +23,7 @@ class Attendance(BaseModel):
     )
 
     marked_by = models.ForeignKey(
-        "users.Supervisor",
+        "users.User",
         on_delete=models.PROTECT,
         related_name="attendance_marked",
         verbose_name=_("marked by"),

@@ -8,6 +8,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.urls import reverse
 from pytest_django.asserts import assertRedirects
 
+from internship_management.users.models import Role
 from internship_management.users.models import User
 
 
@@ -31,6 +32,9 @@ class TestUserAdmin:
             url,
             data={
                 "email": "new-admin@example.com",
+                "first_name": "Ada",
+                "last_name": "Lovelace",
+                "role": Role.get("EMPLOYEE").pk,
                 "password1": "My_R@ndom-P@ssw0rd",
                 "password2": "My_R@ndom-P@ssw0rd",
             },
