@@ -276,3 +276,6 @@ internship_management/media/
 .env
 .envs/*
 !.envs/.local/
+
+# Old git metadata copy, never commit
+.git_old/

@@ -25,7 +25,7 @@ class Speciality(BaseModel):
         unique=True,
     )
     is_active = models.BooleanField(
-        _("description"), 
+        _("active"),
         blank=True,
         default=True,
     )
@@ -64,7 +64,7 @@ class Group(BaseModel):
         )
 
     is_active = models.BooleanField(
-            _("description"), 
+            _("active"),
             blank=True,
             default=True,
         )
@@ -198,11 +198,6 @@ class Supervision(BaseModel):
 
     start_date = models.DateField(_("start date"), null=True, blank=True)
     end_date = models.DateField(_("end date"), null=True, blank=True)
-    is_active = models.BooleanField(
-        _("is active"),
-        default=True,
-    )
-
     is_active = models.BooleanField(
         _("active"),
         default=True,
