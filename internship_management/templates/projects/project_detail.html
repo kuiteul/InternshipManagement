@@ -1,0 +1,65 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ project.title }} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-5xl space-y-6">
+    <a href="{% url 'projects:list' %}" class="text-sm font-semibold text-[#0352B4]">← {% translate "Back to projects" %}</a>
+
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{{ project.get_priority_display }} · {{ project.get_status_display }}</p>
+          <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#052152]">{{ project.title }}</h1>
+        </div>
+        {% if can_manage %}<a href="{% url 'projects:update' project.id %}" class="rounded-xl border border-[#0371DA] px-4 py-2.5 text-sm font-bold text-[#0352B4] hover:bg-[#EFF6FF]">{% translate "Edit" %}</a>{% endif %}
+      </div>
+      {% with progress=project.progress %}
+        <div class="mt-6 h-3 rounded-full bg-[#EFF6FF]"><div class="h-3 rounded-full bg-[#0371DA]" style="width: {{ progress }}%"></div></div>
+        <p class="mt-2 text-sm font-semibold text-[#052152]">{% blocktranslate %}{{ progress }}% complete{% endblocktranslate %}</p>
+      {% endwith %}
+      {% if project.objectives %}<h2 class="mt-6 text-sm font-bold uppercase tracking-wide text-[#64748B]">{% translate "Objectives" %}</h2><p class="mt-1 text-sm leading-6 text-[#334155]">{{ project.objectives|linebreaksbr }}</p>{% endif %}
+      {% if project.description %}<h2 class="mt-6 text-sm font-bold uppercase tracking-wide text-[#64748B]">{% translate "Description" %}</h2><p class="mt-1 text-sm leading-6 text-[#334155]">{{ project.description|linebreaksbr }}</p>{% endif %}
+      <dl class="mt-6 grid gap-5 border-t border-[#E2E8F0] pt-6 sm:grid-cols-4">
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Start" %}</dt><dd class="mt-1 text-[#052152]">{{ project.start_date|date:"M j, Y" }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Target end" %}</dt><dd class="mt-1 text-[#052152]">{{ project.target_end_date|date:"M j, Y" }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Coordinator" %}</dt><dd class="mt-1 text-[#052152]">{{ project.coordinator|default:"—" }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Departments" %}</dt><dd class="mt-1 text-[#052152]">{{ project.departments.all|join:", "|default:"—" }}</dd></div>
+      </dl>
+      {% if can_manage %}
+        <form method="post" action="{% url 'projects:status' project.id %}" class="mt-6 flex flex-col gap-3 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-end">
+          {% csrf_token %}
+          <div class="flex-1">{% include "users/_field.html" with field=status_form.status %}</div>
+          <button class="rounded-xl bg-[#052152] px-4 py-3 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Change status" %}</button>
+        </form>
+      {% endif %}
+    </section>
+
+    {% block project_extra %}{% include "projects/_project_sections.html" %}{% endblock project_extra %}
+
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-[#052152]">{% translate "Participants" %}</h2>
+      <ul class="mt-4 divide-y divide-[#F1F5F9]">
+        {% for participation in participations %}
+          <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+            <span><strong class="text-[#052152]">{{ participation.user }}</strong> <span class="text-xs text-[#64748B]">{{ participation.user.role.name }} · {{ participation.get_project_role_display }} · {% translate "since" %} {{ participation.joined_on|date:"M j, Y" }}</span></span>
+            {% if can_manage %}<form method="post" action="{% url 'projects:participant_remove' project.id participation.id %}">{% csrf_token %}<button class="text-xs font-bold text-red-700 hover:underline">{% translate "Remove" %}</button></form>{% endif %}
+          </li>
+        {% empty %}
+          <li class="py-3 text-sm text-[#64748B]">{% translate "No participants yet." %}</li>
+        {% endfor %}
+      </ul>
+      {% if can_manage %}
+        <form method="post" action="{% url 'projects:participant_add' project.id %}" class="mt-4 grid gap-3 border-t border-[#E2E8F0] pt-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+          {% csrf_token %}
+          {% include "users/_field.html" with field=participant_form.user %}
+          {% include "users/_field.html" with field=participant_form.project_role %}
+          <button class="rounded-xl bg-[#0371DA] px-4 py-3 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Add" %}</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% endblock content %}

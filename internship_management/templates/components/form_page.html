@@ -1,0 +1,24 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-2xl">
+    {% if back_url %}<a href="{{ back_url }}" class="text-sm font-semibold text-[#0352B4]">← {% translate "Back" %}</a>{% endif %}
+    <div class="mt-5 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+      {% if page_kicker %}<p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{{ page_kicker }}</p>{% endif %}
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#052152]">{{ page_title }}</h1>
+      {% if page_help %}<p class="mt-2 text-sm leading-6 text-[#64748B]">{{ page_help }}</p>{% endif %}
+      {% if form.non_field_errors %}<div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ form.non_field_errors }}</div>{% endif %}
+      <form method="post" enctype="multipart/form-data" class="mt-7 space-y-5" novalidate>
+        {% csrf_token %}
+        {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+        {% for field in form.visible_fields %}{% include "users/_field.html" with field=field %}{% endfor %}
+        <button type="submit" class="w-full rounded-xl bg-[#0371DA] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0352B4]">{{ submit_label|default:_("Save") }}</button>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock content %}

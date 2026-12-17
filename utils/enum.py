@@ -91,3 +91,24 @@ class MembershipStatus(models.TextChoices):
     APPROVED = "APPROVED", _("Approved")
     REJECTED = "REJECTED", _("Rejected")
     ENDED = "ENDED", _("Ended")
+
+
+class Priority(models.TextChoices):
+    LOW = "LOW", _("Low")
+    MEDIUM = "MEDIUM", _("Medium")
+    HIGH = "HIGH", _("High")
+    CRITICAL = "CRITICAL", _("Critical")
+
+
+class ProjectStatus(models.TextChoices):
+    PLANNED = "PLANNED", _("Planned")
+    ACTIVE = "ACTIVE", _("Active")
+    ON_HOLD = "ON_HOLD", _("On hold")
+    COMPLETED = "COMPLETED", _("Completed")
+    ARCHIVED = "ARCHIVED", _("Archived")
+
+
+class ProjectRole(models.TextChoices):
+    MEMBER = "MEMBER", _("Member")
+    LEAD = "LEAD", _("Lead")
+    OBSERVER = "OBSERVER", _("Observer")
