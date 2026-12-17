@@ -81,13 +81,15 @@ class FeedbackSticker(models.TextChoices):
 
 
 class NotificationType(models.TextChoices):
-    MODULE_SENT = "MODULE_SENT", _("Module sent")
-    DOCUMENT_SENT = "DOCUMENT_SENT", _("Document sent")
-    ASSIGNMENT_SENT = "ASSIGNMENT_SENT", _("Assignment sent")
-    SUBMISSION_VALIDATED = "SUBMISSION_VALIDATED", _("Submission validated")
-    SUBMISSION_REJECTED = "SUBMISSION_REJECTED", _("Submission rejected")
-    FEEDBACK_RECEIVED = "FEEDBACK_RECEIVED", _("Feedback received")
-    DAILY_REPORT = "DAILY_REPORT", _("Daily report")
+    TASK_ASSIGNED = "TASK_ASSIGNED", _("Task assigned")
+    DEADLINE_PROPOSED = "DEADLINE_PROPOSED", _("Deadline proposed")
+    DEADLINE_CONFIRMED = "DEADLINE_CONFIRMED", _("Deadline confirmed")
+    WORK_SUBMITTED = "WORK_SUBMITTED", _("Work submitted")
+    WORK_REVIEWED = "WORK_REVIEWED", _("Work reviewed")
+    MENTIONED = "MENTIONED", _("Mentioned")
+    REPORT_RECEIVED = "REPORT_RECEIVED", _("Report received")
+    REPORT_FEEDBACK = "REPORT_FEEDBACK", _("Report feedback")
+    INVITATION_ACCEPTED = "INVITATION_ACCEPTED", _("Invitation accepted")
 
 
 class MembershipStatus(models.TextChoices):

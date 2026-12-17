@@ -8,4 +8,8 @@ def account_role(request):
         return {}
     from .views import dashboard_space  # noqa: PLC0415
 
-    return {"role": dashboard_space(user), "role_label": user.role.name}
+    return {
+        "role": dashboard_space(user),
+        "role_label": user.role.name,
+        "unread_notifications": user.notifications.unread().count(),
+    }

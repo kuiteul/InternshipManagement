@@ -105,3 +105,18 @@ class TestUserDetailView:
         assert isinstance(response, HttpResponseRedirect)
         assert response.status_code == HTTPStatus.FOUND
         assert response.url == f"{login_url}?next=/fake-url/"
+
+
+@pytest.mark.parametrize(
+    "role_code",
+    ["COMPANY_MANAGER", "DEPARTMENT_MANAGER", "EMPLOYEE", "INTERN"],
+)
+def test_dashboard_renders_for_every_role(client, role_code):
+    from internship_management.users.models import Role  # noqa: PLC0415
+    from internship_management.users.tests.factories import UserFactory  # noqa: PLC0415
+
+    user = UserFactory.create(role=Role.get(role_code))
+    client.force_login(user)
+    response = client.get(reverse("users:dashboard"))
+    assert response.status_code == 200  # noqa: PLR2004
+    assert len(response.context["stats"]) == 4  # noqa: PLR2004

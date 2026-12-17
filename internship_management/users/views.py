@@ -24,17 +24,7 @@ from django.core.mail import send_mail
 from django.contrib import messages
 from .forms import OTPForm
 from .models import OTP, User
-from internship_management.attendance.models import Attendance
-from internship_management.notifications.models import Notification
-from internship_management.organization.models import Department
-from internship_management.organization.models import Invitation
-from internship_management.training.models import AssignmentSubmission
-from internship_management.training.models import Enrollment
-from internship_management.training.models import Group
-from internship_management.training.models import Supervision
-from internship_management.reports.models import DailyReport
-from internship_management.tasks.models import Task
-from internship_management.training.models import Assignment
+from .dashboards import build_dashboard
 from utils.enum import RoleCode
 
 
@@ -78,26 +68,6 @@ class UserRedirectView(LoginRequiredMixin, RedirectView):
 user_redirect_view = UserRedirectView.as_view()
 
 
-def notifications_view(request):
-    if not request.user.is_authenticated:
-        return redirect("users:login")
-
-    space = dashboard_space(request.user)
-    notifications = Notification.objects.filter(
-        Q(intern=request.user) | Q(supervisor=request.user),
-    )
-    return render(
-        request,
-        "dashboard/notifications.html",
-        {
-            "notifications": notifications,
-            "unread_notifications": notifications.filter(is_read=False).count(),
-            "role": space,
-            "role_label": request.user.role.name,
-        },
-    )
-
-
 # Which dashboard each standard role sees. Department managers and employees
 # share the supervision space until their own OWMP dashboards are built.
 DASHBOARD_SPACES = {
@@ -117,92 +87,8 @@ def dashboard_space(user) -> str:
 def dashboard(request):
     if not request.user.is_authenticated:
         return redirect("users:login")
+    return render(request, "dashboard/home.html", build_dashboard(request.user))
 
-    role = dashboard_space(request.user)
-
-    context = {
-        "user": request.user,
-        "role": role,
-        "role_label": request.user.role.name,
-        "notifications": [],
-    }
-
-    dashboard_template = {
-        "ADMIN": "dashboard/admin/page/index.html",
-        "SUPERVISOR": "dashboard/supervisor/page/index.html",
-        "INTERN": "dashboard/intern/page/index.html",
-    }[role]
-
-    if role == "ADMIN":
-        total_attendance = Attendance.objects.count()
-        present_attendance = Attendance.objects.filter(status="PRESENT").count()
-        live_tasks = Task.objects.exclude(status="CANCELLED")
-        validated_tasks = live_tasks.filter(status="VALIDATED").count()
-        context.update(
-            {
-                "stats": [
-                    {"label": "Total interns", "value": User.objects.filter(role__code=RoleCode.INTERN).count(), "tone": "blue"},
-                    {"label": "Employees", "value": User.objects.filter(role__code=RoleCode.EMPLOYEE).count(), "tone": "green"},
-                    {"label": "Active groups", "value": Group.objects.filter(is_active=True).count(), "tone": "navy"},
-                    {"label": "Departments", "value": Department.objects.filter(is_active=True).count(), "tone": "bright"},
-                ],
-                "attendance_rate": round((present_attendance / total_attendance) * 100) if total_attendance else 0,
-                "progress_rate": round(validated_tasks * 100 / live_tasks.count()) if live_tasks.count() else 0,
-                "pending_invitations": Invitation.objects.filter(status="PENDING").count(),
-                "pending_reviews": AssignmentSubmission.objects.filter(status="SUBMITTED").count(),
-                "recent_users": User.objects.order_by("-date_joined")[:5],
-                "unread_notifications": 0,
-            },
-        )
-    elif role == "SUPERVISOR":
-        supervisor = request.user
-        supervisions = Supervision.objects.filter(supervisor=supervisor, is_active=True)
-        enrollments = Enrollment.objects.filter(group__supervisions__in=supervisions, status="ACTIVE").select_related("intern", "group").distinct()
-        intern_ids = enrollments.values_list("intern_id", flat=True)
-        total_attendance = Attendance.objects.filter(user_id__in=intern_ids).count()
-        present_attendance = Attendance.objects.filter(user_id__in=intern_ids, status="PRESENT").count()
-        context.update(
-            {
-                "stats": [
-                    {"label": "Assigned interns", "value": enrollments.values("intern_id").distinct().count(), "tone": "blue"},
-                    {"label": "Attendance rate", "value": f"{round((present_attendance / total_attendance) * 100) if total_attendance else 0}%", "tone": "green"},
-                    {"label": "Pending submissions", "value": AssignmentSubmission.objects.filter(intern_id__in=intern_ids, status="SUBMITTED").count(), "tone": "bright"},
-                    {"label": "Reports to review", "value": DailyReport.objects.filter(recipient=supervisor, status="SUBMITTED").count(), "tone": "navy"},
-                ],
-                "assigned_interns": enrollments[:8],
-                "active_groups": supervisions.select_related("group__speciality"),
-                "pending_reviews": AssignmentSubmission.objects.filter(intern_id__in=intern_ids, status="SUBMITTED").select_related("intern", "assignment").order_by("-submitted_at")[:5],
-                "unread_notifications": Notification.objects.filter(supervisor=supervisor, is_read=False).count(),
-            },
-        )
-    else:
-        intern = request.user
-        enrollments = Enrollment.objects.filter(intern=intern, status="ACTIVE").select_related("group__speciality")
-        assignments = Assignment.objects.filter(module__program__group__enrollments__in=enrollments, status="PUBLISHED").distinct()
-        submissions = AssignmentSubmission.objects.filter(intern=intern)
-        total_assignments = assignments.count()
-        validated_assignments = submissions.filter(status="VALIDATED").count()
-        attendance = Attendance.objects.filter(user=intern)
-        present = attendance.filter(status="PRESENT").count()
-        context.update(
-            {
-                "stats": [
-                    {"label": _("Overall progress"), "value": f"{round((validated_assignments / total_assignments) * 100) if total_assignments else 0}%", "tone": "blue", "icon": "progress"},
-                    {"label": _("Attendance"), "value": f"{round((present / attendance.count()) * 100) if attendance.count() else 0}%", "tone": "green", "icon": "attendance"},
-                    {"label": _("Pending assignments"), "value": submissions.exclude(status="VALIDATED").count(), "tone": "bright", "icon": "assignments"},
-                    {"label": _("Submitted"), "value": submissions.filter(status__in=["SUBMITTED", "VALIDATED"]).count(), "tone": "navy", "icon": "report"},
-                ],
-                "enrollments": enrollments,
-                "recent_reports": DailyReport.objects.filter(author=intern).order_by("-report_date")[:5],
-                "recent_submissions": submissions.select_related("assignment").order_by("-updated_at")[:5],
-                "unread_notifications": Notification.objects.filter(intern=intern, is_read=False).count(),
-            },
-        )
-    return render(
-        request,
-        dashboard_template,
-        context,
-    )
 
 def signup(request):
     if request.method == "POST":
