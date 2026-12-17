@@ -98,7 +98,8 @@ class Message(BaseModel):
                 name="messages_project_xor_task",
             ),
             models.CheckConstraint(
-                condition=~Q(body=""), name="messages_body_not_empty"
+                condition=~Q(body=""),
+                name="messages_body_not_empty",
             ),
         ]
 
@@ -119,7 +120,8 @@ class MessageMention(models.Model):
         db_table = "message_mentions"
         constraints = [
             models.UniqueConstraint(
-                fields=["message", "user"], name="message_mentions_pair"
+                fields=["message", "user"],
+                name="message_mentions_pair",
             ),
         ]
 
@@ -181,7 +183,8 @@ class Attachment(BaseModel):
                 name="attachments_one_owner",
             ),
             models.CheckConstraint(
-                condition=Q(size_bytes__gt=0), name="attachments_size_positive"
+                condition=Q(size_bytes__gt=0),
+                name="attachments_size_positive",
             ),
         ]
 

@@ -8,7 +8,7 @@ class MessageForm(forms.Form):
     body = forms.CharField(
         label=_("Message"),
         widget=forms.Textarea(
-            attrs={**INPUT, "rows": 3, "placeholder": _("Write a message…")}
+            attrs={**INPUT, "rows": 3, "placeholder": _("Write a message…")},
         ),
     )
     mentions = forms.ModelMultipleChoiceField(

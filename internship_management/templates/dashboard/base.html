@@ -20,6 +20,7 @@
               {% include "dashboard/_nav_item.html" with label="Projects" icon="layers" url_name="projects:list" %}
               {% include "dashboard/_nav_item.html" with label="Tasks" icon="clipboard" url_name="tasks:list" %}
               {% include "dashboard/_nav_item.html" with label="Daily reports" icon="report" url_name="reports:list" %}
+              {% include "dashboard/_nav_item.html" with label="Training" icon="book" url_name="training:home" %}
               {% if role == "ADMIN" %}
                 {% include "dashboard/_nav_item.html" with label="Interns" icon="user" %}{% include "dashboard/_nav_item.html" with label="Supervisors" icon="users" %}{% include "dashboard/_nav_item.html" with label="Departments" icon="building" url_name="departments:list" %}{% include "dashboard/_nav_item.html" with label="Groups" icon="layers" %}{% include "dashboard/_nav_item.html" with label="Invitations" icon="mail" url_name="organization:invitation_list" %}{% include "dashboard/_nav_item.html" with label="Supervision" icon="arrow" %}{% include "dashboard/_nav_item.html" with label="Reports" icon="chart" %}
               {% elif role == "SUPERVISOR" %}

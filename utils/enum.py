@@ -51,22 +51,26 @@ class AssignmentStatus(models.TextChoices):
 
 class SubmissionStatus(models.TextChoices):
     TO_DO = "TO_DO", _("To do")
-    ONGOING = "ONGOING", _("Ongoing")
     SUBMITTED = "SUBMITTED", _("Submitted")
     VALIDATED = "VALIDATED", _("Validated")
     REJECTED = "REJECTED", _("Rejected")
-    SUBMISSION_RECEIVED = "SUBMISSION_RECEIVED", _("Submission received")
+
+
+class EnrollmentStatus(models.TextChoices):
+    ACTIVE = "ACTIVE", _("Active")
+    COMPLETED = "COMPLETED", _("Completed")
+    WITHDRAWN = "WITHDRAWN", _("Withdrawn")
 
 
 class AttendanceStatus(models.TextChoices):
     PRESENT = "PRESENT", _("Present")
+    LATE = "LATE", _("Late")
     ABSENT = "ABSENT", _("Absent")
 
 
-class DailyReportStatus(models.TextChoices):
-    DRAFT = "DRAFT", _("Draft")
-    SUBMITTED = "SUBMITTED", _("Submitted")
-    REVIEWED = "REVIEWED", _("Reviewed")
+class AttendanceMethod(models.TextChoices):
+    MANUAL = "MANUAL", _("Recorded by a manager")
+    SELF_CHECK_IN = "SELF_CHECK_IN", _("Self check-in")
 
 
 class FeedbackSticker(models.TextChoices):

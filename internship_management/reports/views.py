@@ -45,7 +45,9 @@ def report_list(request):
         "reports/report_list.html",
         {
             "sent": DailyReport.objects.filter(author=user).select_related(
-                "recipient", "task", "project"
+                "recipient",
+                "task",
+                "project",
             )[:50],
             "received": DailyReport.objects.filter(recipient=user)
             .exclude(status="DRAFT")
@@ -61,7 +63,9 @@ def _save_report(request, form, report=None):
     report.task = subject if kind == "task" else None
     report.project = subject if kind == "project" else None
     recipient = default_recipient(
-        request.user, task=report.task, project=report.project
+        request.user,
+        task=report.task,
+        project=report.project,
     )
     if recipient is None:
         form.add_error(
@@ -91,13 +95,16 @@ def _save_report(request, form, report=None):
 @login_required
 def report_create(request):
     form = DailyReportForm(
-        request.POST or None, request.FILES or None, user=request.user
+        request.POST or None,
+        request.FILES or None,
+        user=request.user,
     )
     if request.method == "POST" and form.is_valid():
         report = _save_report(request, form)
         if report:
             messages.success(
-                request, _("Report sent.") if not report.is_draft else _("Draft saved.")
+                request,
+                _("Report sent.") if not report.is_draft else _("Draft saved."),
             )
             return redirect(report)
     return render(request, "reports/report_form.html", {"form": form})
@@ -109,13 +116,17 @@ def report_update(request, report_id):
     if report.author_id != request.user.pk or not report.is_draft:
         raise PermissionDenied
     form = DailyReportForm(
-        request.POST or None, request.FILES or None, instance=report, user=request.user
+        request.POST or None,
+        request.FILES or None,
+        instance=report,
+        user=request.user,
     )
     if request.method == "POST" and form.is_valid():
         saved = _save_report(request, form, report)
         if saved:
             messages.success(
-                request, _("Report sent.") if not saved.is_draft else _("Draft saved.")
+                request,
+                _("Report sent.") if not saved.is_draft else _("Draft saved."),
             )
             return redirect(saved)
     return render(request, "reports/report_form.html", {"form": form, "report": report})
@@ -131,7 +142,7 @@ def report_detail(request, report_id):
     form = FeedbackForm(initial={"kind": FeedbackKind.COMMENT}) if can_answer else None
     if form is not None and request.user.pk == report.author_id:
         form.fields["kind"].choices = [
-            (FeedbackKind.COMMENT, FeedbackKind.COMMENT.label)
+            (FeedbackKind.COMMENT, FeedbackKind.COMMENT.label),
         ]
     return render(
         request,

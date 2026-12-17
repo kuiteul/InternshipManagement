@@ -26,12 +26,12 @@ from .forms import OTPForm
 from .models import OTP, User
 from internship_management.attendance.models import Attendance
 from internship_management.notifications.models import Notification
-from internship_management.organization.models import Group
-from internship_management.organization.models import InternEnrollment
+from internship_management.organization.models import Department
 from internship_management.organization.models import Invitation
-from internship_management.organization.models import Speciality
-from internship_management.organization.models import Supervision
-from internship_management.submission.models import AssignmentSubmission
+from internship_management.training.models import AssignmentSubmission
+from internship_management.training.models import Enrollment
+from internship_management.training.models import Group
+from internship_management.training.models import Supervision
 from internship_management.reports.models import DailyReport
 from internship_management.tasks.models import Task
 from internship_management.training.models import Assignment
@@ -143,8 +143,8 @@ def dashboard(request):
                 "stats": [
                     {"label": "Total interns", "value": User.objects.filter(role__code=RoleCode.INTERN).count(), "tone": "blue"},
                     {"label": "Employees", "value": User.objects.filter(role__code=RoleCode.EMPLOYEE).count(), "tone": "green"},
-                    {"label": "Active groups", "value": Group.objects.filter(enrollments__is_active=True).distinct().count(), "tone": "navy"},
-                    {"label": "Departments", "value": Speciality.objects.count(), "tone": "bright"},
+                    {"label": "Active groups", "value": Group.objects.filter(is_active=True).count(), "tone": "navy"},
+                    {"label": "Departments", "value": Department.objects.filter(is_active=True).count(), "tone": "bright"},
                 ],
                 "attendance_rate": round((present_attendance / total_attendance) * 100) if total_attendance else 0,
                 "progress_rate": round(validated_tasks * 100 / live_tasks.count()) if live_tasks.count() else 0,
@@ -157,10 +157,10 @@ def dashboard(request):
     elif role == "SUPERVISOR":
         supervisor = request.user
         supervisions = Supervision.objects.filter(supervisor=supervisor, is_active=True)
-        enrollments = InternEnrollment.objects.filter(group__supervisions__in=supervisions, is_active=True).select_related("intern", "group")
+        enrollments = Enrollment.objects.filter(group__supervisions__in=supervisions, status="ACTIVE").select_related("intern", "group").distinct()
         intern_ids = enrollments.values_list("intern_id", flat=True)
-        total_attendance = Attendance.objects.filter(enrollment__in=enrollments).count()
-        present_attendance = Attendance.objects.filter(enrollment__in=enrollments, status="PRESENT").count()
+        total_attendance = Attendance.objects.filter(user_id__in=intern_ids).count()
+        present_attendance = Attendance.objects.filter(user_id__in=intern_ids, status="PRESENT").count()
         context.update(
             {
                 "stats": [
@@ -177,12 +177,12 @@ def dashboard(request):
         )
     else:
         intern = request.user
-        enrollments = InternEnrollment.objects.filter(intern=intern, is_active=True).select_related("group__speciality")
-        assignments = Assignment.objects.filter(module__training_program__group__enrollments__in=enrollments, status="PUBLISHED").distinct()
+        enrollments = Enrollment.objects.filter(intern=intern, status="ACTIVE").select_related("group__speciality")
+        assignments = Assignment.objects.filter(module__program__group__enrollments__in=enrollments, status="PUBLISHED").distinct()
         submissions = AssignmentSubmission.objects.filter(intern=intern)
         total_assignments = assignments.count()
         validated_assignments = submissions.filter(status="VALIDATED").count()
-        attendance = Attendance.objects.filter(enrollment__in=enrollments)
+        attendance = Attendance.objects.filter(user=intern)
         present = attendance.filter(status="PRESENT").count()
         context.update(
             {

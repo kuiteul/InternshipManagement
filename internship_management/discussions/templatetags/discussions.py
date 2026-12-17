@@ -18,7 +18,8 @@ def discussion(context, space):
         "kind": kind,
         "allowed": allowed,
         "thread": space.messages.select_related("author").prefetch_related(
-            "mentions", "attachments"
+            "mentions",
+            "attachments",
         )
         if allowed
         else [],
