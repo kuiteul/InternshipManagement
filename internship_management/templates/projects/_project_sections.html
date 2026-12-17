@@ -1,1 +1,8 @@
-{# Tasks and discussion sections are added by later modules. #}
+{% load i18n %}
+<section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+  <div class="flex items-center justify-between">
+    <h2 class="text-lg font-bold text-[#052152]">{% translate "Tasks" %}</h2>
+    {% if can_manage and not project.is_archived %}<a href="{% url 'tasks:create' %}?project={{ project.id }}" class="text-sm font-bold text-[#0352B4]">+ {% translate "New task" %}</a>{% endif %}
+  </div>
+  {% translate "No tasks yet." as empty %}{% include "tasks/_task_rows.html" with tasks=project_tasks empty_text=empty %}
+</section>

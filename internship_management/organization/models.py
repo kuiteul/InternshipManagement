@@ -264,6 +264,11 @@ class Department(BaseModel):
     def __str__(self) -> str:
         return self.name
 
+    def get_absolute_url(self) -> str:
+        from django.urls import reverse  # noqa: PLC0415
+
+        return reverse("departments:detail", kwargs={"department_id": self.pk})
+
     def appoint_manager(self, user, by=None) -> None:
         """FR-010: one manager per department; the appointee must hold a manager role."""
         if user is not None and user.role.code not in (

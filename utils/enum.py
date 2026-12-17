@@ -112,3 +112,53 @@ class ProjectRole(models.TextChoices):
     MEMBER = "MEMBER", _("Member")
     LEAD = "LEAD", _("Lead")
     OBSERVER = "OBSERVER", _("Observer")
+
+
+class TaskStatus(models.TextChoices):
+    TODO = "TODO", _("To do")
+    IN_PROGRESS = "IN_PROGRESS", _("In progress")
+    SUBMITTED = "SUBMITTED", _("Submitted")
+    VALIDATED = "VALIDATED", _("Validated")
+    REJECTED = "REJECTED", _("Rejected")
+    CANCELLED = "CANCELLED", _("Cancelled")
+
+
+class AssignmentEndReason(models.TextChoices):
+    REASSIGNED = "REASSIGNED", _("Reassigned")
+    COMPLETED = "COMPLETED", _("Completed")
+    CANCELLED = "CANCELLED", _("Cancelled")
+
+
+class DeadlineDecision(models.TextChoices):
+    PENDING = "PENDING", _("Pending")
+    ACCEPTED = "ACCEPTED", _("Accepted")
+    MODIFIED = "MODIFIED", _("Modified")
+    NEW_PROPOSAL_REQUESTED = "NEW_PROPOSAL_REQUESTED", _("New proposal requested")
+
+
+class ReviewDecision(models.TextChoices):
+    PENDING = "PENDING", _("Pending")
+    VALIDATED = "VALIDATED", _("Validated")
+    REJECTED = "REJECTED", _("Rejected")
+
+
+class ReopenDecision(models.TextChoices):
+    PENDING = "PENDING", _("Pending")
+    APPROVED = "APPROVED", _("Approved")
+    REFUSED = "REFUSED", _("Refused")
+
+
+class TaskEventType(models.TextChoices):
+    CREATED = "CREATED", _("Created")
+    ASSIGNED = "ASSIGNED", _("Assigned")
+    REASSIGNED = "REASSIGNED", _("Reassigned")
+    DEADLINE_PROPOSED = "DEADLINE_PROPOSED", _("Deadline proposed")
+    DEADLINE_CONFIRMED = "DEADLINE_CONFIRMED", _("Deadline confirmed")
+    DEADLINE_CHANGED = "DEADLINE_CHANGED", _("Deadline changed")
+    PROGRESS_UPDATED = "PROGRESS_UPDATED", _("Progress updated")
+    SUBMITTED = "SUBMITTED", _("Submitted")
+    VALIDATED = "VALIDATED", _("Validated")
+    REJECTED = "REJECTED", _("Rejected")
+    REOPEN_REQUESTED = "REOPEN_REQUESTED", _("Reopen requested")
+    REOPENED = "REOPENED", _("Reopened")
+    CANCELLED = "CANCELLED", _("Cancelled")
