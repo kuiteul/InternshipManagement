@@ -5,6 +5,8 @@ from django.contrib import admin
 from django.contrib import admin
 
 from .models import (
+    Department,
+    Membership,
     Group,
     InternEnrollment,
     Invitation,
@@ -127,3 +129,17 @@ class SupervisionAdmin(admin.ModelAdmin):
     )
 
     ordering = ("-created_at",)
+
+
+@admin.register(Department)
+class DepartmentAdmin(admin.ModelAdmin):
+    list_display = ("name", "code", "manager", "manager_since", "is_active")
+    list_filter = ("is_active",)
+    search_fields = ("name", "code")
+
+
+@admin.register(Membership)
+class MembershipAdmin(admin.ModelAdmin):
+    list_display = ("user", "department", "status", "is_primary", "joined_on", "left_on")
+    list_filter = ("status", "is_primary", "department")
+    search_fields = ("user__email", "user__last_name", "department__name")

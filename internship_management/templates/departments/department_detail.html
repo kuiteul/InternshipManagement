@@ -1,0 +1,80 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ department.name }} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-4xl space-y-6">
+    <a href="{% url 'departments:list' %}" class="text-sm font-semibold text-[#0352B4]">← {% translate "Back to departments" %}</a>
+
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{{ department.code }}</p>
+          <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#052152]">{{ department.name }}</h1>
+          {% if department.description %}<p class="mt-2 max-w-2xl text-sm leading-6 text-[#64748B]">{{ department.description|linebreaksbr }}</p>{% endif %}
+        </div>
+        {% if department.is_active %}<span class="rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#166534]">{% translate "Active" %}</span>{% else %}<span class="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">{% translate "Inactive" %}</span>{% endif %}
+      </div>
+      <dl class="mt-6 grid gap-5 border-t border-[#E2E8F0] pt-6 sm:grid-cols-2">
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Manager" %}</dt><dd class="mt-1 font-semibold text-[#052152]">{{ department.manager|default:"—" }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Manager since" %}</dt><dd class="mt-1 text-[#64748B]">{{ department.manager_since|date:"M j, Y"|default:"—" }}</dd></div>
+      </dl>
+      <div class="mt-6 flex flex-wrap gap-3">
+        {% if can_update %}<a href="{% url 'departments:update' department.id %}" class="rounded-xl border border-[#0371DA] px-4 py-2.5 text-sm font-bold text-[#0352B4] hover:bg-[#EFF6FF]">{% translate "Edit" %}</a>{% endif %}
+        {% if can_deactivate %}
+          <form method="post" action="{% url 'departments:toggle' department.id %}">{% csrf_token %}<button class="rounded-xl border {% if department.is_active %}border-red-200 text-red-700 hover:bg-red-50{% else %}border-[#0371DA] text-[#0352B4] hover:bg-[#EFF6FF]{% endif %} px-4 py-2.5 text-sm font-bold">{% if department.is_active %}{% translate "Deactivate" %}{% else %}{% translate "Reactivate" %}{% endif %}</button></form>
+        {% endif %}
+        {% if department.is_active and not own_membership %}
+          <form method="post" action="{% url 'departments:join' department.id %}">{% csrf_token %}<button class="rounded-xl bg-[#0371DA] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Ask to join" %}</button></form>
+        {% elif own_membership %}
+          <span class="self-center text-sm text-[#64748B]">{% translate "Your membership:" %} <strong>{{ own_membership.get_status_display }}</strong>{% if own_membership.is_primary %} · {% translate "primary" %}{% endif %}</span>
+        {% endif %}
+      </div>
+      {% if can_appoint %}
+        <form method="post" action="{% url 'departments:appoint' department.id %}" class="mt-6 flex flex-col gap-3 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-end">
+          {% csrf_token %}
+          <div class="flex-1">{% include "users/_field.html" with field=appoint_form.manager %}</div>
+          <button class="rounded-xl bg-[#052152] px-4 py-3 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Appoint" %}</button>
+        </form>
+      {% endif %}
+    </section>
+
+    {% if can_approve %}
+      <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#052152]">{% translate "Requests to join" %}</h2>
+        <ul class="mt-4 divide-y divide-[#F1F5F9]">
+          {% for membership in pending %}
+            <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+              <span><strong class="text-[#052152]">{{ membership.user }}</strong> <span class="text-xs text-[#64748B]">{{ membership.user.role.name }} · {{ membership.requested_on|date:"M j, Y" }}</span></span>
+              <span class="flex gap-2">
+                <form method="post" action="{% url 'departments:approve' membership.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}" /><button class="rounded-lg bg-[#0371DA] px-3 py-1.5 text-xs font-bold text-white">{% translate "Approve" %}</button></form>
+                <form method="post" action="{% url 'departments:reject' membership.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}" /><button class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-bold text-red-700">{% translate "Reject" %}</button></form>
+              </span>
+            </li>
+          {% empty %}
+            <li class="py-3 text-sm text-[#64748B]">{% translate "No pending requests." %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-[#052152]">{% translate "Members" %}</h2>
+      <ul class="mt-4 divide-y divide-[#F1F5F9]">
+        {% for membership in members %}
+          <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+            <span><strong class="text-[#052152]">{{ membership.user }}</strong> <span class="text-xs text-[#64748B]">{{ membership.user.role.name }}{% if membership.is_primary %} · {% translate "primary department" %}{% endif %} · {% translate "since" %} {{ membership.joined_on|date:"M j, Y" }}</span></span>
+            {% if can_approve or membership.user_id == request.user.pk %}
+              <form method="post" action="{% url 'departments:end' membership.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}" /><button class="text-xs font-bold text-red-700 hover:underline">{% translate "End membership" %}</button></form>
+            {% endif %}
+          </li>
+        {% empty %}
+          <li class="py-3 text-sm text-[#64748B]">{% translate "No members yet." %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</main>
+{% endblock content %}

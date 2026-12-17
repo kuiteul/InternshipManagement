@@ -1,0 +1,67 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Departments" %} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-5xl">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{% translate "Organisation" %}</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#052152]">{% translate "Departments" %}</h1>
+      </div>
+      {% if can_create %}
+        <a href="{% url 'departments:create' %}" class="rounded-xl bg-[#0371DA] px-4 py-3 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "New department" %}</a>
+      {% endif %}
+    </div>
+
+    {% if my_memberships %}
+      <section class="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-[#052152]">{% translate "My departments" %}</h2>
+        <ul class="mt-4 divide-y divide-[#F1F5F9]">
+          {% for membership in my_memberships %}
+            <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+              <a href="{% url 'departments:detail' membership.department.id %}" class="font-semibold text-[#052152] hover:text-[#0371DA]">{{ membership.department.name }}</a>
+              <span class="flex items-center gap-2">
+                {% if membership.is_primary %}<span class="rounded-full bg-[#EFF6FF] px-2.5 py-1 text-xs font-bold text-[#0352B4]">{% translate "Primary" %}</span>{% endif %}
+                <span class="rounded-full bg-[#F8FAFC] px-2.5 py-1 text-xs font-bold text-[#64748B]">{{ membership.get_status_display }}</span>
+                {% if membership.status == "APPROVED" and not membership.is_primary %}
+                  <form method="post" action="{% url 'departments:primary' membership.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}" /><button class="text-xs font-bold text-[#0352B4] hover:underline">{% translate "Make primary" %}</button></form>
+                {% endif %}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead class="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase tracking-wide text-[#64748B]">
+          <tr>
+            <th class="px-5 py-4">{% translate "Department" %}</th>
+            <th class="px-5 py-4">{% translate "Code" %}</th>
+            <th class="px-5 py-4">{% translate "Manager" %}</th>
+            <th class="px-5 py-4">{% translate "Members" %}</th>
+            <th class="px-5 py-4">{% translate "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for department in departments %}
+            <tr class="border-b border-[#F1F5F9] last:border-0">
+              <td class="px-5 py-4"><a href="{% url 'departments:detail' department.id %}" class="font-semibold text-[#052152] hover:text-[#0371DA]">{{ department.name }}</a></td>
+              <td class="px-5 py-4 text-[#64748B]">{{ department.code }}</td>
+              <td class="px-5 py-4 text-[#64748B]">{{ department.manager|default:"—" }}</td>
+              <td class="px-5 py-4 text-[#64748B]">{{ department.member_count }}</td>
+              <td class="px-5 py-4">{% if department.is_active %}<span class="rounded-full bg-[#F0FDF4] px-2.5 py-1 text-xs font-bold text-[#166534]">{% translate "Active" %}</span>{% else %}<span class="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">{% translate "Inactive" %}</span>{% endif %}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="px-5 py-12 text-center text-[#64748B]">{% translate "No departments yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+{% endblock content %}

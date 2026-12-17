@@ -84,3 +84,10 @@ class NotificationType(models.TextChoices):
     SUBMISSION_REJECTED = "SUBMISSION_REJECTED", _("Submission rejected")
     FEEDBACK_RECEIVED = "FEEDBACK_RECEIVED", _("Feedback received")
     DAILY_REPORT = "DAILY_REPORT", _("Daily report")
+
+
+class MembershipStatus(models.TextChoices):
+    PENDING = "PENDING", _("Pending")
+    APPROVED = "APPROVED", _("Approved")
+    REJECTED = "REJECTED", _("Rejected")
+    ENDED = "ENDED", _("Ended")
