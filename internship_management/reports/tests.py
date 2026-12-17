@@ -42,12 +42,17 @@ def setup(settings, tmp_path):
     project.departments.add(eng)
     intern = make_user(RoleCode.INTERN)
     membership = Membership.objects.create(
-        user=intern, department=eng, created_by=intern
+        user=intern,
+        department=eng,
+        created_by=intern,
     )
     membership.approve(manager)
     Participation.objects.create(project=project, user=intern)
     task = Task.objects.create(
-        project=project, created_by=manager, validator=manager, title="Landing page"
+        project=project,
+        created_by=manager,
+        validator=manager,
+        title="Landing page",
     )
     task.assign(intern, by=manager)
     return {
@@ -82,7 +87,9 @@ def test_intern_sends_report_with_attachment(client, setup):
     s = setup
     client.force_login(s["intern"])
     upload = SimpleUploadedFile(
-        "notes.pdf", b"%PDF-1.4 test", content_type="application/pdf"
+        "notes.pdf",
+        b"%PDF-1.4 test",
+        content_type="application/pdf",
     )
     response = client.post(
         reverse("reports:create"),
@@ -118,7 +125,8 @@ def test_draft_stays_private_then_sent(client, setup):
     assert client.get(report.get_absolute_url()).status_code == HTTPStatus.FORBIDDEN
     client.force_login(s["intern"])
     client.post(
-        reverse("reports:update", args=[report.pk]), {**report_data(s), "submit": "1"}
+        reverse("reports:update", args=[report.pk]),
+        {**report_data(s), "submit": "1"},
     )
     report.refresh_from_db()
     assert report.status == ReportStatus.SUBMITTED
@@ -149,7 +157,9 @@ def test_rejects_forbidden_file_type(client, setup):
     s = setup
     client.force_login(s["intern"])
     upload = SimpleUploadedFile(
-        "run.exe", b"MZ", content_type="application/octet-stream"
+        "run.exe",
+        b"MZ",
+        content_type="application/octet-stream",
     )
     response = client.post(
         reverse("reports:create"),

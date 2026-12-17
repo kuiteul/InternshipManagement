@@ -38,7 +38,10 @@ def setup(settings, tmp_path):
     Participation.objects.create(project=project, user=member)
     outsider = make_user(RoleCode.EMPLOYEE)
     task = Task.objects.create(
-        project=project, created_by=manager, validator=manager, title="Landing page"
+        project=project,
+        created_by=manager,
+        validator=manager,
+        title="Landing page",
     )
     return {
         "manager": manager,
@@ -77,7 +80,8 @@ def test_outsider_cannot_post_or_download(client, setup):
     attachment = Message.objects.get().attachments.get()
     client.force_login(s["outsider"])
     response = client.post(
-        reverse("discussions:post", args=["task", s["task"].pk]), {"body": "Hi"}
+        reverse("discussions:post", args=["task", s["task"].pk]),
+        {"body": "Hi"},
     )
     assert response.status_code == HTTPStatus.FORBIDDEN
     response = client.get(reverse("discussions:attachment", args=[attachment.pk]))

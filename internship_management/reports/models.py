@@ -74,7 +74,9 @@ class DailyReport(BaseModel):
     pending_work = models.TextField(_("pending work"), blank=True, default="")
     next_steps = models.TextField(_("next steps"), blank=True, default="")
     time_spent_minutes = models.PositiveIntegerField(
-        _("time spent (minutes)"), null=True, blank=True
+        _("time spent (minutes)"),
+        null=True,
+        blank=True,
     )
     status = models.CharField(
         _("status"),
@@ -89,8 +91,9 @@ class DailyReport(BaseModel):
         ordering = ["-report_date", "-created_at"]
         indexes = [
             models.Index(
-                fields=["recipient", "-report_date"], name="daily_reports_inbox"
-            )
+                fields=["recipient", "-report_date"],
+                name="daily_reports_inbox",
+            ),
         ]
         constraints = [
             models.CheckConstraint(
@@ -137,7 +140,7 @@ class DailyReport(BaseModel):
         """FR-041: comment or ask for clarification; this is not a validation."""
         if by.pk != self.recipient_id and by.pk != self.author_id:
             raise ValidationError(
-                _("Only the recipient or the author can answer a report.")
+                _("Only the recipient or the author can answer a report."),
             )
         if self.is_draft:
             raise ValidationError(_("A draft cannot receive feedback."))
@@ -163,7 +166,9 @@ class DailyReport(BaseModel):
 
 class ReportFeedback(BaseModel):
     report = models.ForeignKey(
-        DailyReport, on_delete=models.CASCADE, related_name="feedbacks"
+        DailyReport,
+        on_delete=models.CASCADE,
+        related_name="feedbacks",
     )
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -179,7 +184,8 @@ class ReportFeedback(BaseModel):
         ordering = ["given_at"]
         constraints = [
             models.CheckConstraint(
-                condition=~Q(message=""), name="report_feedbacks_message"
+                condition=~Q(message=""),
+                name="report_feedbacks_message",
             ),
         ]
 

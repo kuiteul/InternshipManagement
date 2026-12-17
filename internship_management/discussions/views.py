@@ -31,7 +31,9 @@ def post_message(request, kind, space_id):
     if not can_use_space(request.user, space):
         raise PermissionDenied
     form = MessageForm(
-        request.POST, request.FILES, mentionable=mentionable_users(space)
+        request.POST,
+        request.FILES,
+        mentionable=mentionable_users(space),
     )
     if form.is_valid():
         try:
@@ -58,7 +60,9 @@ def post_message(request, kind, space_id):
 def download_attachment(request, attachment_id):
     attachment = get_object_or_404(
         Attachment.objects.select_related(
-            "message", "daily_report", "task_submission__task"
+            "message",
+            "daily_report",
+            "task_submission__task",
         ),
         pk=attachment_id,
     )

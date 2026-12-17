@@ -101,7 +101,6 @@ LOCAL_APPS = [
     "internship_management.users",
     "internship_management.organization",
     "internship_management.training",
-    "internship_management.submission",
     "internship_management.attendance",
     "internship_management.notifications",
     "internship_management.projects",

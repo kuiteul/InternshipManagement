@@ -13,7 +13,9 @@ AREA = {"class": "auth-input", "rows": 3}
 
 class DailyReportForm(forms.ModelForm):
     subject = forms.ChoiceField(
-        label=_("About"), required=False, widget=forms.Select(attrs=INPUT)
+        label=_("About"),
+        required=False,
+        widget=forms.Select(attrs=INPUT),
     )
     attachment = forms.FileField(
         label=_("Attachment"),
@@ -34,7 +36,8 @@ class DailyReportForm(forms.ModelForm):
         )
         widgets = {
             "report_date": forms.DateInput(
-                attrs={**INPUT, "type": "date"}, format="%Y-%m-%d"
+                attrs={**INPUT, "type": "date"},
+                format="%Y-%m-%d",
             ),
             "completed_activities": forms.Textarea(attrs=AREA),
             "reported_progress": forms.Textarea(attrs=AREA),
@@ -42,7 +45,7 @@ class DailyReportForm(forms.ModelForm):
             "pending_work": forms.Textarea(attrs=AREA),
             "next_steps": forms.Textarea(attrs=AREA),
             "time_spent_minutes": forms.NumberInput(
-                attrs={**INPUT, "min": 0, "max": 1440}
+                attrs={**INPUT, "min": 0, "max": 1440},
             ),
         }
 
@@ -80,6 +83,8 @@ class DailyReportForm(forms.ModelForm):
 
 class FeedbackForm(forms.Form):
     kind = forms.ChoiceField(
-        label=_("Type"), choices=FeedbackKind.choices, widget=forms.Select(attrs=INPUT)
+        label=_("Type"),
+        choices=FeedbackKind.choices,
+        widget=forms.Select(attrs=INPUT),
     )
     message = forms.CharField(label=_("Message"), widget=forms.Textarea(attrs=AREA))

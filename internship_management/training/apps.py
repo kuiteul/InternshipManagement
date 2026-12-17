@@ -1,8 +1,7 @@
 from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
 
 
 class TrainingConfig(AppConfig):
     name = "internship_management.training"
-
-    def ready(self):
-        import internship_management.training.signals
+    verbose_name = _("Intern training")

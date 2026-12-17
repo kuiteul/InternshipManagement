@@ -34,13 +34,18 @@ def mentionable_users(space):
     if project is not None:
         ids = set(
             project.participations.filter(left_on__isnull=True).values_list(
-                "user_id", flat=True
+                "user_id",
+                flat=True,
             ),
         )
         ids |= {project.created_by_id, project.coordinator_id}
         if space is not project:
             ids |= {space.validator_id, space.created_by_id}
         return users.filter(pk__in=ids)
-    ids = set(task_access.assignable_users(department=space.department).values_list("pk", flat=True))
+    ids = set(
+        task_access.assignable_users(department=space.department).values_list(
+            "pk", flat=True
+        )
+    )
     ids |= {space.validator_id, space.created_by_id}
     return users.filter(pk__in=ids)
