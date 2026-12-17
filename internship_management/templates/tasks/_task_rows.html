@@ -1,0 +1,17 @@
+{% load i18n %}
+<ul class="divide-y divide-[#F1F5F9]">
+  {% for task in tasks %}
+    <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+      <span>
+        <a href="{{ task.get_absolute_url }}" class="font-semibold text-[#052152] hover:text-[#0371DA]">{{ task.title }}</a>
+        <span class="block text-xs text-[#64748B]">{{ task.scope_label }}{% if task.confirmed_deadline %} · {% translate "due" %} {{ task.confirmed_deadline|date:"M j, Y H:i" }}{% endif %}</span>
+      </span>
+      <span class="flex items-center gap-2">
+        {% if task.is_overdue %}<span class="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">{% translate "Overdue" %}</span>{% endif %}
+        <span class="rounded-full bg-[#EFF6FF] px-2.5 py-1 text-xs font-bold text-[#0352B4]">{{ task.get_status_display }} · {{ task.progress_percent }}%</span>
+      </span>
+    </li>
+  {% empty %}
+    <li class="py-3 text-sm text-[#64748B]">{{ empty_text }}</li>
+  {% endfor %}
+</ul>

@@ -87,6 +87,9 @@ def project_detail(request, project_id):
         "project": project,
         "can_manage": manage,
         "participations": project.current_participations(),
+        "project_tasks": project.tasks.filter(parent__isnull=True).select_related(
+            "project"
+        ),
         "participant_form": ParticipantForm(project=project) if manage else None,
         "status_form": ProjectStatusForm(initial={"status": project.status})
         if manage

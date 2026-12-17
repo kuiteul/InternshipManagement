@@ -1,0 +1,98 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ task.title }} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl space-y-6">
+    <a href="{% if task.parent %}{{ task.parent.get_absolute_url }}{% elif task.project %}{{ task.project.get_absolute_url }}{% else %}{% url 'tasks:list' %}{% endif %}" class="text-sm font-semibold text-[#0352B4]">← {% if task.parent %}{{ task.parent.title }}{% else %}{{ task.scope_label }}{% endif %}</a>
+
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{{ task.scope_label }}{% if task.parent %} · {% translate "subtask" %}{% endif %}</p>
+          <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#052152]">{{ task.title }}</h1>
+        </div>
+        <span class="flex gap-2">{% if task.is_overdue %}<span class="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">{% translate "Overdue" %}</span>{% endif %}<span class="rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#0352B4]">{{ task.get_status_display }}</span></span>
+      </div>
+      <div class="mt-6 h-3 rounded-full bg-[#EFF6FF]"><div class="h-3 rounded-full bg-[#0371DA]" style="width: {{ task.progress_percent }}%"></div></div>
+      <p class="mt-2 text-sm font-semibold text-[#052152]">{{ task.progress_percent }}%</p>
+      {% if task.description %}<p class="mt-4 text-sm leading-6 text-[#334155]">{{ task.description|linebreaksbr }}</p>{% endif %}
+      {% if task.cancel_reason %}<p class="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{% translate "Cancelled:" %} {{ task.cancel_reason }}</p>{% endif %}
+      <dl class="mt-6 grid gap-5 border-t border-[#E2E8F0] pt-6 sm:grid-cols-5">
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Assigned to" %}</dt><dd class="mt-1 text-[#052152]">{{ task.assignee|default:"—" }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Validator" %}</dt><dd class="mt-1 text-[#052152]">{{ task.validator }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Created by" %}</dt><dd class="mt-1 text-[#052152]">{{ task.created_by }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Deadline" %}</dt><dd class="mt-1 text-[#052152]">{{ task.confirmed_deadline|date:"M j, Y H:i"|default:"—" }}</dd></div>
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Weight" %}</dt><dd class="mt-1 text-[#052152]">{{ task.weight }}/10</dd></div>
+      </dl>
+    </section>
+
+    <div class="grid gap-6 lg:grid-cols-[2fr_1fr]">
+      <div class="space-y-6">
+        {% block task_extra %}{% include "tasks/_task_sections.html" %}{% endblock task_extra %}
+
+        <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <div class="flex items-center justify-between"><h2 class="text-lg font-bold text-[#052152]">{% translate "Subtasks" %}</h2>{% if can_add_subtask %}<a href="{% url 'tasks:create' %}?parent={{ task.id }}" class="text-sm font-bold text-[#0352B4]">+ {% translate "Add subtask" %}</a>{% endif %}</div>
+          {% translate "No subtasks." as empty %}{% include "tasks/_task_rows.html" with tasks=subtasks empty_text=empty %}
+        </section>
+
+        <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-[#052152]">{% translate "Deadline proposals" %}</h2>
+          <ul class="mt-3 divide-y divide-[#F1F5F9] text-sm">
+            {% for proposal in proposals %}
+              <li class="py-2"><strong>{{ proposal.summary }}</strong> {% translate "by" %} {{ proposal.proposed_by }} · {{ proposal.get_decision_display }}{% if proposal.decided_deadline %} → {{ proposal.decided_deadline|date:"M j, Y H:i" }}{% endif %}{% if proposal.justification %}<span class="block text-xs text-[#64748B]">{{ proposal.justification }}</span>{% endif %}{% if proposal.decision_comment %}<span class="block text-xs text-[#64748B]">{{ proposal.decided_by }}: {{ proposal.decision_comment }}</span>{% endif %}</li>
+            {% empty %}<li class="py-2 text-[#64748B]">{% translate "No proposal yet." %}</li>{% endfor %}
+          </ul>
+        </section>
+
+        <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-[#052152]">{% translate "Submissions" %}</h2>
+          <ul class="mt-3 divide-y divide-[#F1F5F9] text-sm">
+            {% for submission in submissions %}
+              <li class="py-2">{{ submission.submitted_at|date:"M j, Y H:i" }} · {{ submission.submitted_by }} · <strong>{{ submission.get_decision_display }}</strong>{% if submission.comment %}<span class="block text-xs text-[#64748B]">{{ submission.comment }}</span>{% endif %}{% if submission.rejection_reason %}<span class="block text-xs text-red-700">{{ submission.rejection_reason }}</span>{% endif %}</li>
+            {% empty %}<li class="py-2 text-[#64748B]">{% translate "No submission yet." %}</li>{% endfor %}
+          </ul>
+        </section>
+
+        <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-[#052152]">{% translate "History" %}</h2>
+          <ol class="mt-3 space-y-2 border-l-2 border-[#DCE8F5] pl-4 text-sm">
+            {% for event in events %}
+              <li><span class="text-xs text-[#64748B]">{{ event.occurred_at|date:"M j, Y H:i" }}</span> · <strong class="text-[#052152]">{{ event.get_event_type_display }}</strong> {% translate "by" %} {{ event.actor }}{% if event.progress_percent is not None %} ({{ event.progress_percent }}%){% endif %}{% if event.description %}<span class="block text-xs text-[#64748B]">{{ event.description }}</span>{% endif %}</li>
+            {% endfor %}
+          </ol>
+          <h3 class="mt-5 text-sm font-bold text-[#052152]">{% translate "Assignments" %}</h3>
+          <ul class="mt-2 text-xs text-[#64748B]">{% for a in assignments %}<li>{{ a.assignee }} · {{ a.assigned_at|date:"M j, Y" }}{% if a.ended_at %} → {{ a.ended_at|date:"M j, Y" }} ({{ a.get_end_reason_display }}){% endif %}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+        </section>
+      </div>
+
+      <aside class="space-y-4">
+        {% if is_assignee and task.is_open and task.status != "SUBMITTED" %}
+          {% translate "Update progress" as h %}{% translate "Save" as b %}{% include "tasks/_action.html" with action="progress" form=forms.progress heading=h button=b %}
+          {% translate "Submit the work" as h %}{% translate "Submit for validation" as b %}{% include "tasks/_action.html" with action="submit" form=forms.submit heading=h button=b %}
+          {% if not pending_proposal %}{% translate "Propose a deadline" as h %}{% translate "Propose" as b %}{% include "tasks/_action.html" with action="propose" form=forms.proposal heading=h button=b %}{% endif %}
+        {% endif %}
+        {% if is_validator and pending_submission %}
+          {% translate "Review the submission" as h %}{% translate "Record decision" as b %}{% include "tasks/_action.html" with action="review" form=forms.review heading=h button=b %}
+        {% endif %}
+        {% if can_manage and pending_proposal %}
+          {% blocktranslate with value=pending_proposal.summary asvar h %}Deadline proposed: {{ value }}{% endblocktranslate %}{% translate "Decide" as b %}{% include "tasks/_action.html" with action="decide-proposal" form=forms.proposal_decision heading=h button=b %}
+        {% endif %}
+        {% if can_manage %}
+          {% translate "Assign or reassign" as h %}{% translate "Assign" as b %}{% include "tasks/_action.html" with action="assign" form=forms.assign heading=h button=b %}
+          {% translate "Change the deadline" as h %}{% translate "Change" as b %}{% include "tasks/_action.html" with action="deadline" form=forms.deadline heading=h button=b %}
+          {% translate "Cancel the task" as h %}{% translate "Cancel task" as b %}{% include "tasks/_action.html" with action="cancel" form=forms.cancel heading=h button=b danger=True %}
+        {% endif %}
+        {% if task.status == "VALIDATED" and not pending_reopen %}
+          {% translate "Ask to reopen" as h %}{% translate "Send request" as b %}{% include "tasks/_action.html" with action="reopen" form=forms.reopen heading=h button=b %}
+        {% endif %}
+        {% if pending_reopen and can_decide_reopen %}
+          {% blocktranslate with who=pending_reopen.requested_by reason=pending_reopen.reason asvar h %}{{ who }} asks to reopen: {{ reason }}{% endblocktranslate %}{% translate "Decide" as b %}{% include "tasks/_action.html" with action="decide-reopen" form=forms.reopen_decision heading=h button=b %}
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</main>
+{% endblock content %}
