@@ -24,6 +24,7 @@ from .forms import ProposalForm
 from .forms import ReasonForm
 from .forms import ReopenDecisionForm
 from .forms import ReviewForm
+from .forms import SubmitForm
 from .forms import TaskForm
 from .models import Task
 
@@ -152,7 +153,9 @@ def task_detail(request, task_id):
         "proposals": task.deadline_proposals.select_related(
             "proposed_by", "decided_by"
         ),
-        "submissions": task.submissions.select_related("submitted_by", "reviewed_by"),
+        "submissions": task.submissions.select_related("submitted_by", "reviewed_by").prefetch_related(
+            "attachments",
+        ),
         "assignments": task.assignments.select_related("assignee", "assigned_by"),
         "forms": {
             "assign": AssignForm(assignees=assignees),
@@ -160,7 +163,7 @@ def task_detail(request, task_id):
             "proposal_decision": ProposalDecisionForm(),
             "deadline": DeadlineForm(),
             "progress": ProgressForm(initial={"percent": task.progress_percent}),
-            "submit": CommentForm(),
+            "submit": SubmitForm(),
             "review": ReviewForm(),
             "reopen": ReasonForm(),
             "reopen_decision": ReopenDecisionForm(),
@@ -225,9 +228,14 @@ def task_action(request, task_id, action):  # noqa: C901, PLR0912
             _require_valid(form)
             task.update_progress(user, form.cleaned_data["percent"])
         elif action == "submit":
-            form = CommentForm(post)
+            form = SubmitForm(post, request.FILES)
             _require_valid(form)
-            task.submit(user, form.cleaned_data["text"])
+            with transaction.atomic():
+                submission = task.submit(user, form.cleaned_data["text"])
+                if form.cleaned_data.get("attachment"):
+                    from internship_management.discussions.models import Attachment  # noqa: PLC0415
+
+                    Attachment.store(form.cleaned_data["attachment"], user, task_submission=submission)
         elif action == "review":
             form = ReviewForm(post)
             _require_valid(form)

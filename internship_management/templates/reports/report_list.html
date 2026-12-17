@@ -1,0 +1,34 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Daily reports" %} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-5xl space-y-6">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{% translate "Reporting" %}</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#052152]">{% translate "Daily reports" %}</h1>
+      </div>
+      <a href="{% url 'reports:create' %}" class="rounded-xl bg-[#0371DA] px-4 py-3 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Write today's report" %}</a>
+    </div>
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-[#052152]">{% translate "Received" %}</h2>
+      <ul class="mt-3 divide-y divide-[#F1F5F9]">
+        {% for report in received %}
+          <li class="flex flex-wrap items-center justify-between gap-3 py-3"><a href="{{ report.get_absolute_url }}" class="font-semibold text-[#052152] hover:text-[#0371DA]">{{ report.author }} · {{ report.report_date|date:"M j, Y" }}</a><span class="text-xs text-[#64748B]">{{ report.subject|default:_("General") }} · <strong>{{ report.get_status_display }}</strong></span></li>
+        {% empty %}<li class="py-3 text-sm text-[#64748B]">{% translate "No report received." %}</li>{% endfor %}
+      </ul>
+    </section>
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-[#052152]">{% translate "Sent" %}</h2>
+      <ul class="mt-3 divide-y divide-[#F1F5F9]">
+        {% for report in sent %}
+          <li class="flex flex-wrap items-center justify-between gap-3 py-3"><a href="{{ report.get_absolute_url }}" class="font-semibold text-[#052152] hover:text-[#0371DA]">{{ report.report_date|date:"M j, Y" }} → {{ report.recipient }}</a><span class="text-xs text-[#64748B]">{{ report.subject|default:_("General") }} · <strong>{{ report.get_status_display }}</strong></span></li>
+        {% empty %}<li class="py-3 text-sm text-[#64748B]">{% translate "You have not written any report yet." %}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</main>
+{% endblock content %}

@@ -106,6 +106,8 @@ LOCAL_APPS = [
     "internship_management.notifications",
     "internship_management.projects",
     "internship_management.tasks",
+    "internship_management.reports",
+    "internship_management.discussions",
     "core",
     "phonenumber_field",
     # Your stuff: custom apps go here

@@ -1,0 +1,23 @@
+{% load i18n %}
+{% if allowed %}
+<section id="discussion" class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-[#052152]">{% translate "Discussion" %}</h2>
+  <ol class="mt-4 space-y-4">
+    {% for message in thread %}
+      <li class="rounded-xl {% if message.author_id == request.user.pk %}bg-[#EFF6FF]{% else %}bg-[#F8FAFC]{% endif %} p-4">
+        <p class="text-xs text-[#64748B]"><strong class="text-[#052152]">{{ message.author }}</strong> · {{ message.sent_at|date:"M j, Y H:i" }}{% if message.mentions.all %} · {% for user in message.mentions.all %}@{{ user }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+        <p class="mt-1 text-sm leading-6 text-[#334155]">{{ message.body|linebreaksbr }}</p>
+        {% for file in message.attachments.all %}<a href="{% url 'discussions:attachment' file.id %}" class="mt-2 inline-block text-xs font-bold text-[#0352B4] hover:underline">📎 {{ file.file_name }} ({{ file.size_bytes|filesizeformat }})</a>{% endfor %}
+      </li>
+    {% empty %}
+      <li class="text-sm text-[#64748B]">{% translate "No messages yet. Start the conversation." %}</li>
+    {% endfor %}
+  </ol>
+  <form method="post" enctype="multipart/form-data" action="{% url 'discussions:post' kind space.id %}" class="mt-5 space-y-3 border-t border-[#E2E8F0] pt-5">
+    {% csrf_token %}
+    {% include "users/_field.html" with field=form.body %}
+    <div class="grid gap-3 sm:grid-cols-2">{% include "users/_field.html" with field=form.mentions %}{% include "users/_field.html" with field=form.attachment %}</div>
+    <button class="rounded-xl bg-[#0371DA] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Send" %}</button>
+  </form>
+</section>
+{% endif %}

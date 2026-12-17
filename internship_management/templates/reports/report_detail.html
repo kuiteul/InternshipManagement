@@ -1,0 +1,47 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Daily report" %} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-3xl space-y-6">
+    <a href="{% url 'reports:list' %}" class="text-sm font-semibold text-[#0352B4]">← {% translate "Back to reports" %}</a>
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{{ report.report_date|date:"l j F Y" }}</p>
+          <h1 class="mt-2 text-2xl font-bold text-[#052152]">{{ report.author }} → {{ report.recipient }}</h1>
+          <p class="mt-1 text-sm text-[#64748B]">{% if report.task %}<a class="text-[#0352B4]" href="{{ report.task.get_absolute_url }}">{{ report.task }}</a>{% elif report.project %}<a class="text-[#0352B4]" href="{{ report.project.get_absolute_url }}">{{ report.project }}</a>{% else %}{% translate "General report" %}{% endif %}{% if report.time_spent_minutes is not None %} · {{ report.time_spent_minutes }} min{% endif %}</p>
+        </div>
+        <span class="rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#0352B4]">{{ report.get_status_display }}</span>
+      </div>
+      <dl class="mt-6 space-y-4 text-sm">
+        <div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Completed activities" %}</dt><dd class="mt-1 leading-6 text-[#334155]">{{ report.completed_activities|linebreaksbr }}</dd></div>
+        {% if report.reported_progress %}<div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Progress" %}</dt><dd class="mt-1 leading-6 text-[#334155]">{{ report.reported_progress|linebreaksbr }}</dd></div>{% endif %}
+        {% if report.challenges %}<div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Challenges" %}</dt><dd class="mt-1 leading-6 text-[#334155]">{{ report.challenges|linebreaksbr }}</dd></div>{% endif %}
+        {% if report.pending_work %}<div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Pending work" %}</dt><dd class="mt-1 leading-6 text-[#334155]">{{ report.pending_work|linebreaksbr }}</dd></div>{% endif %}
+        {% if report.next_steps %}<div><dt class="text-xs font-bold uppercase tracking-wide text-[#64748B]">{% translate "Next steps" %}</dt><dd class="mt-1 leading-6 text-[#334155]">{{ report.next_steps|linebreaksbr }}</dd></div>{% endif %}
+      </dl>
+      {% for file in attachments %}<a href="{% url 'discussions:attachment' file.id %}" class="mt-4 inline-block text-xs font-bold text-[#0352B4] hover:underline">📎 {{ file.file_name }}</a>{% endfor %}
+      {% if report.is_draft and report.author_id == request.user.pk %}<a href="{% url 'reports:update' report.id %}" class="mt-6 inline-block rounded-xl border border-[#0371DA] px-4 py-2.5 text-sm font-bold text-[#0352B4]">{% translate "Edit and send" %}</a>{% endif %}
+    </section>
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-[#052152]">{% translate "Feedback" %}</h2>
+      <ol class="mt-4 space-y-3">
+        {% for feedback in feedbacks %}
+          <li class="rounded-xl {% if feedback.kind == 'CLARIFICATION_REQUEST' %}bg-amber-50{% else %}bg-[#F8FAFC]{% endif %} p-4 text-sm"><p class="text-xs text-[#64748B]"><strong class="text-[#052152]">{{ feedback.author }}</strong> · {{ feedback.get_kind_display }} · {{ feedback.given_at|date:"M j, Y H:i" }}</p><p class="mt-1 leading-6 text-[#334155]">{{ feedback.message|linebreaksbr }}</p></li>
+        {% empty %}<li class="text-sm text-[#64748B]">{% translate "No feedback yet." %}</li>{% endfor %}
+      </ol>
+      {% if form %}
+        <form method="post" action="{% url 'reports:feedback' report.id %}" class="mt-5 space-y-3 border-t border-[#E2E8F0] pt-5">
+          {% csrf_token %}
+          {% include "users/_field.html" with field=form.kind %}
+          {% include "users/_field.html" with field=form.message %}
+          <button class="rounded-xl bg-[#0371DA] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Send" %}</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% endblock content %}
