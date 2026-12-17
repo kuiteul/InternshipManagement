@@ -174,29 +174,45 @@ class User(AbstractUser):
             start_date__lte=on,
         ).filter(Q(end_date__isnull=True) | Q(end_date__gte=on))
 
-    def permission_codes(self) -> set[str]:
-        """Codes from the role plus every active delegation."""
+    def permission_codes(self, department=None) -> set[str]:
+        """Codes from the role plus every active delegation.
+
+        With `department`, only what applies there counts: a department
+        manager's role permissions apply in the departments they manage, and a
+        delegation applies company-wide or in its own department.
+        """
         if not self.is_active:
             return set()
-        codes = self.role_permission_codes()
+        codes: set[str] = set()
+        if (
+            department is None
+            or self.role.code != RoleCode.DEPARTMENT_MANAGER
+            or department.manager_id == self.id
+        ):
+            codes = self.role_permission_codes()
+        delegations = self.active_delegations()
+        if department is not None:
+            delegations = delegations.filter(
+                Q(department__isnull=True) | Q(department=department),
+            )
         codes |= set(
             Permission.objects.filter(
-                delegations__in=self.active_delegations(),
+                delegations__in=delegations,
             ).values_list("code", flat=True),
         )
         return codes
 
-    def has_access(self, code: str) -> bool:
+    def has_access(self, code: str, department=None) -> bool:
         """Whether the user may perform the business action `code`.
 
-        Superusers keep full access for platform administration. Department
-        scope on delegations is checked once departments exist.
+        Pass `department` when the action targets one department (FR-006).
+        Superusers keep full access for platform administration.
         """
         if not self.is_active:
             return False
         if self.is_superuser:
             return True
-        return code in self.permission_codes()
+        return code in self.permission_codes(department=department)
 
 
 class Delegation(BaseModel):
@@ -214,7 +230,15 @@ class Delegation(BaseModel):
         related_name="delegations_received",
         verbose_name=_("granted to"),
     )
-    # department (optional scope) is added with the departments app.
+    department = models.ForeignKey(
+        "organization.Department",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="delegations",
+        verbose_name=_("department"),
+        help_text=_("Leave empty for a company-wide delegation."),
+    )
     permissions = models.ManyToManyField(
         Permission,
         through="DelegationPermission",
@@ -254,9 +278,9 @@ class Delegation(BaseModel):
         """Attach permissions, refusing any the granter does not hold."""
         permissions = list(permissions)
         held = (
-            self.granted_by.permission_codes()
-            if not self.granted_by.is_superuser
-            else None
+            None
+            if self.granted_by.is_superuser
+            else self.granted_by.permission_codes(department=self.department)
         )
         if held is not None:
             missing = sorted(p.code for p in permissions if p.code not in held)

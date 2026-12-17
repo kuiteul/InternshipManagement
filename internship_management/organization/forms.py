@@ -9,6 +9,9 @@ from django.utils.translation import gettext_lazy as _
 from internship_management.users.models import Role
 from utils.enum import RoleCode
 
+from internship_management.users.models import User
+
+from .models import Department
 from .models import Invitation
 
 
@@ -96,3 +99,41 @@ class InvitationAccountSetupForm(forms.Form):
         if cleaned_data.get("password1") != cleaned_data.get("password2"):
             raise forms.ValidationError(_("The passwords do not match."))
         return cleaned_data
+
+
+class DepartmentForm(forms.ModelForm):
+    class Meta:
+        model = Department
+        fields = ("name", "code", "description")
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "auth-input"}),
+            "code": forms.TextInput(attrs={"class": "auth-input"}),
+            "description": forms.Textarea(attrs={"class": "auth-input", "rows": 4}),
+        }
+
+    def _check_unique(self, field, value):
+        clash = Department.objects.filter(**{f"{field}__iexact": value})
+        if self.instance.pk:
+            clash = clash.exclude(pk=self.instance.pk)
+        if clash.exists():
+            raise forms.ValidationError(_("A department already uses this value."))
+        return value
+
+    def clean_name(self):
+        return self._check_unique("name", self.cleaned_data["name"].strip())
+
+    def clean_code(self):
+        return self._check_unique("code", self.cleaned_data["code"].strip().upper())
+
+
+class AppointManagerForm(forms.Form):
+    manager = forms.ModelChoiceField(
+        label=_("Department manager"),
+        queryset=User.objects.filter(
+            is_active=True,
+            role__code__in=[RoleCode.DEPARTMENT_MANAGER, RoleCode.COMPANY_MANAGER],
+        ).order_by("last_name", "first_name"),
+        required=False,
+        empty_label=_("No manager"),
+        widget=forms.Select(attrs={"class": "auth-input"}),
+    )
