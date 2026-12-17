@@ -59,7 +59,7 @@ class SignupForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ("name", "email")
+        fields = ("first_name", "last_name", "email")
 
     def clean(self):
         cleaned_data = super().clean()
@@ -77,6 +77,11 @@ class SignupForm(forms.ModelForm):
     def save(self, commit=True):
         user = super().save(commit=False)
         user.set_password(self.cleaned_data["password1"])
+        if not user.role_id:
+            # Self-registration is for interns; other roles join by invitation.
+            from .models import Role  # noqa: PLC0415
+
+            user.role = Role.get("INTERN")
 
         if commit:
             user.save()
@@ -129,7 +134,7 @@ class UserAdminCreationForm(admin_forms.AdminUserCreationForm):
 
     class Meta(admin_forms.UserCreationForm.Meta):
         model = User
-        fields = ("email",)
+        fields = ("email", "first_name", "last_name", "role")
         field_classes = {"email": EmailField}
         error_messages = {
             "email": {

@@ -6,11 +6,19 @@ from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from internship_management.users.models import Role
+from utils.enum import RoleCode
+
 from .models import Invitation
 
 
 class InvitationForm(forms.ModelForm):
-    """Form used by administrators to invite an intern or supervisor."""
+    """Invite a person by email with one standard role (FR-001)."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Company managers are created by the platform administrator, not invited.
+        self.fields["role"].queryset = Role.objects.exclude(code=RoleCode.COMPANY_MANAGER)
 
     class Meta:
         model = Invitation
@@ -45,11 +53,18 @@ class InvitationForm(forms.ModelForm):
 class InvitationAccountSetupForm(forms.Form):
     """Account credentials for a recipient; the invitation supplies the role."""
 
-    name = forms.CharField(
-        label=_("Full name"),
-        max_length=255,
+    first_name = forms.CharField(
+        label=_("First name"),
+        max_length=100,
         widget=forms.TextInput(
-            attrs={"class": "auth-input", "autocomplete": "name"},
+            attrs={"class": "auth-input", "autocomplete": "given-name"},
+        ),
+    )
+    last_name = forms.CharField(
+        label=_("Last name"),
+        max_length=100,
+        widget=forms.TextInput(
+            attrs={"class": "auth-input", "autocomplete": "family-name"},
         ),
     )
     password1 = forms.CharField(

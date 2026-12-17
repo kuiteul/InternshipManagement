@@ -98,8 +98,8 @@ class InternEnrollmentAdmin(admin.ModelAdmin):
     )
 
     search_fields = (
-        "intern__name",
-        "intern__user__email",
+        "intern__last_name",
+        "intern__email",
         "group__name",
     )
 
@@ -121,8 +121,8 @@ class SupervisionAdmin(admin.ModelAdmin):
     )
 
     search_fields = (
-        "supervisor__name",
-        "supervisor__user__email",
+        "supervisor__last_name",
+        "supervisor__email",
         "group__name",
     )
 

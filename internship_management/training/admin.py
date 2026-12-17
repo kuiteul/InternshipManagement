@@ -23,7 +23,7 @@ class TrainingProgramAdmin(admin.ModelAdmin):
     search_fields = (
         "name",
         "group__name",
-        "created_by__name",
+        "created_by__last_name",
     )
 
     ordering = ("-created_at",)

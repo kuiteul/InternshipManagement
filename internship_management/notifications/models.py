@@ -8,18 +8,18 @@ from utils.enum import NotificationType
 
 class Notification(BaseModel):
     intern = models.ForeignKey(
-        "users.Intern",
+        "users.User",
         on_delete=models.CASCADE,
-        related_name="notifications",
+        related_name="intern_notifications",
         verbose_name=_("intern"),
         null=True,
         blank=True,
     )
 
     supervisor = models.ForeignKey(
-        "users.Supervisor",
+        "users.User",
         on_delete=models.CASCADE,
-        related_name="notifications",
+        related_name="supervisor_notifications",
         verbose_name=_("supervisor"),
         null=True,
         blank=True,

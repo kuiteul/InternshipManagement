@@ -30,6 +30,9 @@ class TestUserAdminCreationForm:
         form = UserAdminCreationForm(
             {
                 "email": user.email,
+                "first_name": user.first_name,
+                "last_name": user.last_name,
+                "role": user.role_id,
                 "password1": user.password,
                 "password2": user.password,
             },

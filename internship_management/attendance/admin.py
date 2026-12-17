@@ -21,9 +21,9 @@ class AttendanceAdmin(admin.ModelAdmin):
     )
 
     search_fields = (
-        "enrollment__intern__name",
-        "enrollment__intern__user__email",
-        "marked_by__name",
+        "enrollment__intern__last_name",
+        "enrollment__intern__email",
+        "marked_by__last_name",
     )
 
     ordering = ("-date",)

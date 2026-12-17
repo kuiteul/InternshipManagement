@@ -14,8 +14,8 @@ class AssignmentSubmissionAdmin(admin.ModelAdmin):
     )
     list_filter = ("status", "submitted_at")
     search_fields = (
-        "intern__name",
-        "intern__user__email",
+        "intern__last_name",
+        "intern__email",
         "assignment__title",
     )
     readonly_fields = ("created_at", "updated_at")
@@ -31,8 +31,8 @@ class DailyReportAdmin(admin.ModelAdmin):
     )
     list_filter = ("status", "report_date")
     search_fields = (
-        "intern__name",
-        "intern__user__email",
+        "intern__last_name",
+        "intern__email",
     )
     readonly_fields = ("created_at", "updated_at")
 
@@ -48,7 +48,7 @@ class FeedbackAdmin(admin.ModelAdmin):
     )
     list_filter = ("sticker", "created_at")
     search_fields = (
-        "supervisor__name",
+        "supervisor__last_name",
         "comment",
     )
     readonly_fields = ("created_at", "updated_at")
@@ -63,8 +63,8 @@ class ProgressAdmin(admin.ModelAdmin):
         "percentage",
     )
     search_fields = (
-        "enrollment__intern__name",
-        "enrollment__intern__user__email",
+        "enrollment__intern__last_name",
+        "enrollment__intern__email",
     )
     readonly_fields = (
         "total_assignments",

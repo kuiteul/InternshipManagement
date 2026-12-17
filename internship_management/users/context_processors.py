@@ -1,8 +1,11 @@
-# from django.conf import settings
+def account_role(request):
+    """Expose the signed-in user's dashboard space and role name to templates.
 
+    `role` picks the dashboard navigation; views may still override it.
+    """
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return {}
+    from .views import dashboard_space  # noqa: PLC0415
 
-# def allauth_settings(request):
-#     """Expose some settings from django-allauth in templates."""
-#     return {
-#         "ACCOUNT_ALLOW_REGISTRATION": settings.ACCOUNT_ALLOW_REGISTRATION,
-#     }
+    return {"role": dashboard_space(user), "role_label": user.role.name}

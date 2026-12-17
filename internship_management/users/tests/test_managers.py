@@ -45,6 +45,10 @@ def test_createsuperuser_command():
         "createsuperuser",
         "--email",
         "henry@example.com",
+        "--first_name",
+        "Henry",
+        "--last_name",
+        "Ford",
         interactive=False,
         stdout=out,
     )
