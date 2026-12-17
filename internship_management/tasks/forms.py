@@ -117,6 +117,11 @@ class CommentForm(forms.Form):
     )
 
 
+class SubmitForm(forms.Form):
+    text = forms.CharField(label=_("Comment"), required=False, widget=forms.Textarea(attrs={**INPUT, "rows": 2}))
+    attachment = forms.FileField(label=_("Attachment"), required=False, widget=forms.ClearableFileInput(attrs=INPUT))
+
+
 class ReasonForm(forms.Form):
     text = forms.CharField(
         label=_("Reason"), widget=forms.Textarea(attrs={**INPUT, "rows": 2})

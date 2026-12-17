@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n discussions %}
 <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
   <div class="flex items-center justify-between">
     <h2 class="text-lg font-bold text-[#052152]">{% translate "Tasks" %}</h2>
@@ -6,3 +6,5 @@
   </div>
   {% translate "No tasks yet." as empty %}{% include "tasks/_task_rows.html" with tasks=project_tasks empty_text=empty %}
 </section>
+
+{% discussion project %}

@@ -162,3 +162,15 @@ class TaskEventType(models.TextChoices):
     REOPEN_REQUESTED = "REOPEN_REQUESTED", _("Reopen requested")
     REOPENED = "REOPENED", _("Reopened")
     CANCELLED = "CANCELLED", _("Cancelled")
+
+
+class ReportStatus(models.TextChoices):
+    DRAFT = "DRAFT", _("Draft")
+    SUBMITTED = "SUBMITTED", _("Submitted")
+    ACKNOWLEDGED = "ACKNOWLEDGED", _("Acknowledged")
+    CLARIFICATION_REQUESTED = "CLARIFICATION_REQUESTED", _("Clarification requested")
+
+
+class FeedbackKind(models.TextChoices):
+    COMMENT = "COMMENT", _("Comment")
+    CLARIFICATION_REQUEST = "CLARIFICATION_REQUEST", _("Clarification request")

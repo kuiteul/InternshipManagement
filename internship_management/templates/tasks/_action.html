@@ -1,5 +1,5 @@
 {% load i18n %}
-<form method="post" action="{% url 'tasks:action' task.id action %}" class="space-y-3 rounded-xl border border-[#E2E8F0] p-4">
+<form method="post" enctype="multipart/form-data" action="{% url 'tasks:action' task.id action %}" class="space-y-3 rounded-xl border border-[#E2E8F0] p-4">
   {% csrf_token %}
   <h3 class="text-sm font-bold text-[#052152]">{{ heading }}</h3>
   {% for field in form.visible_fields %}{% include "users/_field.html" with field=field %}{% endfor %}

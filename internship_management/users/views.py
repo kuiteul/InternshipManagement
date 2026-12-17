@@ -32,8 +32,8 @@ from internship_management.organization.models import Invitation
 from internship_management.organization.models import Speciality
 from internship_management.organization.models import Supervision
 from internship_management.submission.models import AssignmentSubmission
-from internship_management.submission.models import DailyReport
-from internship_management.submission.models import Progress
+from internship_management.reports.models import DailyReport
+from internship_management.tasks.models import Task
 from internship_management.training.models import Assignment
 from utils.enum import RoleCode
 
@@ -136,7 +136,8 @@ def dashboard(request):
     if role == "ADMIN":
         total_attendance = Attendance.objects.count()
         present_attendance = Attendance.objects.filter(status="PRESENT").count()
-        progress_values = [progress.percentage for progress in Progress.objects.select_related("enrollment__group")]
+        live_tasks = Task.objects.exclude(status="CANCELLED")
+        validated_tasks = live_tasks.filter(status="VALIDATED").count()
         context.update(
             {
                 "stats": [
@@ -146,7 +147,7 @@ def dashboard(request):
                     {"label": "Departments", "value": Speciality.objects.count(), "tone": "bright"},
                 ],
                 "attendance_rate": round((present_attendance / total_attendance) * 100) if total_attendance else 0,
-                "progress_rate": round(sum(progress_values) / len(progress_values)) if progress_values else 0,
+                "progress_rate": round(validated_tasks * 100 / live_tasks.count()) if live_tasks.count() else 0,
                 "pending_invitations": Invitation.objects.filter(status="PENDING").count(),
                 "pending_reviews": AssignmentSubmission.objects.filter(status="SUBMITTED").count(),
                 "recent_users": User.objects.order_by("-date_joined")[:5],
@@ -166,7 +167,7 @@ def dashboard(request):
                     {"label": "Assigned interns", "value": enrollments.values("intern_id").distinct().count(), "tone": "blue"},
                     {"label": "Attendance rate", "value": f"{round((present_attendance / total_attendance) * 100) if total_attendance else 0}%", "tone": "green"},
                     {"label": "Pending submissions", "value": AssignmentSubmission.objects.filter(intern_id__in=intern_ids, status="SUBMITTED").count(), "tone": "bright"},
-                    {"label": "Reports to review", "value": DailyReport.objects.filter(intern_id__in=intern_ids, status="SUBMITTED").count(), "tone": "navy"},
+                    {"label": "Reports to review", "value": DailyReport.objects.filter(recipient=supervisor, status="SUBMITTED").count(), "tone": "navy"},
                 ],
                 "assigned_interns": enrollments[:8],
                 "active_groups": supervisions.select_related("group__speciality"),
@@ -192,7 +193,7 @@ def dashboard(request):
                     {"label": _("Submitted"), "value": submissions.filter(status__in=["SUBMITTED", "VALIDATED"]).count(), "tone": "navy", "icon": "report"},
                 ],
                 "enrollments": enrollments,
-                "recent_reports": DailyReport.objects.filter(intern=intern).order_by("-report_date")[:5],
+                "recent_reports": DailyReport.objects.filter(author=intern).order_by("-report_date")[:5],
                 "recent_submissions": submissions.select_related("assignment").order_by("-updated_at")[:5],
                 "unread_notifications": Notification.objects.filter(intern=intern, is_read=False).count(),
             },
