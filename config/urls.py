@@ -26,6 +26,7 @@ urlpatterns = [
     path("users/", include("internship_management.users.urls", )),
     path("invitations/", include("internship_management.organization.urls")),
     path("departments/", include("internship_management.organization.department_urls")),
+    path("projects/", include("internship_management.projects.urls")),
     #path("accounts/", include("allauth.urls")),
     # Your stuff: custom urls includes go here
     # ...
