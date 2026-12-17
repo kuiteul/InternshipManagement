@@ -1,0 +1,52 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Attendance" %} · InPACE{% endblock title %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-5rem)] px-5 py-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-4xl space-y-6">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#0371DA]">{% now "l j F Y" %}</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#052152]">{% translate "Attendance" %}</h1>
+        <p class="mt-2 text-sm text-[#64748B]">{% blocktranslate with start=workday_start|time:"H:i" %}The working day starts at {{ start }}.{% endblocktranslate %}</p>
+      </div>
+      {% if can_record %}<a href="{% url 'attendance:sheet' %}" class="rounded-xl border border-[#0371DA] px-4 py-3 text-sm font-bold text-[#0352B4] hover:bg-[#EFF6FF]">{% translate "Team attendance sheet" %}</a>{% endif %}
+    </div>
+
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-lg font-bold text-[#052152]">{% translate "Today" %}</h2>
+          {% if today %}
+            <p class="mt-1 text-sm text-[#334155]"><strong>{{ today.get_status_display }}</strong>{% if today.check_in %} · {% translate "in" %} {{ today.check_in|time:"H:i" }}{% endif %}{% if today.check_out %} · {% translate "out" %} {{ today.check_out|time:"H:i" }}{% endif %} <span class="text-xs text-[#64748B]">({{ today.get_method_display }})</span></p>
+          {% else %}
+            <p class="mt-1 text-sm text-[#64748B]">{% translate "You have not checked in yet." %}</p>
+          {% endif %}
+        </div>
+        {% if not today %}
+          <form method="post" action="{% url 'attendance:check_in' %}">{% csrf_token %}<button class="rounded-xl bg-[#0371DA] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#0352B4]">{% translate "Check in" %}</button></form>
+        {% elif today.check_in and not today.check_out %}
+          <form method="post" action="{% url 'attendance:check_out' %}">{% csrf_token %}<button class="rounded-xl bg-[#052152] px-6 py-3.5 text-sm font-bold text-white">{% translate "Check out" %}</button></form>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-[#052152]">{% translate "Last 30 days" %}</h2>
+        <span class="rounded-full bg-[#E8F9E5] px-3 py-1 text-xs font-bold text-[#168438]">{{ rate }}% {% translate "attendance" %}</span>
+      </div>
+      <table class="mt-4 w-full text-left text-sm">
+        <thead class="text-xs uppercase tracking-wide text-[#64748B]"><tr><th class="py-2">{% translate "Date" %}</th><th>{% translate "Status" %}</th><th>{% translate "In" %}</th><th>{% translate "Out" %}</th></tr></thead>
+        <tbody>
+          {% for record in history %}
+            <tr class="border-t border-[#F1F5F9]"><td class="py-2">{{ record.work_date|date:"D j M" }}</td><td><span class="font-semibold {% if record.status == 'ABSENT' %}text-red-600{% elif record.status == 'LATE' %}text-amber-600{% else %}text-[#168438]{% endif %}">{{ record.get_status_display }}</span></td><td>{{ record.check_in|time:"H:i"|default:"—" }}</td><td>{{ record.check_out|time:"H:i"|default:"—" }}</td></tr>
+          {% empty %}<tr><td colspan="4" class="py-6 text-center text-[#64748B]">{% translate "No record yet." %}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</main>
+{% endblock content %}
