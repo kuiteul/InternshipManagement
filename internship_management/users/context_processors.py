@@ -10,6 +10,6 @@ def account_role(request):
 
     return {
         "role": dashboard_space(user),
-        "role_label": user.role.name,
+        "role_label": user.role.get_code_display(),
         "unread_notifications": user.notifications.unread().count(),
     }

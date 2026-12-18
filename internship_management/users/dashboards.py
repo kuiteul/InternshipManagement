@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 
+from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -19,10 +20,12 @@ from internship_management.training.models import AssignmentSubmission
 from internship_management.training.models import Group
 from internship_management.users.models import User
 from utils.enum import AssignmentStatus
+from utils.enum import DeadlineDecision
 from utils.enum import EnrollmentStatus
 from utils.enum import MembershipStatus
 from utils.enum import ModuleStatus
 from utils.enum import ProjectStatus
+from utils.enum import ReopenDecision
 from utils.enum import ReportStatus
 from utils.enum import RoleCode
 from utils.enum import SubmissionStatus
@@ -42,7 +45,7 @@ def item(label, meta="", url="", badge=""):
     return {"label": label, "meta": meta, "url": url, "badge": badge}
 
 
-def _task_items(tasks):
+def _task_items(tasks, badge=None):
     return [
         item(
             t.title,
@@ -50,10 +53,20 @@ def _task_items(tasks):
             if t.project_id
             else (t.department.name if t.department_id else ""),
             t.get_absolute_url(),
-            _("Overdue") if t.is_overdue else t.get_status_display(),
+            badge(t)
+            if badge
+            else (_("Overdue") if t.is_overdue else t.get_status_display()),
         )
         for t in tasks[:6]
     ]
+
+
+def _review_badge(task):
+    if task.status == TaskStatus.SUBMITTED:
+        return task.get_status_display()
+    if task.pending_reopen():
+        return _("Reopen requested")
+    return _("Deadline proposed")
 
 
 def _company(user):
@@ -133,7 +146,17 @@ def _company(user):
 def _staff(user):
     tasks = Task.objects.select_related("project", "department")
     mine = tasks.assigned_to(user).open()
-    to_review = tasks.filter(validator=user, status=TaskStatus.SUBMITTED)
+    # Everything that waits on this validator: submitted work, a deadline
+    # proposal (FR-025) or a request to reopen (FR-030).
+    to_review = (
+        tasks.filter(validator=user)
+        .filter(
+            Q(status=TaskStatus.SUBMITTED)
+            | Q(deadline_proposals__decision=DeadlineDecision.PENDING)
+            | Q(reopen_requests__decision=ReopenDecision.PENDING)
+        )
+        .distinct()
+    )
     reports = DailyReport.objects.filter(
         recipient=user, status=ReportStatus.SUBMITTED
     ).select_related("author")
@@ -153,7 +176,7 @@ def _staff(user):
         ),
         panel(
             _("Waiting for my review"),
-            _task_items(to_review)
+            _task_items(to_review, badge=_review_badge)
             + [
                 item(
                     f"{s.intern} · {s.assignment}",

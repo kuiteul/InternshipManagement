@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-08 15:40+0000\n"
-"Language: fr-FR\n"
+"POT-Creation-Date: 2026-12-18 23:36+0100\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -16,421 +16,1201 @@ msgstr ""
 
 #: core/models.py:35
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: core/models.py:40
 msgid "Created at"
-msgstr ""
+msgstr "Créé le"
 
-#: core/models.py:48
+#: core/models.py:48 internship_management/templates/tasks/task_detail.html:26
 msgid "Created by"
-msgstr ""
+msgstr "Créé par"
 
 #: core/models.py:53
 msgid "Updated at"
-msgstr ""
+msgstr "Modifié le"
 
 #: core/models.py:61
 msgid "Updated by"
-msgstr ""
+msgstr "Modifié par"
 
 #: core/models.py:66
 msgid "Is deleted"
-msgstr ""
+msgstr "Supprimé"
 
 #: core/models.py:67
 msgid ""
 "Soft-delete flag. Deactivated records are excluded from default queries."
 msgstr ""
+"Indicateur de suppression logique. Les enregistrements désactivés sont "
+"exclus des requêtes par défaut."
 
-#: internship_management/attendance/models.py:13
-#: internship_management/notifications/models.py:14
-#: internship_management/organization/models.py:148
-#: internship_management/submission/models.py:25
-#: internship_management/submission/models.py:88
-#: internship_management/submission/models.py:219
-#: internship_management/users/models.py:118
-msgid "intern"
-msgstr ""
+#: internship_management/attendance/forms.py:11
+#: internship_management/projects/forms.py:89
+#: internship_management/templates/attendance/home.html:42
+#: internship_management/templates/departments/department_list.html:47
+#: internship_management/templates/invitation/invitation_detail.html:6
+#: internship_management/templates/invitation/invitation_list.html:14
+msgid "Status"
+msgstr "Statut"
 
-#: internship_management/attendance/models.py:22
-#: internship_management/organization/models.py:170
-#: internship_management/submission/models.py:229
-msgid "intern enrollment"
-msgstr ""
+#: internship_management/attendance/forms.py:16
+#: internship_management/templates/attendance/home.html:29
+#: internship_management/templates/dashboard/home.html:19
+msgid "Check in"
+msgstr "Pointer l'arrivée"
 
-#: internship_management/attendance/models.py:29
-msgid "marked by"
-msgstr ""
+#: internship_management/attendance/forms.py:21
+#: internship_management/templates/attendance/home.html:31
+#: internship_management/templates/dashboard/home.html:17
+msgid "Check out"
+msgstr "Pointer le départ"
 
-#: internship_management/attendance/models.py:33
+#: internship_management/attendance/forms.py:32
+#: internship_management/attendance/models.py:108
+msgid "Check-out must come after check-in."
+msgstr "Le départ doit suivre l'arrivée."
+
+#: internship_management/attendance/models.py:36
+msgid "person"
+msgstr "personne"
+
+#: internship_management/attendance/models.py:44
+msgid "recorded by"
+msgstr "enregistré par"
+
+#: internship_management/attendance/models.py:46
+#: internship_management/reports/models.py:70
 msgid "date"
-msgstr ""
+msgstr "date"
 
-#: internship_management/attendance/models.py:37
-#: internship_management/organization/models.py:115
-#: internship_management/organization/models.py:164
-#: internship_management/submission/models.py:29
-#: internship_management/submission/models.py:111
-#: internship_management/training/models.py:47
-#: internship_management/training/models.py:104
-#: internship_management/training/models.py:147
-#: internship_management/training/models.py:199
-msgid "status"
-msgstr ""
-
-#: internship_management/attendance/models.py:43
+#: internship_management/attendance/models.py:47
 msgid "check in"
-msgstr ""
+msgstr "arrivée"
 
-#: internship_management/attendance/models.py:49
+#: internship_management/attendance/models.py:48
 msgid "check out"
-msgstr ""
+msgstr "départ"
+
+#: internship_management/attendance/models.py:50
+#: internship_management/organization/models.py:39
+#: internship_management/organization/models.py:171
+#: internship_management/projects/models.py:48
+#: internship_management/reports/models.py:82
+#: internship_management/tasks/models.py:95
+#: internship_management/training/models.py:177
+#: internship_management/training/models.py:282
+#: internship_management/training/models.py:357
+#: internship_management/training/models.py:406
+#: internship_management/training/models.py:459
+#: internship_management/training/models.py:583
+msgid "status"
+msgstr "statut"
 
 #: internship_management/attendance/models.py:55
-msgid "verification code"
-msgstr ""
+msgid "method"
+msgstr "méthode"
 
-#: internship_management/attendance/models.py:61
+#: internship_management/attendance/models.py:63
+#: internship_management/templates/attendance/home.html:39
 msgid "attendance"
-msgstr ""
+msgstr "présence"
 
-#: internship_management/attendance/models.py:62
+#: internship_management/attendance/models.py:64
 msgid "attendance records"
-msgstr ""
+msgstr "présences"
 
-#: internship_management/notifications/models.py:23
-#: internship_management/organization/models.py:189
-#: internship_management/submission/models.py:158
-#: internship_management/users/models.py:96
-msgid "supervisor"
-msgstr ""
+#: internship_management/attendance/models.py:89
+msgid "Your attendance for today is already recorded."
+msgstr "Votre présence d'aujourd'hui est déjà enregistrée."
 
-#: internship_management/notifications/models.py:29
-msgid "notification type"
-msgstr ""
+#: internship_management/attendance/models.py:106
+#: internship_management/attendance/views.py:70
+msgid "Check in first; you can check out once."
+msgstr "Pointez d'abord votre arrivée ; le départ ne se pointe qu'une fois."
+
+#: internship_management/attendance/views.py:57
+#, python-format
+msgid "Checked in at %(t)s."
+msgstr "Arrivée pointée à %(t)s."
+
+#: internship_management/attendance/views.py:72
+msgid "Checked out. Have a good evening!"
+msgstr "Départ pointé. Bonne soirée !"
+
+#: internship_management/attendance/views.py:127
+msgid "Attendance cannot be recorded in advance."
+msgstr "Une présence ne peut pas être saisie à l'avance."
+
+#: internship_management/attendance/views.py:140
+#, python-format
+msgid "Attendance saved for %(name)s."
+msgstr "Présence enregistrée pour %(name)s."
+
+#: internship_management/discussions/forms.py:9
+#: internship_management/reports/forms.py:90
+msgid "Message"
+msgstr "Message"
+
+#: internship_management/discussions/forms.py:11
+msgid "Write a message…"
+msgstr "Écrire un message…"
+
+#: internship_management/discussions/forms.py:15
+msgid "Mention"
+msgstr "Mentionner"
+
+#: internship_management/discussions/forms.py:21
+#: internship_management/reports/forms.py:21
+#: internship_management/tasks/forms.py:122
+msgid "Attachment"
+msgstr "Pièce jointe"
+
+#: internship_management/discussions/models.py:41
+msgid "This file type is not allowed."
+msgstr "Ce type de fichier n'est pas autorisé."
+
+#: internship_management/discussions/models.py:44
+#, python-format
+msgid "The file is larger than %(mb)s MB."
+msgstr "Le fichier dépasse %(mb)s Mo."
+
+#: internship_management/discussions/models.py:58
+#: internship_management/reports/models.py:46
+msgid "author"
+msgstr "auteur"
+
+#: internship_management/discussions/models.py:81
+#: internship_management/notifications/models.py:34
+#: internship_management/reports/models.py:179
+msgid "message"
+msgstr "message"
+
+#: internship_management/discussions/models.py:82
+msgid "sent at"
+msgstr "envoyé le"
+
+#: internship_management/discussions/models.py:83
+msgid "edited at"
+msgstr "modifié le"
+
+#: internship_management/discussions/models.py:156
+#: internship_management/training/models.py:398
+#: internship_management/training/models.py:450
+#: internship_management/training/models.py:573
+msgid "file"
+msgstr "fichier"
+
+#: internship_management/discussions/models.py:157
+msgid "file name"
+msgstr "nom du fichier"
+
+#: internship_management/discussions/models.py:158
+#: internship_management/notifications/models.py:32
+msgid "type"
+msgstr "type"
+
+#: internship_management/discussions/models.py:159
+msgid "size (bytes)"
+msgstr "taille (octets)"
+
+#: internship_management/discussions/models.py:160
+msgid "uploaded at"
+msgstr "téléversé le"
+
+#: internship_management/discussions/views.py:55
+msgid "The message could not be sent. Check the fields."
+msgstr "Le message n'a pas pu être envoyé. Vérifiez les champs."
+
+#: internship_management/notifications/apps.py:7
+#: internship_management/templates/notifications/notification_list.html:4
+#: internship_management/templates/notifications/notification_list.html:11
+msgid "Notifications"
+msgstr "Notifications"
+
+#: internship_management/notifications/models.py:30
+#: internship_management/reports/models.py:52
+msgid "recipient"
+msgstr "destinataire"
+
+#: internship_management/notifications/models.py:33
+#: internship_management/projects/models.py:36
+#: internship_management/tasks/models.py:87
+#: internship_management/training/models.py:276
+#: internship_management/training/models.py:353
+#: internship_management/training/models.py:395
+#: internship_management/training/models.py:446
+msgid "title"
+msgstr "titre"
 
 #: internship_management/notifications/models.py:35
-#: internship_management/training/models.py:130
-#: internship_management/training/models.py:172
-msgid "title"
-msgstr ""
+#: internship_management/training/models.py:580
+msgid "link"
+msgstr "lien"
 
-#: internship_management/notifications/models.py:40
-msgid "message"
-msgstr ""
+#: internship_management/notifications/models.py:36
+msgid "created at"
+msgstr "créé le"
+
+#: internship_management/notifications/models.py:37
+msgid "read at"
+msgstr "lu le"
+
+#: internship_management/notifications/models.py:43
+msgid "notification"
+msgstr "notification"
 
 #: internship_management/notifications/models.py:44
-msgid "read"
-msgstr ""
-
-#: internship_management/notifications/models.py:48
-msgid "read at"
-msgstr ""
-
-#: internship_management/notifications/models.py:53
-#, fuzzy
-#| msgid "Re-send Verification"
-msgid "notification"
-msgstr "Renvoyer vérification"
-
-#: internship_management/notifications/models.py:54
-#, fuzzy
-#| msgid "Re-send Verification"
 msgid "notifications"
-msgstr "Renvoyer vérification"
+msgstr "notifications"
 
-#: internship_management/organization/forms.py:23
+#: internship_management/notifications/signals.py:101
+#, python-format
+msgid "%(name)s mentioned you in %(space)s"
+msgstr "%(name)s vous a mentionné dans %(space)s"
+
+#: internship_management/notifications/signals.py:120
+#, python-format
+msgid "Daily report from %(name)s"
+msgstr "Rapport journalier de %(name)s"
+
+#: internship_management/notifications/signals.py:136
+msgid "Clarification requested on your report"
+msgstr "Précision demandée sur votre rapport"
+
+#: internship_management/notifications/signals.py:138
+msgid "New comment on a daily report"
+msgstr "Nouveau commentaire sur un rapport journalier"
+
+#: internship_management/notifications/signals.py:159
+#, python-format
+msgid "%(name)s handed in %(title)s"
+msgstr "%(name)s a rendu %(title)s"
+
+#: internship_management/notifications/signals.py:169
+#, python-format
+msgid "%(title)s: %(status)s"
+msgstr "%(title)s : %(status)s"
+
+#: internship_management/notifications/signals.py:188
+#, python-format
+msgid "%(email)s accepted your invitation"
+msgstr "%(email)s a accepté votre invitation"
+
+#: internship_management/notifications/signals.py:189
+msgid "They now have an account."
+msgstr "Cette personne a maintenant un compte."
+
+#: internship_management/organization/department_views.py:72
+msgid "Department created."
+msgstr "Département créé."
+
+#: internship_management/organization/department_views.py:135
+msgid "Department updated."
+msgstr "Département modifié."
+
+#: internship_management/organization/department_views.py:151
+msgid "Department deactivated."
+msgstr "Département désactivé."
+
+#: internship_management/organization/department_views.py:154
+msgid "Department reactivated."
+msgstr "Département réactivé."
+
+#: internship_management/organization/department_views.py:170
+msgid "Department manager updated."
+msgstr "Chef de département modifié."
+
+#: internship_management/organization/department_views.py:172
+msgid "Choose a valid manager."
+msgstr "Choisissez un responsable valide."
+
+#: internship_management/organization/department_views.py:186
+msgid "You already belong to or asked to join this department."
+msgstr ""
+"Vous faites déjà partie de ce département ou avez déjà demandé à le "
+"rejoindre."
+
+#: internship_management/organization/department_views.py:195
+msgid "Your request was sent to the department manager."
+msgstr "Votre demande a été envoyée au chef de département."
+
+#: internship_management/organization/department_views.py:222
+msgid "Membership updated."
+msgstr "Adhésion mise à jour."
+
+#: internship_management/organization/forms.py:34
 msgid "recipient@example.com"
-msgstr ""
+msgstr "destinataire@exemple.com"
 
-#: internship_management/organization/forms.py:40
+#: internship_management/organization/forms.py:51
 msgid "A pending invitation already exists for this email address."
-msgstr ""
+msgstr "Une invitation en attente existe déjà pour cette adresse e-mail."
 
-#: internship_management/organization/forms.py:49
-msgid "Full name"
-msgstr ""
+#: internship_management/organization/forms.py:60
+msgid "First name"
+msgstr "Prénom"
 
-#: internship_management/organization/forms.py:56
-#, fuzzy
-#| msgid "Set Password"
+#: internship_management/organization/forms.py:67
+msgid "Last name"
+msgstr "Nom"
+
+#: internship_management/organization/forms.py:74
 msgid "Password"
-msgstr "Définir le mot de passe"
+msgstr "Mot de passe"
 
-#: internship_management/organization/forms.py:63
-#, fuzzy
-#| msgid "change password"
+#: internship_management/organization/forms.py:81
 msgid "Confirm password"
-msgstr "changer le mot de passe"
+msgstr "Confirmer le mot de passe"
 
-#: internship_management/organization/forms.py:82
-#, fuzzy
-#| msgid "Your password is now changed."
+#: internship_management/organization/forms.py:100
 msgid "The passwords do not match."
-msgstr "Votre mot de passe est maintenant modifié."
+msgstr "Les mots de passe ne correspondent pas."
 
-#: internship_management/organization/models.py:12
-#: internship_management/organization/models.py:52
-#: internship_management/training/models.py:23
-#: internship_management/training/models.py:89
-#: internship_management/users/models.py:92
-#: internship_management/users/models.py:110
-msgid "name"
-msgstr ""
+#: internship_management/organization/forms.py:119
+msgid "A department already uses this value."
+msgstr "Un département utilise déjà cette valeur."
 
-#: internship_management/organization/models.py:18
-#: internship_management/organization/models.py:28
-#: internship_management/organization/models.py:62
-#: internship_management/organization/models.py:67
-#: internship_management/training/models.py:28
-#: internship_management/training/models.py:94
-msgid "description"
-msgstr ""
+#: internship_management/organization/forms.py:131 utils/enum.py:9
+msgid "Department manager"
+msgstr "Chef de département"
 
-#: internship_management/organization/models.py:23
-#: internship_management/training/models.py:61
-#: internship_management/training/models.py:206
-msgid "slug"
-msgstr ""
+#: internship_management/organization/forms.py:137
+msgid "No manager"
+msgstr "Aucun responsable"
 
-#: internship_management/organization/models.py:35
-#: internship_management/organization/models.py:48
-msgid "speciality"
-msgstr ""
-
-#: internship_management/organization/models.py:36
-msgid "specialities"
-msgstr ""
-
-#: internship_management/organization/models.py:57
-msgid "date of creation"
-msgstr ""
-
-#: internship_management/organization/models.py:74
-#: internship_management/organization/models.py:155
-#: internship_management/organization/models.py:196
-#: internship_management/training/models.py:19
-msgid "group"
-msgstr ""
-
-#: internship_management/organization/models.py:75
-msgid "groups"
-msgstr ""
-
-#: internship_management/organization/models.py:91
+#: internship_management/organization/models.py:15
 msgid "email"
-msgstr ""
+msgstr "e-mail"
 
-#: internship_management/organization/models.py:95
-#: internship_management/users/models.py:35
+#: internship_management/organization/models.py:22
+#: internship_management/users/models.py:71
+#: internship_management/users/models.py:120
 msgid "role"
-msgstr ""
+msgstr "rôle"
 
-#: internship_management/organization/models.py:104
+#: internship_management/organization/models.py:29
 msgid "invited by"
-msgstr ""
+msgstr "invité par"
 
-#: internship_management/organization/models.py:109
+#: internship_management/organization/models.py:33
 msgid "token"
-msgstr ""
+msgstr "jeton"
+
+#: internship_management/organization/models.py:46
+msgid "accepted at"
+msgstr "accepté le"
+
+#: internship_management/organization/models.py:52
+msgid "expired at"
+msgstr "expiré le"
+
+#: internship_management/organization/models.py:59
+msgid "invitation"
+msgstr "invitation"
+
+#: internship_management/organization/models.py:60
+msgid "invitations"
+msgstr "invitations"
+
+#: internship_management/organization/models.py:76
+msgid "manager"
+msgstr "responsable"
+
+#: internship_management/organization/models.py:78
+#: internship_management/training/models.py:49
+#: internship_management/training/models.py:88
+#: internship_management/users/models.py:37
+#: internship_management/users/models.py:59
+msgid "name"
+msgstr "nom"
+
+#: internship_management/organization/models.py:79
+#: internship_management/users/models.py:36
+#: internship_management/users/models.py:57
+#: internship_management/users/models.py:322
+msgid "code"
+msgstr "code"
+
+#: internship_management/organization/models.py:80
+#: internship_management/projects/models.py:38
+#: internship_management/tasks/models.py:88
+#: internship_management/tasks/models.py:672
+#: internship_management/training/models.py:51
+#: internship_management/training/models.py:89
+#: internship_management/training/models.py:278
+#: internship_management/training/models.py:354
+#: internship_management/users/models.py:60
+msgid "description"
+msgstr "description"
+
+#: internship_management/organization/models.py:81
+#: internship_management/training/models.py:52
+#: internship_management/training/models.py:91
+#: internship_management/training/models.py:234
+#: internship_management/users/models.py:252
+msgid "active"
+msgstr "actif"
+
+#: internship_management/organization/models.py:82
+msgid "manager since"
+msgstr "responsable depuis"
+
+#: internship_management/organization/models.py:86
+#: internship_management/organization/models.py:159
+#: internship_management/tasks/models.py:65
+#: internship_management/training/models.py:47
+#: internship_management/users/models.py:239
+msgid "department"
+msgstr "département"
+
+#: internship_management/organization/models.py:87
+msgid "departments"
+msgstr "départements"
 
 #: internship_management/organization/models.py:122
-msgid "accepted at"
+msgid "Only a user with the department manager role can manage a department."
 msgstr ""
+"Seul un utilisateur ayant le rôle de chef de département peut diriger un "
+"département."
 
-#: internship_management/organization/models.py:128
-msgid "expired at"
-msgstr ""
+#: internship_management/organization/models.py:125
+msgid "A deactivated user cannot manage a department."
+msgstr "Un utilisateur désactivé ne peut pas diriger un département."
 
-#: internship_management/organization/models.py:135
-msgid "invitation"
-msgstr ""
+#: internship_management/organization/models.py:153
+#: internship_management/projects/models.py:174
+#: internship_management/users/models.py:131
+#: internship_management/users/models.py:330
+msgid "user"
+msgstr "utilisateur"
 
-#: internship_management/organization/models.py:136
-msgid "invitations"
-msgstr ""
+#: internship_management/organization/models.py:167
+msgid "approved by"
+msgstr "approuvé par"
 
-#: internship_management/organization/models.py:159
-#: internship_management/organization/models.py:207
-msgid "active"
-msgstr ""
+#: internship_management/organization/models.py:169
+#: internship_management/templates/departments/department_detail.html:68
+msgid "primary department"
+msgstr "département principal"
 
-#: internship_management/organization/models.py:171
-msgid "intern enrollments"
-msgstr ""
+#: internship_management/organization/models.py:176
+msgid "requested on"
+msgstr "demandé le"
 
-#: internship_management/organization/models.py:199
-#: internship_management/training/models.py:33
-#: internship_management/users/models.py:113
-#, fuzzy
-#| msgid "Important dates"
-msgid "start date"
-msgstr "Dates importantes"
+#: internship_management/organization/models.py:177
+msgid "approved at"
+msgstr "approuvé le"
 
-#: internship_management/organization/models.py:200
-#: internship_management/training/models.py:37
-#: internship_management/users/models.py:114
-msgid "end date"
-msgstr ""
+#: internship_management/organization/models.py:178
+#: internship_management/projects/models.py:182
+msgid "joined on"
+msgstr "arrivé le"
 
-#: internship_management/organization/models.py:202
-msgid "is active"
-msgstr ""
+#: internship_management/organization/models.py:179
+#: internship_management/projects/models.py:183
+#: internship_management/training/models.py:175
+msgid "left on"
+msgstr "parti le"
 
-#: internship_management/organization/models.py:212
-#, fuzzy
-#| msgid "Permissions"
-msgid "supervision"
-msgstr "Permissions"
+#: internship_management/organization/models.py:183
+msgid "membership"
+msgstr "adhésion"
 
-#: internship_management/organization/models.py:213
-#, fuzzy
-#| msgid "Permissions"
-msgid "supervisions"
-msgstr "Permissions"
+#: internship_management/organization/models.py:184
+msgid "memberships"
+msgstr "adhésions"
+
+#: internship_management/organization/models.py:229
+msgid "Only a pending membership can be approved."
+msgstr "Seule une adhésion en attente peut être approuvée."
+
+#: internship_management/organization/models.py:231
+msgid "This department is deactivated."
+msgstr "Ce département est désactivé."
+
+#: internship_management/organization/models.py:243
+msgid "Only a pending membership can be rejected."
+msgstr "Seule une adhésion en attente peut être refusée."
+
+#: internship_management/organization/models.py:251
+msgid "Only an approved membership can be primary."
+msgstr "Seule une adhésion approuvée peut être principale."
+
+#: internship_management/organization/models.py:262
+msgid "Only an approved membership can end."
+msgstr "Seule une adhésion approuvée peut prendre fin."
+
+#: internship_management/organization/models.py:269
+msgid "Choose another primary department before leaving this one."
+msgstr "Choisissez un autre département principal avant de quitter celui-ci."
 
 #: internship_management/organization/views.py:86
-#, fuzzy
-#| msgid "Information successfully updated"
 msgid "Invitation sent successfully."
-msgstr "Informations mises à jour avec succès"
+msgstr "Invitation envoyée."
 
 #: internship_management/organization/views.py:90
 msgid "The invitation was saved, but the email could not be sent."
-msgstr ""
+msgstr "L'invitation a été enregistrée, mais l'e-mail n'a pas pu être envoyé."
 
 #: internship_management/organization/views.py:112
 msgid "An accepted invitation cannot be resent."
-msgstr ""
+msgstr "Une invitation acceptée ne peut pas être renvoyée."
 
 #: internship_management/organization/views.py:115
 msgid "A revoked invitation cannot be resent."
-msgstr ""
+msgstr "Une invitation révoquée ne peut pas être renvoyée."
 
 #: internship_management/organization/views.py:134
-#, fuzzy
-#| msgid "Information successfully updated"
 msgid "Invitation resent successfully."
-msgstr "Informations mises à jour avec succès"
+msgstr "Invitation renvoyée."
 
 #: internship_management/organization/views.py:134
 msgid "Invitation updated, but the email could not be sent."
-msgstr ""
+msgstr "Invitation mise à jour, mais l'e-mail n'a pas pu être envoyé."
 
 #: internship_management/organization/views.py:145
 msgid "Invitation revoked."
-msgstr ""
+msgstr "Invitation révoquée."
 
 #: internship_management/organization/views.py:187
 msgid "An account already exists for this email address."
-msgstr ""
+msgstr "Un compte existe déjà pour cette adresse e-mail."
 
-#: internship_management/submission/models.py:18
-#: internship_management/training/models.py:213
-msgid "assignment"
-msgstr ""
+#: internship_management/projects/forms.py:59
+#: internship_management/projects/models.py:99
+msgid "The target end date must follow the start date."
+msgstr "La date de fin prévue doit suivre la date de début."
 
-#: internship_management/submission/models.py:36
-#: internship_management/training/models.py:140
-#: internship_management/training/models.py:186
-msgid "file"
-msgstr ""
+#: internship_management/projects/forms.py:66
+#: internship_management/tasks/forms.py:45
+msgid "Person"
+msgstr "Personne"
 
-#: internship_management/submission/models.py:43
-msgid "link"
-msgstr ""
+#: internship_management/projects/forms.py:71
+msgid "Role in the project"
+msgstr "Rôle dans le projet"
 
-#: internship_management/submission/models.py:48
-msgid "submitted at"
-msgstr ""
+#: internship_management/projects/models.py:26
+#: internship_management/tasks/models.py:79
+msgid "created by"
+msgstr "créé par"
 
-#: internship_management/submission/models.py:54
-msgid "validated at"
-msgstr ""
+#: internship_management/projects/models.py:34
+msgid "coordinator"
+msgstr "coordinateur"
 
-#: internship_management/submission/models.py:63
-msgid "validated by"
-msgstr ""
+#: internship_management/projects/models.py:37
+msgid "objectives"
+msgstr "objectifs"
 
-#: internship_management/submission/models.py:69
-#: internship_management/submission/models.py:165
-msgid "assignment submission"
-msgstr ""
+#: internship_management/projects/models.py:40
+msgid "priority"
+msgstr "priorité"
 
-#: internship_management/submission/models.py:70
-msgid "assignment submissions"
-msgstr ""
+#: internship_management/projects/models.py:45
+#: internship_management/training/models.py:232
+#: internship_management/training/models.py:279
+#: internship_management/users/models.py:248
+msgid "start date"
+msgstr "date de début"
 
-#: internship_management/submission/models.py:92
-#, fuzzy
-#| msgid "Important dates"
-msgid "report date"
-msgstr "Dates importantes"
+#: internship_management/projects/models.py:46
+msgid "target end date"
+msgstr "date de fin prévue"
 
-#: internship_management/submission/models.py:96
-msgid "previous work done"
-msgstr ""
+#: internship_management/projects/models.py:53
+msgid "archived at"
+msgstr "archivé le"
 
-#: internship_management/submission/models.py:102
-msgid "today's plan"
-msgstr ""
+#: internship_management/projects/models.py:58
+msgid "responsible departments"
+msgstr "départements responsables"
 
-#: internship_management/submission/models.py:106
-msgid "challenges"
-msgstr ""
+#: internship_management/projects/models.py:65
+msgid "participants"
+msgstr "participants"
 
-#: internship_management/submission/models.py:118
-msgid "submission date"
-msgstr ""
+#: internship_management/projects/models.py:70
+#: internship_management/projects/models.py:168
+#: internship_management/reports/models.py:68
+#: internship_management/tasks/models.py:57
+msgid "project"
+msgstr "projet"
 
-#: internship_management/submission/models.py:127
-msgid "reviewed by"
-msgstr ""
+#: internship_management/projects/models.py:71
+msgid "projects"
+msgstr "projets"
 
-#: internship_management/submission/models.py:132
-msgid "reviewed at"
-msgstr ""
+#: internship_management/projects/models.py:177
+msgid "project role"
+msgstr "rôle dans le projet"
 
-#: internship_management/submission/models.py:138
-#: internship_management/submission/models.py:174
-msgid "daily report"
-msgstr ""
+#: internship_management/projects/models.py:187
+msgid "participation"
+msgstr "participation"
 
-#: internship_management/submission/models.py:139
-msgid "daily reports"
-msgstr ""
+#: internship_management/projects/models.py:188
+msgid "participations"
+msgstr "participations"
 
-#: internship_management/submission/models.py:180
-msgid "comment"
-msgstr ""
+#: internship_management/projects/views.py:68
+msgid "Project created."
+msgstr "Projet créé."
 
-#: internship_management/submission/models.py:185
-msgid "sticker"
-msgstr ""
+#: internship_management/projects/views.py:75
+#: internship_management/templates/projects/project_list.html:16
+msgid "New project"
+msgstr "Nouveau projet"
 
-#: internship_management/submission/models.py:192
-#: internship_management/submission/models.py:193
-msgid "feedback"
-msgstr ""
+#: internship_management/projects/views.py:76
+#: internship_management/templates/projects/project_list.html:4
+#: internship_management/templates/projects/project_list.html:12
+#: internship_management/users/dashboards.py:100 utils/enum.py:17
+msgid "Projects"
+msgstr "Projets"
 
-#: internship_management/submission/models.py:232
-msgid "completed assignments"
-msgstr ""
+#: internship_management/projects/views.py:113
+msgid "Project updated."
+msgstr "Projet modifié."
 
-#: internship_management/submission/models.py:236
-msgid "last updated"
-msgstr ""
+#: internship_management/projects/views.py:120
+msgid "Edit project"
+msgstr "Modifier le projet"
 
-#: internship_management/submission/models.py:241
-#: internship_management/submission/models.py:242
+#: internship_management/projects/views.py:134
+msgid "Project status updated."
+msgstr "Statut du projet mis à jour."
+
+#: internship_management/projects/views.py:151
+msgid "Participant added."
+msgstr "Participant ajouté."
+
+#: internship_management/projects/views.py:153
+msgid "Choose a person who is not already in the project."
+msgstr "Choisissez une personne qui n'est pas déjà dans le projet."
+
+#: internship_management/projects/views.py:168
+msgid "Participant removed. Their history is kept."
+msgstr "Participant retiré. Son historique est conservé."
+
+#: internship_management/reports/forms.py:16
+#: internship_management/templates/home/page/about.html:4
+#: internship_management/templates/home/page/index.html:35
+#: internship_management/templates/home/page/index.html:53
+msgid "About"
+msgstr "À propos"
+
+#: internship_management/reports/forms.py:60
+msgid "General report (my department)"
+msgstr "Rapport général (mon département)"
+
+#: internship_management/reports/forms.py:61
+#, python-format
+msgid "Task: %(t)s"
+msgstr "Tâche : %(t)s"
+
+#: internship_management/reports/forms.py:63
+#, python-format
+msgid "Project: %(p)s"
+msgstr "Projet : %(p)s"
+
+#: internship_management/reports/forms.py:77
+msgid "Between 0 and 1440 minutes."
+msgstr "Entre 0 et 1440 minutes."
+
+#: internship_management/reports/forms.py:86
+msgid "Type"
+msgstr "Type"
+
+#: internship_management/reports/models.py:60
+#: internship_management/tasks/models.py:113
+msgid "task"
+msgstr "tâche"
+
+#: internship_management/reports/models.py:71
+msgid "completed activities"
+msgstr "activités réalisées"
+
+#: internship_management/reports/models.py:72
 msgid "progress"
+msgstr "avancement"
+
+#: internship_management/reports/models.py:73
+msgid "challenges"
+msgstr "difficultés"
+
+#: internship_management/reports/models.py:74
+msgid "pending work"
+msgstr "travail en attente"
+
+#: internship_management/reports/models.py:75
+msgid "next steps"
+msgstr "prochaines étapes"
+
+#: internship_management/reports/models.py:77
+msgid "time spent (minutes)"
+msgstr "temps passé (minutes)"
+
+#: internship_management/reports/models.py:87
+#: internship_management/tasks/models.py:104
+#: internship_management/tasks/models.py:579
+#: internship_management/training/models.py:588
+msgid "submitted at"
+msgstr "soumis le"
+
+#: internship_management/reports/models.py:134
+msgid "This report was already submitted."
+msgstr "Ce rapport a déjà été envoyé."
+
+#: internship_management/reports/models.py:143
+msgid "Only the recipient or the author can answer a report."
+msgstr "Seul le destinataire ou l'auteur peut répondre à un rapport."
+
+#: internship_management/reports/models.py:146
+msgid "A draft cannot receive feedback."
+msgstr "Un brouillon ne peut pas recevoir de retour."
+
+#: internship_management/reports/models.py:148
+msgid "Write a message."
+msgstr "Écrivez un message."
+
+#: internship_management/reports/models.py:178
+msgid "kind"
+msgstr "nature"
+
+#: internship_management/reports/models.py:180
+msgid "given at"
+msgstr "donné le"
+
+#: internship_management/reports/views.py:73
+msgid "No one can receive this report yet. Ask to join a department."
 msgstr ""
+"Personne ne peut encore recevoir ce rapport. Demandez à rejoindre un "
+"département."
+
+#: internship_management/reports/views.py:107
+#: internship_management/reports/views.py:129
+msgid "Report sent."
+msgstr "Rapport envoyé."
+
+#: internship_management/reports/views.py:107
+#: internship_management/reports/views.py:129
+msgid "Draft saved."
+msgstr "Brouillon enregistré."
+
+#: internship_management/reports/views.py:173
+msgid "Feedback sent."
+msgstr "Retour envoyé."
+
+#: internship_management/tasks/forms.py:14
+msgid "Assign to"
+msgstr "Assigner à"
+
+#: internship_management/tasks/forms.py:29
+msgid "The person who reviews and validates the work."
+msgstr "La personne qui contrôle et valide le travail."
+
+#: internship_management/tasks/forms.py:39
+msgid "Choose a weight from 1 to 10."
+msgstr "Choisissez un poids de 1 à 10."
+
+#: internship_management/tasks/forms.py:55
+#: internship_management/templates/tasks/task_detail.html:27
+msgid "Deadline"
+msgstr "Échéance"
+
+#: internship_management/tasks/forms.py:58
+msgid "Or duration (hours)"
+msgstr "Ou durée (heures)"
+
+#: internship_management/tasks/forms.py:64
+msgid "Justification"
+msgstr "Justification"
+
+#: internship_management/tasks/forms.py:72
+#: internship_management/tasks/models.py:243
+msgid "Give a deadline or a duration in hours."
+msgstr "Indiquez une échéance ou une durée en heures."
+
+#: internship_management/tasks/forms.py:78
+#: internship_management/tasks/forms.py:133
+#: internship_management/tasks/forms.py:146
+#: internship_management/training/forms.py:187
+msgid "Decision"
+msgstr "Décision"
+
+#: internship_management/tasks/forms.py:85
+msgid "Decided deadline (if modified)"
+msgstr "Échéance décidée (si modifiée)"
+
+#: internship_management/tasks/forms.py:90
+#: internship_management/tasks/forms.py:114
+#: internship_management/tasks/forms.py:121
+#: internship_management/tasks/forms.py:151
+#: internship_management/training/forms.py:165
+#: internship_management/training/forms.py:198 utils/enum.py:181
+msgid "Comment"
+msgstr "Commentaire"
+
+#: internship_management/tasks/forms.py:96
+msgid "New deadline"
+msgstr "Nouvelle échéance"
+
+#: internship_management/tasks/forms.py:99
+#: internship_management/tasks/forms.py:127
+msgid "Reason"
+msgstr "Motif"
+
+#: internship_management/tasks/forms.py:105
+msgid "Progress (%)"
+msgstr "Avancement (%)"
+
+#: internship_management/tasks/forms.py:134
+#: internship_management/training/forms.py:188
+msgid "Validate"
+msgstr "Valider"
+
+#: internship_management/tasks/forms.py:134
+#: internship_management/templates/departments/department_detail.html:53
+msgid "Reject"
+msgstr "Rejeter"
+
+#: internship_management/tasks/forms.py:138
+msgid "Reason for corrections (if rejected)"
+msgstr "Motif des corrections (si rejet)"
+
+#: internship_management/tasks/forms.py:147
+msgid "Reopen the task"
+msgstr "Rouvrir la tâche"
+
+#: internship_management/tasks/forms.py:147
+msgid "Refuse"
+msgstr "Refuser"
+
+#: internship_management/tasks/models.py:73
+msgid "parent task"
+msgstr "tâche parente"
+
+#: internship_management/tasks/models.py:85
+msgid "validator"
+msgstr "validateur"
+
+#: internship_management/tasks/models.py:90
+msgid "importance weight"
+msgstr "poids d'importance"
+
+#: internship_management/tasks/models.py:92
+msgid "From 1 (minor) to 10 (critical). Used for project progress."
+msgstr ""
+"De 1 (mineur) à 10 (critique). Sert au calcul de l'avancement du projet."
+
+#: internship_management/tasks/models.py:100
+msgid "progress (%)"
+msgstr "avancement (%)"
+
+#: internship_management/tasks/models.py:102
+msgid "confirmed deadline"
+msgstr "échéance confirmée"
+
+#: internship_management/tasks/models.py:105
+msgid "validated at"
+msgstr "validé le"
+
+#: internship_management/tasks/models.py:106
+msgid "cancelled at"
+msgstr "annulé le"
+
+#: internship_management/tasks/models.py:107
+msgid "cancellation reason"
+msgstr "motif d'annulation"
+
+#: internship_management/tasks/models.py:114
+msgid "tasks"
+msgstr "tâches"
+
+#: internship_management/tasks/models.py:214
+msgid "Only an open task can be assigned."
+msgstr "Seule une tâche ouverte peut être assignée."
+
+#: internship_management/tasks/models.py:216
+msgid "This account is deactivated."
+msgstr "Ce compte est désactivé."
+
+#: internship_management/tasks/models.py:219
+msgid "This person is already assigned."
+msgstr "Cette personne est déjà assignée."
+
+#: internship_management/tasks/models.py:241
+msgid "Only the assigned person can propose a deadline."
+msgstr "Seule la personne assignée peut proposer une échéance."
+
+#: internship_management/tasks/models.py:245
+msgid "A proposal is already waiting for a decision."
+msgstr "Une proposition attend déjà une décision."
+
+#: internship_management/tasks/models.py:264
+msgid "This proposal was already decided."
+msgstr "Cette proposition a déjà été tranchée."
+
+#: internship_management/tasks/models.py:268
+msgid "Give the deadline you decide."
+msgstr "Indiquez l'échéance que vous retenez."
+
+#: internship_management/tasks/models.py:297
+msgid "Only the assigned person can update progress."
+msgstr "Seule la personne assignée peut mettre à jour l'avancement."
+
+#: internship_management/tasks/models.py:303
+msgid "Progress cannot change at this stage."
+msgstr "L'avancement ne peut plus changer à ce stade."
+
+#: internship_management/tasks/models.py:305
+msgid "Progress must be between 0 and 100."
+msgstr "L'avancement doit être compris entre 0 et 100."
+
+#: internship_management/tasks/models.py:315
+msgid "Only the assigned person can submit the work."
+msgstr "Seule la personne assignée peut soumettre le travail."
+
+#: internship_management/tasks/models.py:321
+msgid "This task cannot be submitted now."
+msgstr "Cette tâche ne peut pas être soumise maintenant."
+
+#: internship_management/tasks/models.py:339
+msgid "Only the validator of this task can review it."
+msgstr "Seul le validateur de cette tâche peut l'examiner."
+
+#: internship_management/tasks/models.py:341
+msgid "This submission was already reviewed."
+msgstr "Cette soumission a déjà été examinée."
+
+#: internship_management/tasks/models.py:343
+msgid "Give the reason for the corrections."
+msgstr "Indiquez le motif des corrections."
+
+#: internship_management/tasks/models.py:370
+msgid "Only a validated task can be reopened."
+msgstr "Seule une tâche validée peut être rouverte."
+
+#: internship_management/tasks/models.py:372
+msgid "Give a reason."
+msgstr "Indiquez un motif."
+
+#: internship_management/tasks/models.py:374
+msgid "A reopening request is already waiting."
+msgstr "Une demande de réouverture est déjà en attente."
+
+#: internship_management/tasks/models.py:388
+msgid "This request was already decided."
+msgstr "Cette demande a déjà été tranchée."
+
+#: internship_management/tasks/models.py:416
+msgid "This task is already closed."
+msgstr "Cette tâche est déjà close."
+
+#: internship_management/tasks/models.py:418
+msgid "Give the reason for the cancellation."
+msgstr "Indiquez le motif de l'annulation."
+
+#: internship_management/tasks/models.py:435
+msgid "assignee"
+msgstr "assigné à"
+
+#: internship_management/tasks/models.py:441
+msgid "assigned by"
+msgstr "assigné par"
+
+#: internship_management/tasks/models.py:443
+msgid "assigned at"
+msgstr "assigné le"
+
+#: internship_management/tasks/models.py:444
+msgid "ended at"
+msgstr "terminé le"
+
+#: internship_management/tasks/models.py:446
+msgid "end reason"
+msgstr "motif de fin"
+
+#: internship_management/tasks/models.py:452
+msgid "current"
+msgstr "en cours"
+
+#: internship_management/tasks/models.py:506
+msgid "proposed deadline"
+msgstr "échéance proposée"
+
+#: internship_management/tasks/models.py:509
+msgid "proposed duration (hours)"
+msgstr "durée proposée (heures)"
+
+#: internship_management/tasks/models.py:513
+msgid "justification"
+msgstr "justification"
+
+#: internship_management/tasks/models.py:514
+msgid "proposed at"
+msgstr "proposé le"
+
+#: internship_management/tasks/models.py:516
+#: internship_management/tasks/models.py:581
+#: internship_management/tasks/models.py:633
+msgid "decision"
+msgstr "décision"
+
+#: internship_management/tasks/models.py:522
+msgid "decided deadline"
+msgstr "échéance décidée"
+
+#: internship_management/tasks/models.py:524
+#: internship_management/tasks/models.py:578
+#: internship_management/tasks/models.py:638
+#: internship_management/training/models.py:581
+msgid "comment"
+msgstr "commentaire"
+
+#: internship_management/tasks/models.py:525
+#: internship_management/tasks/models.py:587
+#: internship_management/tasks/models.py:639
+msgid "decided at"
+msgstr "décidé le"
+
+#: internship_management/tasks/models.py:586
+msgid "rejection reason"
+msgstr "motif du rejet"
+
+#: internship_management/tasks/models.py:630
+msgid "reason"
+msgstr "motif"
+
+#: internship_management/tasks/models.py:631
+msgid "requested at"
+msgstr "demandé le"
+
+#: internship_management/tasks/models.py:670
+msgid "event"
+msgstr "événement"
+
+#: internship_management/tasks/models.py:674
+msgid "occurred at"
+msgstr "survenu le"
+
+#: internship_management/tasks/views.py:114
+msgid "Task created."
+msgstr "Tâche créée."
+
+#: internship_management/tasks/views.py:122
+msgid "New subtask"
+msgstr "Nouvelle sous-tâche"
+
+#: internship_management/tasks/views.py:122
+#: internship_management/templates/projects/_project_sections.html:5
+msgid "New task"
+msgstr "Nouvelle tâche"
+
+#: internship_management/tasks/views.py:210
+msgid "No proposal is waiting."
+msgstr "Aucune proposition en attente."
+
+#: internship_management/tasks/views.py:244
+msgid "No submission is waiting."
+msgstr "Aucune soumission en attente."
+
+#: internship_management/tasks/views.py:262
+msgid "No request is waiting."
+msgstr "Aucune demande en attente."
+
+#: internship_management/tasks/views.py:280
+msgid "Task updated."
+msgstr "Tâche mise à jour."
+
+#: internship_management/tasks/views.py:287
+msgid "Check the form."
+msgstr "Vérifiez le formulaire."
 
 #: internship_management/templates/allauth/layouts/entrance.html:8
 #: internship_management/templates/base.backup.html:98
 msgid "Sign In"
 msgstr "S'identifier"
+
+#: internship_management/templates/attendance/home.html:4
+#: internship_management/templates/attendance/home.html:12
+msgid "Attendance"
+msgstr "Présence"
+
+#: internship_management/templates/attendance/home.html:13
+#, python-format
+msgid "The working day starts at %(start)s."
+msgstr "La journée de travail commence à %(start)s."
+
+#: internship_management/templates/attendance/home.html:15
+msgid "Team attendance sheet"
+msgstr "Feuille de présence de l'équipe"
+
+#: internship_management/templates/attendance/home.html:21
+#: internship_management/templates/dashboard/home.html:13
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: internship_management/templates/attendance/home.html:23
+msgid "in"
+msgstr "arrivée"
+
+#: internship_management/templates/attendance/home.html:23
+msgid "out"
+msgstr "départ"
+
+#: internship_management/templates/attendance/home.html:25
+msgid "You have not checked in yet."
+msgstr "Vous n'avez pas encore pointé votre arrivée."
+
+#: internship_management/templates/attendance/home.html:38
+msgid "Last 30 days"
+msgstr "30 derniers jours"
+
+#: internship_management/templates/attendance/home.html:42
+msgid "Date"
+msgstr "Date"
+
+#: internship_management/templates/attendance/home.html:42
+msgid "In"
+msgstr "Arrivée"
+
+#: internship_management/templates/attendance/home.html:42
+msgid "Out"
+msgstr "Départ"
+
+#: internship_management/templates/attendance/home.html:46
+msgid "No record yet."
+msgstr "Aucun enregistrement pour l'instant."
+
+#: internship_management/templates/attendance/sheet.html:4
+#: internship_management/templates/attendance/sheet.html:12
+msgid "Attendance sheet"
+msgstr "Feuille de présence"
+
+#: internship_management/templates/attendance/sheet.html:9
+msgid "My attendance"
+msgstr "Mes présences"
+
+#: internship_management/templates/attendance/sheet.html:13
+#, python-format
+msgid "%(counter)s person came"
+msgid_plural "%(counter)s people came"
+msgstr[0] "%(counter)s personne est venue"
+msgstr[1] "%(counter)s personnes sont venues"
+
+#: internship_management/templates/attendance/sheet.html:25
+msgid "not recorded"
+msgstr "non saisi"
+
+#: internship_management/templates/attendance/sheet.html:29
+#: internship_management/templates/components/form_page.html:19
+#: internship_management/templates/departments/department_form.html:18
+#: internship_management/templates/tasks/task_detail.html:73
+msgid "Save"
+msgstr "Enregistrer"
 
 #: internship_management/templates/base.backup.html:83
 msgid "My Profile"
@@ -441,26 +1221,219 @@ msgid "Sign Out"
 msgstr "Se déconnecter"
 
 #: internship_management/templates/base.backup.html:93
+#: internship_management/templates/home/page/index.html:43
+#: internship_management/templates/home/page/index.html:59
 msgid "Sign Up"
 msgstr "S'inscrire"
 
-#: internship_management/templates/home/page/_language_selector.html:2
+#: internship_management/templates/components/form_page.html:9
+#: internship_management/templates/departments/department_form.html:9
+msgid "Back"
+msgstr "Retour"
+
+#: internship_management/templates/dashboard/base.html:16
+msgid "Close navigation"
+msgstr "Fermer le menu"
+
+#: internship_management/templates/dashboard/base.html:19
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: internship_management/templates/dashboard/base.html:29
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#: internship_management/templates/dashboard/base.html:35
+msgid "Open navigation"
+msgstr "Ouvrir le menu"
+
+#: internship_management/templates/dashboard/home.html:10
+#: internship_management/templates/invitation/invitation_email.html:2
+msgid "Hello"
+msgstr "Bonjour"
+
+#: internship_management/templates/dashboard/home.html:25
+msgid "Summary"
+msgstr "Résumé"
+
+#: internship_management/templates/dashboard/home.html:39
+msgid "View all"
+msgstr "Tout voir"
+
+#: internship_management/templates/dashboard/home.html:46
+#: internship_management/templates/tasks/_task_rows.html:10
+#: internship_management/templates/tasks/task_detail.html:17
+#: internship_management/templates/tasks/task_list.html:29
+#: internship_management/users/dashboards.py:57
+#: internship_management/users/dashboards.py:239
+msgid "Overdue"
+msgstr "En retard"
+
+#: internship_management/templates/dashboard/home.html:50
+msgid "Nothing yet."
+msgstr "Rien pour l'instant."
+
+#: internship_management/templates/departments/department_detail.html:9
+msgid "Back to departments"
+msgstr "Retour aux départements"
+
+#: internship_management/templates/departments/department_detail.html:18
+#: internship_management/templates/departments/department_list.html:57
+#: utils/enum.py:32 utils/enum.py:60 utils/enum.py:111
+msgid "Active"
+msgstr "Actif"
+
+#: internship_management/templates/departments/department_detail.html:18
+#: internship_management/templates/departments/department_list.html:57
+msgid "Inactive"
+msgstr "Inactif"
+
+#: internship_management/templates/departments/department_detail.html:21
+#: internship_management/templates/departments/department_list.html:45
+msgid "Manager"
+msgstr "Responsable"
+
+#: internship_management/templates/departments/department_detail.html:22
+msgid "Manager since"
+msgstr "Responsable depuis"
+
+#: internship_management/templates/departments/department_detail.html:25
+#: internship_management/templates/projects/project_detail.html:17
+#: internship_management/templates/training/assignment_detail.html:19
+#: internship_management/templates/training/home.html:48
+#: internship_management/templates/training/program_detail.html:20
+#: internship_management/templates/training/program_detail.html:43
+#: internship_management/templates/training/program_detail.html:58
+msgid "Edit"
+msgstr "Modifier"
+
+#: internship_management/templates/departments/department_detail.html:27
+msgid "Deactivate"
+msgstr "Désactiver"
+
+#: internship_management/templates/departments/department_detail.html:27
+msgid "Reactivate"
+msgstr "Réactiver"
+
+#: internship_management/templates/departments/department_detail.html:30
+msgid "Ask to join"
+msgstr "Demander à rejoindre"
+
+#: internship_management/templates/departments/department_detail.html:32
+msgid "Your membership:"
+msgstr "Votre adhésion :"
+
+#: internship_management/templates/departments/department_detail.html:32
+msgid "primary"
+msgstr "principal"
+
+#: internship_management/templates/departments/department_detail.html:39
+msgid "Appoint"
+msgstr "Nommer"
+
+#: internship_management/templates/departments/department_detail.html:46
+msgid "Requests to join"
+msgstr "Demandes d'adhésion"
+
+#: internship_management/templates/departments/department_detail.html:52
+msgid "Approve"
+msgstr "Approuver"
+
+#: internship_management/templates/departments/department_detail.html:57
+msgid "No pending requests."
+msgstr "Aucune demande en attente."
+
+#: internship_management/templates/departments/department_detail.html:64
+#: internship_management/templates/departments/department_list.html:46
+msgid "Members"
+msgstr "Membres"
+
+#: internship_management/templates/departments/department_detail.html:68
+#: internship_management/templates/projects/project_detail.html:47
+#: internship_management/templates/training/group_detail.html:39
+#: internship_management/templates/training/group_detail.html:56
+msgid "since"
+msgstr "depuis"
+
+#: internship_management/templates/departments/department_detail.html:70
+msgid "End membership"
+msgstr "Mettre fin à l'adhésion"
+
+#: internship_management/templates/departments/department_detail.html:74
+msgid "No members yet."
+msgstr "Aucun membre pour l'instant."
+
+#: internship_management/templates/departments/department_form.html:4
+#: internship_management/templates/departments/department_form.html:11
+msgid "Edit department"
+msgstr "Modifier le département"
+
+#: internship_management/templates/departments/department_form.html:4
+#: internship_management/templates/departments/department_form.html:11
+#: internship_management/templates/departments/department_list.html:15
+msgid "New department"
+msgstr "Nouveau département"
+
+#: internship_management/templates/departments/department_list.html:4
+#: internship_management/templates/departments/department_list.html:12
+#: internship_management/templates/projects/project_detail.html:29
+#: utils/enum.py:16
+msgid "Departments"
+msgstr "Départements"
+
+#: internship_management/templates/departments/department_list.html:11
+msgid "Organisation"
+msgstr "Organisation"
+
+#: internship_management/templates/departments/department_list.html:21
+msgid "My departments"
+msgstr "Mes départements"
+
+#: internship_management/templates/departments/department_list.html:27
+msgid "Primary"
+msgstr "Primaire"
+
+#: internship_management/templates/departments/department_list.html:30
+msgid "Make primary"
+msgstr "Rendre principal"
+
+#: internship_management/templates/departments/department_list.html:43
+msgid "Department"
+msgstr "Département"
+
+#: internship_management/templates/departments/department_list.html:44
+msgid "Code"
+msgstr "Code"
+
+#: internship_management/templates/departments/department_list.html:60
+msgid "No departments yet."
+msgstr "Aucun département pour l'instant."
+
+#: internship_management/templates/discussions/_thread.html:4
+msgid "Discussion"
+msgstr "Discussion"
+
+#: internship_management/templates/discussions/_thread.html:13
+msgid "No messages yet. Start the conversation."
+msgstr "Aucun message pour l'instant. Lancez la conversation."
+
+#: internship_management/templates/discussions/_thread.html:20
+#: internship_management/templates/reports/report_detail.html:41
+msgid "Send"
+msgstr "Envoyer"
+
+#: internship_management/templates/home/page/_language_selector.html:4
+#: internship_management/templates/home/page/_language_selector.html:15
 msgid "English"
 msgstr "English"
 
-#: internship_management/templates/home/page/_language_selector.html:2
+#: internship_management/templates/home/page/_language_selector.html:15
 msgid "Français"
 msgstr "Français"
 
 #: internship_management/templates/home/page/about.html:3
 msgid "About · Internship Management"
 msgstr "À propos · Gestion des stages"
-
-#: internship_management/templates/home/page/about.html:4
-#: internship_management/templates/home/page/index.html:22
-#: internship_management/templates/home/page/index.html:23
-msgid "About"
-msgstr "À propos"
 
 #: internship_management/templates/home/page/about.html:4
 msgid ""
@@ -472,433 +1445,1345 @@ msgstr "Bienvenue dans notre histoire, cette page présentera l'entreprise."
 msgid "Back to Home"
 msgstr "Retour à l'accueil"
 
-#: internship_management/templates/home/page/index.html:8
+#: internship_management/templates/home/page/index.html:10
 msgid ""
 "A professional platform for internship monitoring, management and progress."
-msgstr "Une plateforme professionnelle pour le suivi, la gestion et la progression des stages."
+msgstr ""
+"Une plateforme professionnelle pour le suivi, la gestion et la progression "
+"des stages."
 
-#: internship_management/templates/home/page/index.html:9
-#: internship_management/templates/home/page/index.html:20
-#: internship_management/templates/home/page/index.html:28
-#: internship_management/templates/home/page/welcome.html:5
+#: internship_management/templates/home/page/index.html:13
+#: internship_management/templates/home/page/index.html:72
+#: internship_management/templates/home/page/welcome.html:13
 msgid "Internship Management"
 msgstr "Gestion des stages"
 
-#: internship_management/templates/home/page/index.html:16
+#: internship_management/templates/home/page/index.html:23
 msgid "Primary navigation"
 msgstr "Navigation principale"
 
-#: internship_management/templates/home/page/index.html:19
-msgid "Internship Management logo"
-msgstr "Logo de la gestion des stages"
+#: internship_management/templates/home/page/index.html:25
+msgid "InPACE home"
+msgstr "Accueil InPACE"
 
-#: internship_management/templates/home/page/index.html:22
-msgid "Menu"
-msgstr "Menu"
+#: internship_management/templates/home/page/index.html:26
+msgid "InPACE logo"
+msgstr "Logo InPACE"
 
-#: internship_management/templates/home/page/index.html:22
-#: internship_management/templates/home/page/index.html:23
+#: internship_management/templates/home/page/index.html:29
+msgid "Internship Management System"
+msgstr "Système de gestion des stages"
+
+#: internship_management/templates/home/page/index.html:34
+#: internship_management/templates/home/page/index.html:52
 msgid "Home"
 msgstr "Accueil"
 
-#: internship_management/templates/home/page/index.html:22
-#: internship_management/templates/home/page/index.html:23
+#: internship_management/templates/home/page/index.html:36
+#: internship_management/templates/home/page/index.html:54
+msgid "Features"
+msgstr "Fonctionnalités"
+
+#: internship_management/templates/home/page/index.html:37
+#: internship_management/templates/home/page/index.html:55
+msgid "Contact"
+msgstr "Contact"
+
+#: internship_management/templates/home/page/index.html:42
+#: internship_management/templates/home/page/index.html:58
 msgid "Login"
 msgstr "Connexion"
 
-#: internship_management/templates/home/page/index.html:28
+#: internship_management/templates/home/page/index.html:48
+msgid "Menu"
+msgstr "Menu"
+
+#: internship_management/templates/home/page/index.html:76
 msgid "Call 656341939"
 msgstr "Appeler le 656341939"
 
-#: internship_management/templates/home/page/index.html:28
+#: internship_management/templates/home/page/index.html:93
 msgid "Monitoring - Management - Progress"
 msgstr "Suivi - Gestion - Progression"
 
-#: internship_management/templates/home/page/welcome.html:3
+#: internship_management/templates/home/page/welcome.html:2
 msgid "Welcome · Internship Management"
 msgstr "Bienvenue · Gestion des stages"
 
-#: internship_management/templates/home/page/welcome.html:5
+#: internship_management/templates/home/page/welcome.html:15
+msgid "Learn, Grow, Build Your Future"
+msgstr "Apprendre, grandir, bâtir son avenir"
+
+#: internship_management/templates/home/page/welcome.html:17
 msgid "Welcome to a clearer path for internship progress."
 msgstr "Bienvenue sur une voie plus claire pour la progression des stages."
 
-#: internship_management/templates/home/page/welcome.html:5
+#: internship_management/templates/home/page/welcome.html:20
 msgid ""
 "Monitor attendance, organize training, support supervision and follow every "
-"intern’s progress in one professional platform."
-msgstr "Suivez les présences, organisez la formation, accompagnez la supervision et suivez la progression de chaque stagiaire sur une seule plateforme professionnelle."
+"intern's progress in one professional platform."
+msgstr ""
+"Suivez les présences, organisez la formation, accompagnez l'encadrement et "
+"suivez la progression de chaque stagiaire sur une seule plateforme "
+"professionnelle."
 
-#: internship_management/templates/home/page/welcome.html:5
+#: internship_management/templates/home/page/welcome.html:22
 msgid "Go to Login"
 msgstr "Accéder à la connexion"
 
-#: internship_management/templates/home/page/welcome.html:6
+#: internship_management/templates/home/page/welcome.html:34
 msgid "The platform"
 msgstr "La plateforme"
 
-#: internship_management/templates/home/page/welcome.html:6
+#: internship_management/templates/home/page/welcome.html:40
 msgid "Everything needed to support an internship"
 msgstr "Tout le nécessaire pour accompagner un stage"
 
-#: internship_management/templates/home/page/welcome.html:6
+#: internship_management/templates/home/page/welcome.html:64
 msgid "Monitoring"
 msgstr "Suivi"
 
-#: internship_management/templates/home/page/welcome.html:6
-msgid ""
-"Track attendance, intern follow-up and supervision with a clear view of "
-"daily activity."
-msgstr "Suivez les présences, les stagiaires et la supervision grâce à une vue claire de l'activité quotidienne."
-
-#: internship_management/templates/home/page/welcome.html:6
+#: internship_management/templates/home/page/welcome.html:91
 msgid "Management"
 msgstr "Gestion"
 
-#: internship_management/templates/home/page/welcome.html:6
-msgid ""
-"Organize interns, supervisors, groups and training activities in one shared "
-"workspace."
-msgstr "Organisez les stagiaires, les superviseurs, les groupes et les activités de formation dans un espace partagé."
-
-#: internship_management/templates/home/page/welcome.html:6
+#: internship_management/templates/home/page/welcome.html:118
+#: internship_management/templates/reports/report_detail.html:21
 msgid "Progress"
 msgstr "Progression"
 
-#: internship_management/templates/home/page/welcome.html:6
-msgid ""
-"Follow assignments, validation, training progress and daily reports from "
-"start to finish."
-msgstr "Suivez les devoirs, les validations, la progression de la formation et les rapports quotidiens du début à la fin."
-
-#: internship_management/templates/home/page/welcome.html:7
+#: internship_management/templates/home/page/welcome.html:136
 msgid "Testimonials"
 msgstr "Témoignages"
 
-#: internship_management/templates/home/page/welcome.html:7
-msgid ""
-"A simple way to keep supervision, attendance and learning progress connected."
-msgstr "Une façon simple de relier supervision, présence et progression de l'apprentissage."
-
-#: internship_management/templates/home/page/welcome.html:7
+#: internship_management/templates/home/page/welcome.html:145
 msgid "Example platform perspective"
 msgstr "Exemple de point de vue sur la plateforme"
 
-#: internship_management/templates/home/page/welcome.html:7
-msgid ""
-"Clear follow-up helps every intern make meaningful progress during training."
-msgstr "Un suivi clair aide chaque stagiaire à progresser concrètement pendant sa formation."
-
-#: internship_management/templates/home/page/welcome.html:7
+#: internship_management/templates/home/page/welcome.html:154
 msgid "Example training perspective"
 msgstr "Exemple de point de vue sur la formation"
 
 #: internship_management/templates/invitation/invitation_accept.html:3
 #: internship_management/templates/invitation/invitation_email.html:2
 msgid "Accept invitation"
-msgstr ""
+msgstr "Accepter l'invitation"
 
 #: internship_management/templates/invitation/invitation_accept.html:4
 msgid "You’re invited"
-msgstr ""
+msgstr "Vous êtes invité"
 
 #: internship_management/templates/invitation/invitation_accept.html:4
 msgid "Join InPACE"
-msgstr ""
+msgstr "Rejoindre InPACE"
 
 #: internship_management/templates/invitation/invitation_accept.html:4
 msgid "You have been invited to join as"
-msgstr ""
+msgstr "Vous êtes invité à rejoindre la plateforme en tant que"
 
 #: internship_management/templates/invitation/invitation_accept.html:4
-#, fuzzy
-#| msgid "Add E-mail"
 msgid "Email"
-msgstr "Ajouter e-mail"
+msgstr "E-mail"
 
 #: internship_management/templates/invitation/invitation_accept.html:4
 #: internship_management/templates/invitation/invitation_detail.html:6
 #: internship_management/templates/invitation/invitation_list.html:14
 msgid "Expires"
-msgstr ""
+msgstr "Expire le"
 
 #: internship_management/templates/invitation/invitation_accept.html:4
 msgid "Accept and set up account"
-msgstr ""
+msgstr "Accepter et créer mon compte"
 
 #: internship_management/templates/invitation/invitation_detail.html:4
 #: internship_management/templates/invitation/invitation_detail.html:6
 msgid "Invitation details"
-msgstr ""
+msgstr "Détails de l'invitation"
 
 #: internship_management/templates/invitation/invitation_detail.html:6
 #: internship_management/templates/invitation/invite_user.html:9
 msgid "Back to invitations"
-msgstr ""
+msgstr "Retour aux invitations"
 
 #: internship_management/templates/invitation/invitation_detail.html:6
 #: internship_management/templates/invitation/invitation_list.html:14
-msgid "Status"
-msgstr ""
-
-#: internship_management/templates/invitation/invitation_detail.html:6
-#: internship_management/templates/invitation/invitation_list.html:14
-#: utils/enum.py:19
+#: utils/enum.py:26
 msgid "Expired"
-msgstr ""
+msgstr "Expirée"
 
 #: internship_management/templates/invitation/invitation_detail.html:6
 msgid "Invited by"
-msgstr ""
+msgstr "Invité par"
 
 #: internship_management/templates/invitation/invitation_detail.html:6
 #: internship_management/templates/invitation/invitation_list.html:14
+#: utils/enum.py:158
 msgid "Created"
-msgstr ""
+msgstr "Créée"
 
 #: internship_management/templates/invitation/invitation_detail.html:6
-#, fuzzy
-#| msgid "Re-send Verification"
 msgid "Resend invitation"
-msgstr "Renvoyer vérification"
+msgstr "Renvoyer l'invitation"
 
 #: internship_management/templates/invitation/invitation_detail.html:6
 msgid "Revoke invitation"
-msgstr ""
+msgstr "Révoquer l'invitation"
 
 #: internship_management/templates/invitation/invitation_email.html:2
 #: internship_management/templates/invitation/invitation_email_subject.txt:1
 msgid "You’re invited to join InPACE"
-msgstr ""
-
-#: internship_management/templates/invitation/invitation_email.html:2
-msgid "Hello"
-msgstr ""
+msgstr "Vous êtes invité à rejoindre InPACE"
 
 #: internship_management/templates/invitation/invitation_email.html:2
 msgid ""
 "An administrator has invited you to join the internship management platform "
 "as a"
 msgstr ""
+"Un administrateur vous invite à rejoindre la plateforme de gestion des "
+"stages en tant que"
 
 #: internship_management/templates/invitation/invitation_email.html:2
 msgid "This invitation expires on"
-msgstr ""
+msgstr "Cette invitation expire le"
 
 #: internship_management/templates/invitation/invitation_email.html:2
 msgid "If you were not expecting this invitation, you can ignore this email."
 msgstr ""
+"Si vous n'attendiez pas cette invitation, vous pouvez ignorer cet e-mail."
 
 #: internship_management/templates/invitation/invitation_expired.html:3
 msgid "Invitation expired"
-msgstr ""
+msgstr "Invitation expirée"
 
 #: internship_management/templates/invitation/invitation_expired.html:4
 msgid "Invitation has expired"
-msgstr ""
+msgstr "L'invitation a expiré"
 
 #: internship_management/templates/invitation/invitation_expired.html:4
 msgid ""
 "This invitation is no longer valid. Please ask the administrator to send a "
 "new invitation."
 msgstr ""
+"Cette invitation n'est plus valide. Demandez à l'administrateur de vous en "
+"envoyer une nouvelle."
 
 #: internship_management/templates/invitation/invitation_invalid.html:3
 msgid "Invalid invitation"
-msgstr ""
+msgstr "Invitation invalide"
 
 #: internship_management/templates/invitation/invitation_invalid.html:4
 msgid "Invitation is invalid"
-msgstr ""
+msgstr "L'invitation est invalide"
 
 #: internship_management/templates/invitation/invitation_invalid.html:4
 msgid ""
 "This invitation link cannot be found. Check the link or ask the "
 "administrator for help."
 msgstr ""
+"Ce lien d'invitation est introuvable. Vérifiez le lien ou demandez de l'aide"
+" à l'administrateur."
 
 #: internship_management/templates/invitation/invitation_list.html:4
 #: internship_management/templates/invitation/invitation_list.html:10
 msgid "Invitations"
-msgstr ""
+msgstr "Invitations"
 
 #: internship_management/templates/invitation/invitation_list.html:10
 msgid "Administration"
-msgstr ""
+msgstr "Administration"
 
 #: internship_management/templates/invitation/invitation_list.html:10
 msgid "Invite and manage future members of your internship community."
-msgstr ""
+msgstr "Invitez et gérez les futurs membres de votre communauté de stage."
 
 #: internship_management/templates/invitation/invitation_list.html:11
 #: internship_management/templates/invitation/invite_user.html:4
 msgid "Invite user"
-msgstr ""
+msgstr "Inviter un utilisateur"
 
 #: internship_management/templates/invitation/invitation_list.html:14
 msgid "Recipient"
-msgstr ""
+msgstr "Destinataire"
 
 #: internship_management/templates/invitation/invitation_list.html:14
 msgid "Role"
-msgstr ""
+msgstr "Rôle"
 
 #: internship_management/templates/invitation/invitation_list.html:14
 msgid "Action"
-msgstr ""
+msgstr "Action"
 
 #: internship_management/templates/invitation/invitation_list.html:14
 msgid "View"
-msgstr ""
+msgstr "Voir"
 
 #: internship_management/templates/invitation/invitation_list.html:14
 msgid "No invitations yet."
-msgstr ""
+msgstr "Aucune invitation pour l'instant."
 
 #: internship_management/templates/invitation/invitation_list.html:14
 msgid "Send your first invitation to get started."
-msgstr ""
+msgstr "Envoyez votre première invitation pour commencer."
 
 #: internship_management/templates/invitation/invitation_revoked.html:3
 msgid "Invitation revoked"
-msgstr ""
+msgstr "Invitation révoquée"
 
 #: internship_management/templates/invitation/invitation_revoked.html:4
 msgid "Invitation has been revoked"
-msgstr ""
+msgstr "L'invitation a été révoquée"
 
 #: internship_management/templates/invitation/invitation_revoked.html:4
 msgid ""
-"This invitation is no longer available. Please contact the administrator who "
-"sent it."
+"This invitation is no longer available. Please contact the administrator who"
+" sent it."
 msgstr ""
+"Cette invitation n'est plus disponible. Contactez l'administrateur qui l'a "
+"envoyée."
 
 #: internship_management/templates/invitation/invitation_setup.html:3
 msgid "Set up your account"
-msgstr ""
+msgstr "Créez votre compte"
 
 #: internship_management/templates/invitation/invitation_setup.html:4
-#, fuzzy
-#| msgid "Account"
 msgid "Account setup"
-msgstr "Compte"
+msgstr "Création du compte"
 
 #: internship_management/templates/invitation/invitation_setup.html:4
 msgid "Complete your account"
-msgstr ""
+msgstr "Complétez votre compte"
 
 #: internship_management/templates/invitation/invitation_setup.html:4
 msgid "Your invitation is for"
-msgstr ""
+msgstr "Votre invitation est destinée à"
 
 #: internship_management/templates/invitation/invitation_setup.html:4
 msgid "and is linked to"
-msgstr ""
+msgstr "et est liée à"
 
 #: internship_management/templates/invitation/invitation_setup.html:4
 msgid "Create account"
-msgstr ""
+msgstr "Créer le compte"
 
 #: internship_management/templates/invitation/invitation_success.html:3
 #: internship_management/templates/invitation/invitation_success.html:4
+#: utils/enum.py:92
 msgid "Invitation accepted"
-msgstr ""
+msgstr "Invitation acceptée"
 
 #: internship_management/templates/invitation/invitation_success.html:4
 msgid "Your account is ready. You can now access your InPACE dashboard."
 msgstr ""
+"Votre compte est prêt. Vous pouvez maintenant accéder à votre tableau de "
+"bord InPACE."
 
 #: internship_management/templates/invitation/invitation_success.html:4
 msgid "Go to dashboard"
-msgstr ""
+msgstr "Aller au tableau de bord"
 
 #: internship_management/templates/invitation/invite_user.html:11
 msgid "Invitation management"
-msgstr ""
+msgstr "Gestion des invitations"
 
 #: internship_management/templates/invitation/invite_user.html:12
 msgid "Invite a team member"
-msgstr ""
+msgstr "Inviter un membre de l'équipe"
 
 #: internship_management/templates/invitation/invite_user.html:13
 msgid ""
 "Choose the role now. The recipient cannot change it during account setup."
 msgstr ""
+"Choisissez le rôle maintenant. Le destinataire ne pourra pas le modifier "
+"lors de la création du compte."
 
 #: internship_management/templates/invitation/invite_user.html:19
-#, fuzzy
-#| msgid "Re-send Verification"
 msgid "Send invitation"
-msgstr "Renvoyer vérification"
+msgstr "Envoyer l'invitation"
 
-#: internship_management/training/models.py:41
-msgid "issue date"
+#: internship_management/templates/notifications/notification_list.html:12
+msgid "Tasks, reports, mentions and training updates that concern you."
 msgstr ""
+"Tâches, rapports, mentions et nouvelles de la formation qui vous concernent."
+
+#: internship_management/templates/notifications/notification_list.html:15
+msgid "Mark all as read"
+msgstr "Tout marquer comme lu"
+
+#: internship_management/templates/notifications/notification_list.html:27
+msgid "Unread"
+msgstr "Non lu"
+
+#: internship_management/templates/notifications/notification_list.html:31
+msgid "You have no notifications."
+msgstr "Vous n'avez aucune notification."
+
+#: internship_management/templates/projects/_project_sections.html:4
+#: internship_management/templates/tasks/task_list.html:4
+#: internship_management/templates/tasks/task_list.html:12 utils/enum.py:18
+msgid "Tasks"
+msgstr "Tâches"
+
+#: internship_management/templates/projects/_project_sections.html:7
+msgid "No tasks yet."
+msgstr "Aucune tâche pour l'instant."
+
+#: internship_management/templates/projects/project_detail.html:9
+msgid "Back to projects"
+msgstr "Retour aux projets"
+
+#: internship_management/templates/projects/project_detail.html:21
+#, python-format
+msgid "%(progress)s%% complete"
+msgstr "%(progress)s%% réalisé"
+
+#: internship_management/templates/projects/project_detail.html:23
+msgid "Objectives"
+msgstr "Objectifs"
+
+#: internship_management/templates/projects/project_detail.html:24
+msgid "Description"
+msgstr "Description"
+
+#: internship_management/templates/projects/project_detail.html:26
+msgid "Start"
+msgstr "Début"
+
+#: internship_management/templates/projects/project_detail.html:27
+msgid "Target end"
+msgstr "Fin prévue"
+
+#: internship_management/templates/projects/project_detail.html:28
+msgid "Coordinator"
+msgstr "Coordinateur"
+
+#: internship_management/templates/projects/project_detail.html:35
+msgid "Change status"
+msgstr "Changer le statut"
+
+#: internship_management/templates/projects/project_detail.html:43
+msgid "Participants"
+msgstr "Participants"
+
+#: internship_management/templates/projects/project_detail.html:48
+msgid "Remove"
+msgstr "Supprimer"
+
+#: internship_management/templates/projects/project_detail.html:51
+msgid "No participants yet."
+msgstr "Aucun participant pour l'instant."
+
+#: internship_management/templates/projects/project_detail.html:59
+#: internship_management/templates/training/group_detail.html:46
+msgid "Add"
+msgstr "Ajouter"
+
+#: internship_management/templates/projects/project_list.html:11
+#: internship_management/templates/tasks/task_list.html:11
+msgid "Work"
+msgstr "Travail"
+
+#: internship_management/templates/projects/project_list.html:15
+msgid "Hide archived"
+msgstr "Masquer les archivés"
+
+#: internship_management/templates/projects/project_list.html:15
+msgid "Show archived"
+msgstr "Afficher les archivés"
+
+#: internship_management/templates/projects/project_list.html:34
+msgid "No projects to show."
+msgstr "Aucun projet à afficher."
+
+#: internship_management/templates/reports/report_detail.html:4
+#: internship_management/templates/reports/report_form.html:4
+#: internship_management/templates/reports/report_form.html:11
+msgid "Daily report"
+msgstr "Rapport journalier"
+
+#: internship_management/templates/reports/report_detail.html:9
+#: internship_management/templates/reports/report_form.html:9
+msgid "Back to reports"
+msgstr "Retour aux rapports"
+
+#: internship_management/templates/reports/report_detail.html:15
+msgid "General report"
+msgstr "Rapport général"
+
+#: internship_management/templates/reports/report_detail.html:20
+msgid "Completed activities"
+msgstr "Activités réalisées"
+
+#: internship_management/templates/reports/report_detail.html:22
+msgid "Challenges"
+msgstr "Difficultés"
+
+#: internship_management/templates/reports/report_detail.html:23
+msgid "Pending work"
+msgstr "Travail en attente"
+
+#: internship_management/templates/reports/report_detail.html:24
+msgid "Next steps"
+msgstr "Prochaines étapes"
+
+#: internship_management/templates/reports/report_detail.html:27
+msgid "Edit and send"
+msgstr "Modifier et envoyer"
+
+#: internship_management/templates/reports/report_detail.html:30
+msgid "Feedback"
+msgstr "Retours"
+
+#: internship_management/templates/reports/report_detail.html:34
+msgid "No feedback yet."
+msgstr "Aucun retour pour l'instant."
+
+#: internship_management/templates/reports/report_form.html:12
+msgid "It goes to the person who follows the task or project you choose."
+msgstr "Il est envoyé à la personne qui suit la tâche ou le projet choisi."
+
+#: internship_management/templates/reports/report_form.html:24
+msgid "Save draft"
+msgstr "Enregistrer le brouillon"
+
+#: internship_management/templates/reports/report_form.html:25
+msgid "Send report"
+msgstr "Envoyer le rapport"
+
+#: internship_management/templates/reports/report_list.html:4
+#: internship_management/templates/reports/report_list.html:12
+msgid "Daily reports"
+msgstr "Rapports journaliers"
+
+#: internship_management/templates/reports/report_list.html:11
+msgid "Reporting"
+msgstr "Rapports"
+
+#: internship_management/templates/reports/report_list.html:14
+msgid "Write today's report"
+msgstr "Rédiger le rapport du jour"
+
+#: internship_management/templates/reports/report_list.html:17
+msgid "Received"
+msgstr "Reçus"
+
+#: internship_management/templates/reports/report_list.html:20
+#: internship_management/templates/reports/report_list.html:28
+msgid "General"
+msgstr "Général"
+
+#: internship_management/templates/reports/report_list.html:21
+msgid "No report received."
+msgstr "Aucun rapport reçu."
+
+#: internship_management/templates/reports/report_list.html:25
+msgid "Sent"
+msgstr "Envoyés"
+
+#: internship_management/templates/reports/report_list.html:29
+msgid "You have not written any report yet."
+msgstr "Vous n'avez encore rédigé aucun rapport."
+
+#: internship_management/templates/tasks/_task_rows.html:7
+msgid "due"
+msgstr "échéance"
+
+#: internship_management/templates/tasks/task_detail.html:14
+msgid "subtask"
+msgstr "sous-tâche"
+
+#: internship_management/templates/tasks/task_detail.html:22
+msgid "Cancelled:"
+msgstr "Annulée :"
+
+#: internship_management/templates/tasks/task_detail.html:24
+msgid "Assigned to"
+msgstr "Assignée à"
+
+#: internship_management/templates/tasks/task_detail.html:25
+msgid "Validator"
+msgstr "Validateur"
+
+#: internship_management/templates/tasks/task_detail.html:28
+msgid "Weight"
+msgstr "Poids"
+
+#: internship_management/templates/tasks/task_detail.html:37
+msgid "Subtasks"
+msgstr "Sous-tâches"
+
+#: internship_management/templates/tasks/task_detail.html:37
+msgid "Add subtask"
+msgstr "Ajouter une sous-tâche"
+
+#: internship_management/templates/tasks/task_detail.html:38
+msgid "No subtasks."
+msgstr "Aucune sous-tâche."
+
+#: internship_management/templates/tasks/task_detail.html:42
+msgid "Deadline proposals"
+msgstr "Propositions d'échéance"
+
+#: internship_management/templates/tasks/task_detail.html:45
+#: internship_management/templates/tasks/task_detail.html:63
+msgid "by"
+msgstr "par"
+
+#: internship_management/templates/tasks/task_detail.html:46
+msgid "No proposal yet."
+msgstr "Aucune proposition pour l'instant."
+
+#: internship_management/templates/tasks/task_detail.html:51
+#: internship_management/templates/training/assignment_detail.html:33
+msgid "Submissions"
+msgstr "Soumissions"
+
+#: internship_management/templates/tasks/task_detail.html:55
+msgid "No submission yet."
+msgstr "Aucune soumission pour l'instant."
+
+#: internship_management/templates/tasks/task_detail.html:60
+msgid "History"
+msgstr "Historique"
+
+#: internship_management/templates/tasks/task_detail.html:66
+#: internship_management/templates/training/program_detail.html:67
+msgid "Assignments"
+msgstr "Devoirs"
+
+#: internship_management/templates/tasks/task_detail.html:73
+msgid "Update progress"
+msgstr "Mettre à jour l'avancement"
+
+#: internship_management/templates/tasks/task_detail.html:74
+msgid "Submit the work"
+msgstr "Soumettre le travail"
+
+#: internship_management/templates/tasks/task_detail.html:74
+msgid "Submit for validation"
+msgstr "Soumettre pour validation"
+
+#: internship_management/templates/tasks/task_detail.html:75
+msgid "Propose a deadline"
+msgstr "Proposer une échéance"
+
+#: internship_management/templates/tasks/task_detail.html:75
+msgid "Propose"
+msgstr "Proposer"
+
+#: internship_management/templates/tasks/task_detail.html:78
+msgid "Review the submission"
+msgstr "Examiner la soumission"
+
+#: internship_management/templates/tasks/task_detail.html:78
+msgid "Record decision"
+msgstr "Enregistrer la décision"
+
+#: internship_management/templates/tasks/task_detail.html:81
+#, python-format
+msgid "Deadline proposed: %(value)s"
+msgstr "Échéance proposée : %(value)s"
+
+#: internship_management/templates/tasks/task_detail.html:81
+#: internship_management/templates/tasks/task_detail.html:92
+msgid "Decide"
+msgstr "Décider"
+
+#: internship_management/templates/tasks/task_detail.html:84
+msgid "Assign or reassign"
+msgstr "Assigner ou réassigner"
+
+#: internship_management/templates/tasks/task_detail.html:84
+msgid "Assign"
+msgstr "Assigner"
+
+#: internship_management/templates/tasks/task_detail.html:85
+msgid "Change the deadline"
+msgstr "Changer l'échéance"
+
+#: internship_management/templates/tasks/task_detail.html:85
+msgid "Change"
+msgstr "Changer"
+
+#: internship_management/templates/tasks/task_detail.html:86
+msgid "Cancel the task"
+msgstr "Annuler la tâche"
+
+#: internship_management/templates/tasks/task_detail.html:86
+msgid "Cancel task"
+msgstr "Annuler la tâche"
+
+#: internship_management/templates/tasks/task_detail.html:89
+msgid "Ask to reopen"
+msgstr "Demander la réouverture"
+
+#: internship_management/templates/tasks/task_detail.html:89
+msgid "Send request"
+msgstr "Envoyer la demande"
+
+#: internship_management/templates/tasks/task_detail.html:92
+#, python-format
+msgid "%(who)s asks to reopen: %(reason)s"
+msgstr "%(who)s demande la réouverture : %(reason)s"
+
+#: internship_management/templates/tasks/task_list.html:15
+msgid "New department task"
+msgstr "Nouvelle tâche de département"
+
+#: internship_management/templates/tasks/task_list.html:21
+msgid "Assigned to me"
+msgstr "Assignées à moi"
+
+#: internship_management/templates/tasks/task_list.html:22
+msgid "Nothing assigned to you."
+msgstr "Rien ne vous est assigné."
+
+#: internship_management/templates/tasks/task_list.html:25
+msgid "To validate"
+msgstr "À valider"
+
+#: internship_management/templates/tasks/task_list.html:26
+msgid "Nothing waiting for your validation."
+msgstr "Rien n'attend votre validation."
+
+#: internship_management/templates/tasks/task_list.html:30
+msgid "No overdue task."
+msgstr "Aucune tâche en retard."
+
+#: internship_management/templates/training/assignment_detail.html:13
+#: internship_management/templates/training/program_detail.html:45
+msgid "Assignment"
+msgstr "Devoir"
+
+#: internship_management/templates/training/assignment_detail.html:15
+#: internship_management/templates/training/program_detail.html:70
+msgid "Due"
+msgstr "Échéance"
+
+#: internship_management/templates/training/assignment_detail.html:21
+msgid "Close"
+msgstr "Clôturer"
+
+#: internship_management/templates/training/assignment_detail.html:22
+#: internship_management/templates/training/program_detail.html:46
+#: internship_management/templates/training/program_detail.html:58
+msgid "Publish"
+msgstr "Publier"
+
+#: internship_management/templates/training/assignment_detail.html:22
+msgid "Reopen"
+msgstr "Rouvrir"
+
+#: internship_management/templates/training/assignment_detail.html:28
+msgid "Download the brief"
+msgstr "Télécharger l'énoncé"
+
+#: internship_management/templates/training/assignment_detail.html:39
+#: internship_management/templates/training/program_detail.html:71
+#: utils/enum.py:53 utils/enum.py:124
+msgid "To do"
+msgstr "À faire"
+
+#: internship_management/templates/training/assignment_detail.html:42
+msgid "Handed in"
+msgstr "Rendus"
+
+#: internship_management/templates/training/assignment_detail.html:42
+msgid "late"
+msgstr "en retard"
+
+#: internship_management/templates/training/assignment_detail.html:44
+#: internship_management/templates/training/assignment_detail.html:65
+#: internship_management/training/forms.py:155
+msgid "File"
+msgstr "Fichier"
+
+#: internship_management/templates/training/assignment_detail.html:44
+#: internship_management/templates/training/assignment_detail.html:65
+#: internship_management/training/forms.py:160
+msgid "Link"
+msgstr "Lien"
+
+#: internship_management/templates/training/assignment_detail.html:51
+msgid "Save review"
+msgstr "Enregistrer l'évaluation"
+
+#: internship_management/templates/training/assignment_detail.html:56
+msgid "No intern in this group."
+msgstr "Aucun stagiaire dans ce groupe."
+
+#: internship_management/templates/training/assignment_detail.html:61
+#: internship_management/users/dashboards.py:236
+msgid "My work"
+msgstr "Mon travail"
+
+#: internship_management/templates/training/assignment_detail.html:64
+msgid "handed in"
+msgstr "rendu"
+
+#: internship_management/templates/training/assignment_detail.html:74
+msgid "Hand in again"
+msgstr "Rendre à nouveau"
+
+#: internship_management/templates/training/assignment_detail.html:74
+msgid "Hand in my work"
+msgstr "Rendre mon travail"
+
+#: internship_management/templates/training/assignment_detail.html:77
+msgid "This assignment is closed."
+msgstr "Ce devoir est clos."
+
+#: internship_management/templates/training/group_detail.html:9
+#: internship_management/templates/training/home.html:4
+#: internship_management/templates/training/home.html:12
+#: internship_management/training/apps.py:7
+msgid "Intern training"
+msgstr "Formation des stagiaires"
+
+#: internship_management/templates/training/group_detail.html:16
+msgid "Created on"
+msgstr "Créé le"
+
+#: internship_management/templates/training/group_detail.html:16
+#: internship_management/templates/training/home.html:55
+msgid "closed"
+msgstr "clos"
+
+#: internship_management/templates/training/group_detail.html:18
+#: internship_management/training/views.py:204
+msgid "Edit group"
+msgstr "Modifier le groupe"
+
+#: internship_management/templates/training/group_detail.html:24
+msgid "Training programs"
+msgstr "Programmes de formation"
+
+#: internship_management/templates/training/group_detail.html:25
+msgid "New program"
+msgstr "Nouveau programme"
+
+#: internship_management/templates/training/group_detail.html:30
+msgid "No training program yet."
+msgstr "Aucun programme de formation pour l'instant."
+
+#: internship_management/templates/training/group_detail.html:36
+msgid "Supervisors"
+msgstr "Superviseurs"
+
+#: internship_management/templates/training/group_detail.html:40
+#: internship_management/templates/training/group_detail.html:57
+msgid "End"
+msgstr "Terminer"
+
+#: internship_management/templates/training/group_detail.html:41
+msgid "No supervisor yet."
+msgstr "Aucun encadreur pour l'instant."
+
+#: internship_management/templates/training/group_detail.html:53
+msgid "Interns"
+msgstr "Stagiaires"
+
+#: internship_management/templates/training/group_detail.html:58
+msgid "No intern enrolled."
+msgstr "Aucun stagiaire inscrit."
+
+#: internship_management/templates/training/group_detail.html:63
+msgid "Enroll"
+msgstr "Inscrire"
+
+#: internship_management/templates/training/group_detail.html:67
+msgid "Former interns"
+msgstr "Anciens stagiaires"
+
+#: internship_management/templates/training/home.html:11
+#: internship_management/training/views.py:50
+#: internship_management/users/dashboards.py:183 utils/enum.py:20
+msgid "Training"
+msgstr "Formation"
+
+#: internship_management/templates/training/home.html:13
+msgid "Specialities, intern groups, their supervisors and training programs."
+msgstr ""
+"Spécialités, groupes de stagiaires, leurs encadreurs et programmes de "
+"formation."
+
+#: internship_management/templates/training/home.html:17
+#: internship_management/training/views.py:129
+msgid "New speciality"
+msgstr "Nouvelle spécialité"
+
+#: internship_management/templates/training/home.html:18
+#: internship_management/training/views.py:179
+msgid "New group"
+msgstr "Nouveau groupe"
+
+#: internship_management/templates/training/home.html:24
+#, python-format
+msgid "You are enrolled in %(group)s."
+msgstr "Vous êtes inscrit dans %(group)s."
+
+#: internship_management/templates/training/home.html:29
+#: internship_management/users/dashboards.py:229
+msgid "Groups I supervise"
+msgstr "Groupes que j'encadre"
+
+#: internship_management/templates/training/home.html:42
+msgid "inactive"
+msgstr "inactif"
+
+#: internship_management/templates/training/home.html:49
+msgid "Add a group"
+msgstr "Ajouter un groupe"
+
+#: internship_management/templates/training/home.html:55
+msgid "Since"
+msgstr "Depuis"
+
+#: internship_management/templates/training/home.html:56
+msgid "No group yet."
+msgstr "Aucun groupe pour l'instant."
+
+#: internship_management/templates/training/home.html:61
+msgid "Nothing to show yet."
+msgstr "Rien à afficher pour l'instant."
+
+#: internship_management/templates/training/program_detail.html:13
+msgid "Training program"
+msgstr "Programme de formation"
+
+#: internship_management/templates/training/program_detail.html:15
+msgid "designed by"
+msgstr "conçu par"
+
+#: internship_management/templates/training/program_detail.html:22
+msgid "Start program"
+msgstr "Démarrer le programme"
+
+#: internship_management/templates/training/program_detail.html:24
+msgid "Mark completed"
+msgstr "Marquer comme terminé"
+
+#: internship_management/templates/training/program_detail.html:29
+msgid ""
+"Interns will see this program once you start it, and only the modules, "
+"documents and assignments you publish."
+msgstr ""
+"Les stagiaires verront ce programme une fois démarré, et seulement les "
+"modules, documents et devoirs publiés."
+
+#: internship_management/templates/training/program_detail.html:37
+msgid "Module"
+msgstr "Module"
+
+#: internship_management/templates/training/program_detail.html:44
+msgid "Document"
+msgstr "Document"
+
+#: internship_management/templates/training/program_detail.html:53
+msgid "Documents"
+msgstr "Documents"
+
+#: internship_management/templates/training/program_detail.html:60
+msgid "Read"
+msgstr "Lire"
+
+#: internship_management/templates/training/program_detail.html:61
+msgid "Download"
+msgstr "Télécharger"
+
+#: internship_management/templates/training/program_detail.html:63
+msgid "No document."
+msgstr "Aucun document."
+
+#: internship_management/templates/training/program_detail.html:72
+msgid "No assignment."
+msgstr "Aucun devoir."
+
+#: internship_management/templates/training/program_detail.html:79
+msgid "No module yet."
+msgstr "Aucun module pour l'instant."
+
+#: internship_management/templates/training/program_detail.html:81
+msgid "Add a module"
+msgstr "Ajouter un module"
+
+#: internship_management/training/forms.py:54 utils/enum.py:11
+msgid "Intern"
+msgstr "Stagiaire"
+
+#: internship_management/training/forms.py:73
+msgid "Outcome"
+msgstr "Résultat"
+
+#: internship_management/training/forms.py:84
+msgid "Supervisor"
+msgstr "Encadreur"
+
+#: internship_management/training/forms.py:181
+#: internship_management/training/models.py:521
+msgid "Attach a file or give a link."
+msgstr "Joignez un fichier ou donnez un lien."
+
+#: internship_management/training/forms.py:188
+msgid "Ask for changes"
+msgstr "Demander des corrections"
+
+#: internship_management/training/forms.py:192
+msgid "Sticker"
+msgstr "Appréciation"
+
+#: internship_management/training/models.py:50
+#: internship_management/training/models.py:277
+#: internship_management/training/models.py:447
+msgid "slug"
+msgstr "identifiant"
+
+#: internship_management/training/models.py:56
+#: internship_management/training/models.py:86
+msgid "speciality"
+msgstr "spécialité"
 
 #: internship_management/training/models.py:57
-msgid "created by"
-msgstr ""
+msgid "specialities"
+msgstr "spécialités"
 
-#: internship_management/training/models.py:67
-#: internship_management/training/models.py:85
+#: internship_management/training/models.py:90
+msgid "created on"
+msgstr "créé le"
+
+#: internship_management/training/models.py:95
+#: internship_management/training/models.py:172
+#: internship_management/training/models.py:230
+#: internship_management/training/models.py:268
+msgid "group"
+msgstr "groupe"
+
+#: internship_management/training/models.py:96
+msgid "groups"
+msgstr "groupes"
+
+#: internship_management/training/models.py:129
+msgid "This group is closed."
+msgstr "Ce groupe est clos."
+
+#: internship_management/training/models.py:131
+msgid "Only interns can be enrolled in a group."
+msgstr "Seuls les stagiaires peuvent être inscrits dans un groupe."
+
+#: internship_management/training/models.py:137
+msgid "This intern is already enrolled in an active group."
+msgstr "Ce stagiaire est déjà inscrit dans un groupe actif."
+
+#: internship_management/training/models.py:149
+msgid "This person cannot supervise interns in this department."
+msgstr ""
+"Cette personne ne peut pas encadrer de stagiaires dans ce département."
+
+#: internship_management/training/models.py:152
+msgid "This person already supervises the group."
+msgstr "Cette personne encadre déjà ce groupe."
+
+#: internship_management/training/models.py:166
+#: internship_management/training/models.py:562
+msgid "intern"
+msgstr "stagiaire"
+
+#: internship_management/training/models.py:174
+msgid "enrolled on"
+msgstr "inscrit le"
+
+#: internship_management/training/models.py:185
+msgid "enrollment"
+msgstr "inscription"
+
+#: internship_management/training/models.py:186
+msgid "enrollments"
+msgstr "inscriptions"
+
+#: internship_management/training/models.py:210
+msgid "This enrollment has already ended."
+msgstr "Cette inscription est déjà terminée."
+
+#: internship_management/training/models.py:212
+msgid "Choose completed or withdrawn."
+msgstr "Choisissez terminé ou abandonné."
+
+#: internship_management/training/models.py:224
+msgid "supervisor"
+msgstr "encadreur"
+
+#: internship_management/training/models.py:233
+#: internship_management/training/models.py:280
+#: internship_management/users/models.py:249
+msgid "end date"
+msgstr "date de fin"
+
+#: internship_management/training/models.py:238
+msgid "supervision"
+msgstr "encadrement"
+
+#: internship_management/training/models.py:239
+msgid "supervisions"
+msgstr "encadrements"
+
+#: internship_management/training/models.py:274
+msgid "designer"
+msgstr "concepteur"
+
+#: internship_management/training/models.py:287
+#: internship_management/training/models.py:411
+#: internship_management/training/models.py:464
+msgid "published at"
+msgstr "publié le"
+
+#: internship_management/training/models.py:291
+#: internship_management/training/models.py:351
 msgid "training program"
-msgstr ""
+msgstr "programme de formation"
 
-#: internship_management/training/models.py:68
+#: internship_management/training/models.py:292
 msgid "training programs"
-msgstr ""
+msgstr "programmes de formation"
 
-#: internship_management/training/models.py:99
-msgid "order"
-msgstr ""
+#: internship_management/training/models.py:320
+msgid "The end date must come after the start date."
+msgstr "La date de fin doit suivre la date de début."
 
-#: internship_management/training/models.py:113
-#: internship_management/training/models.py:126
-#: internship_management/training/models.py:168
+#: internship_management/training/models.py:334
+#: internship_management/training/models.py:509
+msgid "This status change is not allowed."
+msgstr "Ce changement de statut n'est pas autorisé."
+
+#: internship_management/training/models.py:355
+msgid "position"
+msgstr "position"
+
+#: internship_management/training/models.py:365
+#: internship_management/training/models.py:393
+#: internship_management/training/models.py:444
+#: internship_management/users/models.py:39
 msgid "module"
-msgstr ""
+msgstr "module"
 
-#: internship_management/training/models.py:114
+#: internship_management/training/models.py:366
 msgid "modules"
-msgstr ""
+msgstr "modules"
 
-#: internship_management/training/models.py:135
-#: internship_management/training/models.py:181
+#: internship_management/training/models.py:396
 msgid "content"
-msgstr ""
+msgstr "contenu"
 
-#: internship_management/training/models.py:156
+#: internship_management/training/models.py:415
 msgid "document"
-msgstr ""
+msgstr "document"
 
-#: internship_management/training/models.py:157
+#: internship_management/training/models.py:416
 msgid "documents"
-msgstr ""
+msgstr "documents"
 
-#: internship_management/training/models.py:177
+#: internship_management/training/models.py:430
+msgid "Write some content or attach a file."
+msgstr "Rédigez un contenu ou joignez un fichier."
+
+#: internship_management/training/models.py:448
 msgid "instructions"
-msgstr ""
+msgstr "consignes"
 
-#: internship_management/training/models.py:193
+#: internship_management/training/models.py:457
 msgid "due date"
-msgstr ""
+msgstr "date limite"
 
-#: internship_management/training/models.py:214
+#: internship_management/training/models.py:468
+#: internship_management/training/models.py:556
+msgid "assignment"
+msgstr "devoir"
+
+#: internship_management/training/models.py:469
 msgid "assignments"
-msgstr ""
+msgstr "devoirs"
 
-#: internship_management/users/admin.py:35
+#: internship_management/training/models.py:519
+msgid "This assignment is not open for submissions."
+msgstr "Ce devoir n'accepte pas de rendu."
+
+#: internship_management/training/models.py:533
+msgid "Your work is already handed in."
+msgstr "Votre travail est déjà rendu."
+
+#: internship_management/training/models.py:570
+msgid "reviewed by"
+msgstr "évalué par"
+
+#: internship_management/training/models.py:589
+msgid "reviewed at"
+msgstr "évalué le"
+
+#: internship_management/training/models.py:590
+msgid "review comment"
+msgstr "commentaire d'évaluation"
+
+#: internship_management/training/models.py:592
+msgid "sticker"
+msgstr "appréciation"
+
+#: internship_management/training/models.py:601
+msgid "assignment submission"
+msgstr "rendu de devoir"
+
+#: internship_management/training/models.py:602
+msgid "assignment submissions"
+msgstr "rendus de devoirs"
+
+#: internship_management/training/models.py:628
+msgid "Only handed-in work can be reviewed."
+msgstr "Seul un travail rendu peut être évalué."
+
+#: internship_management/training/models.py:630
+msgid "Explain what must be improved."
+msgstr "Expliquez ce qui doit être amélioré."
+
+#: internship_management/training/views.py:124
+msgid "Speciality created."
+msgstr "Spécialité créée."
+
+#: internship_management/training/views.py:147
+msgid "Speciality updated."
+msgstr "Spécialité modifiée."
+
+#: internship_management/training/views.py:152
+msgid "Edit speciality"
+msgstr "Modifier la spécialité"
+
+#: internship_management/training/views.py:174
+msgid "Group created."
+msgstr "Groupe créé."
+
+#: internship_management/training/views.py:199
+msgid "Group updated."
+msgstr "Groupe modifié."
+
+#: internship_management/training/views.py:255
+msgid "Intern enrolled."
+msgstr "Stagiaire inscrit."
+
+#: internship_management/training/views.py:257
+msgid "Choose an intern without an active group."
+msgstr "Choisissez un stagiaire sans groupe actif."
+
+#: internship_management/training/views.py:275
+msgid "Enrollment ended."
+msgstr "Inscription terminée."
+
+#: internship_management/training/views.py:294
+msgid "Supervisor added."
+msgstr "Encadreur ajouté."
+
+#: internship_management/training/views.py:296
+msgid "Choose a supervisor."
+msgstr "Choisissez un encadreur."
+
+#: internship_management/training/views.py:310
+msgid "Supervision ended."
+msgstr "Encadrement terminé."
+
+#: internship_management/training/views.py:350
+msgid "Training program created."
+msgstr "Programme de formation créé."
+
+#: internship_management/training/views.py:355
+msgid "New training program"
+msgstr "Nouveau programme de formation"
+
+#: internship_management/training/views.py:367
+msgid "Training program updated."
+msgstr "Programme de formation modifié."
+
+#: internship_management/training/views.py:372
+msgid "Edit training program"
+msgstr "Modifier le programme de formation"
+
+#: internship_management/training/views.py:419
+msgid "Program status updated."
+msgstr "Statut du programme mis à jour."
+
+#: internship_management/training/views.py:432
+msgid "Module added."
+msgstr "Module ajouté."
+
+#: internship_management/training/views.py:437
+msgid "New module"
+msgstr "Nouveau module"
+
+#: internship_management/training/views.py:459
+msgid "Module updated."
+msgstr "Module modifié."
+
+#: internship_management/training/views.py:464
+msgid "Edit module"
+msgstr "Modifier le module"
+
+#: internship_management/training/views.py:474
+msgid "Module published."
+msgstr "Module publié."
+
+#: internship_management/training/views.py:489
+msgid "Document added."
+msgstr "Document ajouté."
+
+#: internship_management/training/views.py:494
+msgid "New document"
+msgstr "Nouveau document"
+
+#: internship_management/training/views.py:524
+msgid "Document updated."
+msgstr "Document modifié."
+
+#: internship_management/training/views.py:529
+msgid "Edit document"
+msgstr "Modifier le document"
+
+#: internship_management/training/views.py:539
+msgid "Document published."
+msgstr "Document publié."
+
+#: internship_management/training/views.py:551
+msgid "Assignment added."
+msgstr "Devoir ajouté."
+
+#: internship_management/training/views.py:556
+msgid "New assignment"
+msgstr "Nouveau devoir"
+
+#: internship_management/training/views.py:592
+msgid "Assignment updated."
+msgstr "Devoir modifié."
+
+#: internship_management/training/views.py:597
+msgid "Edit assignment"
+msgstr "Modifier le devoir"
+
+#: internship_management/training/views.py:636
+msgid "Assignment status updated."
+msgstr "Statut du devoir mis à jour."
+
+#: internship_management/training/views.py:661
+msgid "Work handed in."
+msgstr "Travail rendu."
+
+#: internship_management/training/views.py:686
+msgid "Review saved."
+msgstr "Évaluation enregistrée."
+
+#: internship_management/users/admin.py:41
 msgid "Personal info"
 msgstr "Personal info"
 
-#: internship_management/users/admin.py:36
-#, fuzzy
-#| msgid "Account"
+#: internship_management/users/admin.py:44
 msgid "Account role"
-msgstr "Compte"
+msgstr "Rôle du compte"
 
-#: internship_management/users/admin.py:38
-msgid "Permissions"
-msgstr "Permissions"
+#: internship_management/users/admin.py:46
+msgid "Platform access"
+msgstr "Accès à la plateforme"
 
 #: internship_management/users/admin.py:49
 msgid "Important dates"
@@ -908,351 +2793,564 @@ msgstr "Dates importantes"
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: internship_management/users/forms.py:137
-#: internship_management/users/tests/test_forms.py:41
-#, fuzzy
-#| msgid "This username has already been taken."
+#: internship_management/users/dashboards.py:68 utils/enum.py:168
+msgid "Reopen requested"
+msgstr "Réouverture demandée"
+
+#: internship_management/users/dashboards.py:69 utils/enum.py:85
+#: utils/enum.py:161
+msgid "Deadline proposed"
+msgstr "Échéance proposée"
+
+#: internship_management/users/dashboards.py:81
+msgid "Company overview"
+msgstr "Vue d'ensemble de l'entreprise"
+
+#: internship_management/users/dashboards.py:83
+msgid "Active projects"
+msgstr "Projets actifs"
+
+#: internship_management/users/dashboards.py:84
+#: internship_management/users/dashboards.py:297
+msgid "Open tasks"
+msgstr "Tâches ouvertes"
+
+#: internship_management/users/dashboards.py:86
+#: internship_management/users/dashboards.py:114
+msgid "Overdue tasks"
+msgstr "Tâches en retard"
+
+#: internship_management/users/dashboards.py:92
+msgid "Present today"
+msgstr "Présents aujourd'hui"
+
+#: internship_management/users/dashboards.py:110
+msgid "No active project."
+msgstr "Aucun projet actif."
+
+#: internship_management/users/dashboards.py:116
+msgid "Nothing is overdue."
+msgstr "Rien n'est en retard."
+
+#: internship_management/users/dashboards.py:120
+msgid "Pending invitations"
+msgstr "Invitations en attente"
+
+#: internship_management/users/dashboards.py:131
+msgid "No pending invitation."
+msgstr "Aucune invitation en attente."
+
+#: internship_management/users/dashboards.py:135
+msgid "Newest people"
+msgstr "Derniers arrivés"
+
+#: internship_management/users/dashboards.py:172
+#: internship_management/users/dashboards.py:320
+msgid "My tasks"
+msgstr "Mes tâches"
+
+#: internship_management/users/dashboards.py:174
+#: internship_management/users/dashboards.py:322
+msgid "No open task."
+msgstr "Aucune tâche ouverte."
+
+#: internship_management/users/dashboards.py:178
+msgid "Waiting for my review"
+msgstr "En attente de ma décision"
+
+#: internship_management/users/dashboards.py:188
+msgid "Nothing to review."
+msgstr "Rien à examiner."
+
+#: internship_management/users/dashboards.py:191
+#: internship_management/users/dashboards.py:242
+msgid "Reports to read"
+msgstr "Rapports à lire"
+
+#: internship_management/users/dashboards.py:201
+msgid "No new report."
+msgstr "Aucun nouveau rapport."
+
+#: internship_management/users/dashboards.py:215
+msgid "Membership requests"
+msgstr "Demandes d'adhésion"
+
+#: internship_management/users/dashboards.py:222
+msgid "No pending request."
+msgstr "Aucune demande en attente."
+
+#: internship_management/users/dashboards.py:238
+msgid "My open tasks"
+msgstr "Mes tâches ouvertes"
+
+#: internship_management/users/dashboards.py:240
+msgid "To review"
+msgstr "À examiner"
+
+#: internship_management/users/dashboards.py:287
+msgid "My internship"
+msgstr "Mon stage"
+
+#: internship_management/users/dashboards.py:290
+msgid "Training progress"
+msgstr "Progression de la formation"
+
+#: internship_management/users/dashboards.py:295
+#: internship_management/users/dashboards.py:307
+msgid "Assignments to do"
+msgstr "Devoirs à faire"
+
+#: internship_management/users/dashboards.py:299
+msgid "Attendance (30 days)"
+msgstr "Présence (30 jours)"
+
+#: internship_management/users/dashboards.py:316
+msgid "You are up to date."
+msgstr "Vous êtes à jour."
+
+#: internship_management/users/dashboards.py:326
+msgid "My recent reports"
+msgstr "Mes derniers rapports"
+
+#: internship_management/users/dashboards.py:338
+msgid "No report yet."
+msgstr "Aucun rapport pour l'instant."
+
+#: internship_management/users/dashboards.py:342
+msgid "My group"
+msgstr "Mon groupe"
+
+#: internship_management/users/dashboards.py:346
+#, python-format
+msgid "since %(d)s"
+msgstr "depuis le %(d)s"
+
+#: internship_management/users/dashboards.py:353
+msgid "You are not in a group yet."
+msgstr "Vous n'êtes encore dans aucun groupe."
+
+#: internship_management/users/forms.py:141
+#: internship_management/users/tests/test_forms.py:44
 msgid "This email has already been taken."
-msgstr "Ce nom d'utilisateur est déjà pris."
+msgstr "Cette adresse e-mail est déjà utilisée."
 
-#: internship_management/users/models.py:33
-msgid "Name of User"
-msgstr "Nom de l'utilisateur"
+#: internship_management/users/models.py:44
+msgid "permission"
+msgstr "permission"
 
-#: internship_management/users/models.py:40
-#, fuzzy
-#| msgid "E-mail Addresses"
-msgid "email address"
-msgstr "Adresses e-mail"
-
-#: internship_management/users/models.py:42
-#: internship_management/users/models.py:93
-#: internship_management/users/models.py:111
-msgid "phone number"
-msgstr ""
-
+#: internship_management/users/models.py:45
 #: internship_management/users/models.py:66
-msgid "code"
-msgstr ""
+#: internship_management/users/models.py:246
+msgid "permissions"
+msgstr "permissions"
 
-#: internship_management/users/models.py:69
-msgid "used"
-msgstr ""
+#: internship_management/users/models.py:72
+msgid "roles"
+msgstr "rôles"
 
-#: internship_management/users/models.py:74
-msgid "user"
-msgstr ""
-
-#: internship_management/users/models.py:90
-#: internship_management/users/models.py:108
-#, fuzzy
-#| msgid "Account"
-msgid "user account"
-msgstr "Compte"
-
-#: internship_management/users/models.py:97
-msgid "supervisors"
-msgstr ""
+#: internship_management/users/models.py:111
+msgid "email address"
+msgstr "adresse e-mail"
 
 #: internship_management/users/models.py:112
-msgid "date joined"
-msgstr ""
+msgid "first name"
+msgstr "prénom"
+
+#: internship_management/users/models.py:113
+msgid "last name"
+msgstr "nom"
+
+#: internship_management/users/models.py:114
+msgid "phone number"
+msgstr "téléphone"
 
 #: internship_management/users/models.py:115
-msgid "leaving date"
-msgstr ""
+msgid "job title"
+msgstr "poste"
 
-#: internship_management/users/models.py:119
-msgid "interns"
+#: internship_management/users/models.py:122
+msgid "deactivated at"
+msgstr "désactivé le"
+
+#: internship_management/users/models.py:132
+msgid "users"
+msgstr "utilisateurs"
+
+#: internship_management/users/models.py:225
+msgid "granted by"
+msgstr "accordée par"
+
+#: internship_management/users/models.py:231
+msgid "granted to"
+msgstr "accordée à"
+
+#: internship_management/users/models.py:240
+msgid "Leave empty for a company-wide delegation."
+msgstr "Laissez vide pour une délégation valable dans toute l'entreprise."
+
+#: internship_management/users/models.py:250
+msgid "granted at"
+msgstr "accordée le"
+
+#: internship_management/users/models.py:251
+msgid "revoked at"
+msgstr "révoquée le"
+
+#: internship_management/users/models.py:256
+msgid "delegation"
+msgstr "délégation"
+
+#: internship_management/users/models.py:257
+msgid "delegations"
+msgstr "délégations"
+
+#: internship_management/users/models.py:275
+msgid "A user cannot delegate to themselves."
+msgstr "Un utilisateur ne peut pas se déléguer à lui-même."
+
+#: internship_management/users/models.py:289
+#, python-format
+msgid "You cannot delegate permissions you do not hold: %(codes)s"
 msgstr ""
+"Vous ne pouvez pas déléguer des permissions que vous n'avez pas : %(codes)s"
+
+#: internship_management/users/models.py:325
+msgid "used"
+msgstr "utilisé"
 
 #: internship_management/users/tests/test_views.py:78
-#: internship_management/users/views.py:58
+#: internship_management/users/views.py:47
 msgid "Information successfully updated"
 msgstr "Informations mises à jour avec succès"
 
-#: utils/enum.py:6
-msgid "Admin"
-msgstr ""
+#: utils/enum.py:8
+msgid "Company manager"
+msgstr "Directeur"
 
-#: utils/enum.py:7 utils/enum.py:13
-msgid "Supervisor"
-msgstr ""
+#: utils/enum.py:10
+msgid "Employee"
+msgstr "Employé"
 
-#: utils/enum.py:8 utils/enum.py:12
-msgid "Intern"
-msgstr ""
+#: utils/enum.py:15
+msgid "Accounts"
+msgstr "Comptes"
 
-#: utils/enum.py:17
-msgid "Pending"
-msgstr ""
-
-#: utils/enum.py:18
-msgid "Accepted"
-msgstr ""
-
-#: utils/enum.py:20
-msgid "Cancelled"
-msgstr ""
-
-#: utils/enum.py:24 utils/enum.py:30 utils/enum.py:35 utils/enum.py:40
-#: utils/enum.py:60
-msgid "Draft"
-msgstr ""
-
-#: utils/enum.py:25
-msgid "Active"
-msgstr ""
-
-#: utils/enum.py:26
-msgid "Completed"
-msgstr ""
-
-#: utils/enum.py:31 utils/enum.py:36 utils/enum.py:41
-msgid "Published"
-msgstr ""
-
-#: utils/enum.py:42
-#, fuzzy
-#| msgid "Sign Up Closed"
-msgid "Closed"
-msgstr "Inscriptions closes"
-
-#: utils/enum.py:46
-msgid "To do"
-msgstr "À faire"
-
-#: utils/enum.py:47
-msgid "Ongoing"
-msgstr "En cours"
-
-#: utils/enum.py:48 utils/enum.py:61
-msgid "Submitted"
-msgstr "Soumis"
-
-#: utils/enum.py:49
-msgid "Validated"
-msgstr "Validé"
-
-#: utils/enum.py:50
-msgid "Rejected"
-msgstr "Rejeté"
-
-#: utils/enum.py:51
-msgid "Submission received"
-msgstr ""
-
-#: utils/enum.py:55
-msgid "Present"
-msgstr "Présent(e)"
-
-#: utils/enum.py:56
-msgid "Absent"
-msgstr ""
-
-#: utils/enum.py:62
-msgid "Reviewed"
-msgstr ""
-
-#: utils/enum.py:66
-msgid "Good"
-msgstr ""
-
-#: utils/enum.py:67
-msgid "Very good"
-msgstr ""
-
-#: utils/enum.py:68
-msgid "Needs improvement"
-msgstr ""
-
-#: utils/enum.py:69
-msgid "Excellent"
-msgstr ""
-
-#: utils/enum.py:73
-msgid "Module sent"
-msgstr ""
-
-#: utils/enum.py:74
-msgid "Document sent"
-msgstr ""
-
-#: utils/enum.py:75
-msgid "Assignment sent"
-msgstr ""
-
-#: utils/enum.py:76
-msgid "Submission validated"
-msgstr ""
-
-#: utils/enum.py:77
-msgid "Submission rejected"
-msgstr ""
-
-#: utils/enum.py:78
-msgid "Feedback received"
-msgstr ""
-
-#: utils/enum.py:79
-msgid "Daily report"
-msgstr ""
-
-msgid "Dashboard"
-msgstr "Tableau de bord"
-
-msgid "Sign out"
-msgstr "Se déconnecter"
-
-msgid "Interns"
-msgstr "Stagiaires"
-
-msgid "Supervisors"
-msgstr "Superviseurs"
-
-msgid "Departments"
-msgstr "Départements"
-
-msgid "Groups"
-msgstr "Groupes"
-
-msgid "Supervision"
-msgstr "Supervision"
-
+#: utils/enum.py:19
 msgid "Reports"
 msgstr "Rapports"
 
-msgid "My interns"
-msgstr "Mes stagiaires"
+#: utils/enum.py:24 utils/enum.py:96 utils/enum.py:139 utils/enum.py:146
+#: utils/enum.py:152
+msgid "Pending"
+msgstr "En attente"
 
-msgid "Training Program"
-msgstr "Programme de formation"
+#: utils/enum.py:25 utils/enum.py:140
+msgid "Accepted"
+msgstr "Acceptée"
 
-msgid "Assignments"
-msgstr "Devoirs"
+#: utils/enum.py:27 utils/enum.py:129 utils/enum.py:135 utils/enum.py:170
+msgid "Cancelled"
+msgstr "Annulée"
 
-msgid "Submissions"
-msgstr "Soumissions"
+#: utils/enum.py:31 utils/enum.py:37 utils/enum.py:42 utils/enum.py:47
+#: utils/enum.py:174
+msgid "Draft"
+msgstr "Brouillon"
 
-msgid "Attendance"
-msgstr "Présence"
+#: utils/enum.py:33 utils/enum.py:61 utils/enum.py:113 utils/enum.py:134
+msgid "Completed"
+msgstr "Terminé"
 
-msgid "Daily Reports"
-msgstr "Rapports quotidiens"
+#: utils/enum.py:38 utils/enum.py:43 utils/enum.py:48
+msgid "Published"
+msgstr "Publié"
 
-msgid "Module"
-msgstr "Module"
+#: utils/enum.py:49
+msgid "Closed"
+msgstr "Clos"
 
-msgid "Assignment"
-msgstr "Devoir"
+#: utils/enum.py:54 utils/enum.py:126 utils/enum.py:165 utils/enum.py:175
+msgid "Submitted"
+msgstr "Soumis"
 
-msgid "Daily Report"
-msgstr "Rapport quotidien"
+#: utils/enum.py:55 utils/enum.py:127 utils/enum.py:147 utils/enum.py:166
+msgid "Validated"
+msgstr "Validé"
 
-msgid "Profile"
-msgstr "Profil"
+#: utils/enum.py:56 utils/enum.py:98 utils/enum.py:128 utils/enum.py:148
+#: utils/enum.py:167
+msgid "Rejected"
+msgstr "Rejeté"
 
-msgid "Parameters"
-msgstr "Paramètres"
+#: utils/enum.py:62
+msgid "Withdrawn"
+msgstr "Abandonné"
 
-msgid "Welcome to your internship space. Keep going, your efforts matter!"
-msgstr "Bienvenue dans votre espace de stage. Continuez, vos efforts comptent !"
+#: utils/enum.py:66
+msgid "Present"
+msgstr "Présent(e)"
 
-msgid "Today"
-msgstr "Aujourd'hui"
+#: utils/enum.py:67
+msgid "Late"
+msgstr "En retard"
 
-msgid "You are currently"
-msgstr "Vous êtes actuellement"
+#: utils/enum.py:68
+msgid "Absent"
+msgstr "Absent"
 
-msgid "Summary"
-msgstr "Résumé"
+#: utils/enum.py:72
+msgid "Recorded by a manager"
+msgstr "Saisi par un responsable"
 
-msgid "Recent Activities"
-msgstr "Activités récentes"
+#: utils/enum.py:73
+msgid "Self check-in"
+msgstr "Pointage personnel"
 
-msgid "Your latest assignments and activity."
-msgstr "Vos derniers devoirs et activités."
+#: utils/enum.py:77
+msgid "Good"
+msgstr "Bien"
 
-msgid "View all"
-msgstr "Tout voir"
+#: utils/enum.py:78
+msgid "Very good"
+msgstr "Très bien"
 
-msgid "Title"
-msgstr "Titre"
+#: utils/enum.py:79
+msgid "Needs improvement"
+msgstr "À améliorer"
 
-msgid "Due date"
-msgstr "Date limite"
+#: utils/enum.py:80
+msgid "Excellent"
+msgstr "Excellent"
 
-msgid "Your recent activities will appear here when assignments are published."
-msgstr "Vos activités récentes apparaîtront ici lorsque les devoirs seront publiés."
+#: utils/enum.py:84
+msgid "Task assigned"
+msgstr "Tâche assignée"
 
-msgid "Admin Dashboard"
-msgstr "Tableau de bord administrateur"
+#: utils/enum.py:86 utils/enum.py:162
+msgid "Deadline confirmed"
+msgstr "Échéance confirmée"
 
-msgid "Monitor the internship platform and manage its users and groups."
-msgstr "Surveillez la plateforme de stages et gérez ses utilisateurs et ses groupes."
+#: utils/enum.py:87
+msgid "Work submitted"
+msgstr "Travail soumis"
 
-msgid "Platform status"
-msgstr "État de la plateforme"
+#: utils/enum.py:88
+msgid "Work reviewed"
+msgstr "Travail examiné"
 
-msgid "Supervisor Dashboard"
-msgstr "Tableau de bord superviseur"
+#: utils/enum.py:89
+msgid "Mentioned"
+msgstr "Mentionné"
 
-msgid "Manage interns, assignments, attendance, and reviews from here."
-msgstr "Gérez les stagiaires, les devoirs, les présences et les évaluations depuis cet espace."
+#: utils/enum.py:90
+msgid "Report received"
+msgstr "Rapport reçu"
 
-msgid "Assigned interns"
-msgstr "Stagiaires affectés"
+#: utils/enum.py:91
+msgid "Report feedback"
+msgstr "Retour sur rapport"
 
-msgid "Notifications"
-msgstr "Notifications"
+#: utils/enum.py:97 utils/enum.py:153
+msgid "Approved"
+msgstr "Approuvée"
 
-msgid "Updates about your internship activity."
-msgstr "Mises à jour concernant votre activité de stage."
+#: utils/enum.py:99
+msgid "Ended"
+msgstr "Terminée"
 
-msgid "Unread"
-msgstr "Non lu"
+#: utils/enum.py:103
+msgid "Low"
+msgstr "Faible"
 
-msgid "You have no notifications."
-msgstr "Vous n'avez aucune notification."
+#: utils/enum.py:104
+msgid "Medium"
+msgstr "Moyenne"
 
-msgid "Overall progress"
-msgstr "Progression globale"
+#: utils/enum.py:105
+msgid "High"
+msgstr "Haute"
 
-msgid "Pending assignments"
-msgstr "Devoirs en attente"
+#: utils/enum.py:106
+msgid "Critical"
+msgstr "Critique"
 
+#: utils/enum.py:110
+msgid "Planned"
+msgstr "Planifié"
 
-#~ msgid "Account Inactive"
-#~ msgstr "Compte inactif"
+#: utils/enum.py:112
+msgid "On hold"
+msgstr "En pause"
 
-#~ msgid "This account is inactive."
-#~ msgstr "Ce compte est inactif."
+#: utils/enum.py:114
+msgid "Archived"
+msgstr "Archivé"
+
+#: utils/enum.py:118
+msgid "Member"
+msgstr "Membre"
+
+#: utils/enum.py:119
+msgid "Lead"
+msgstr "Responsable"
+
+#: utils/enum.py:120
+msgid "Observer"
+msgstr "Observateur"
+
+#: utils/enum.py:125
+msgid "In progress"
+msgstr "En cours"
+
+#: utils/enum.py:133 utils/enum.py:160
+msgid "Reassigned"
+msgstr "Réassignée"
+
+#: utils/enum.py:141
+msgid "Modified"
+msgstr "Modifiée"
+
+#: utils/enum.py:142
+msgid "New proposal requested"
+msgstr "Nouvelle proposition demandée"
+
+#: utils/enum.py:154
+msgid "Refused"
+msgstr "Refusée"
+
+#: utils/enum.py:159
+msgid "Assigned"
+msgstr "Assignée"
+
+#: utils/enum.py:163
+msgid "Deadline changed"
+msgstr "Échéance modifiée"
+
+#: utils/enum.py:164
+msgid "Progress updated"
+msgstr "Avancement mis à jour"
+
+#: utils/enum.py:169
+msgid "Reopened"
+msgstr "Rouverte"
+
+#: utils/enum.py:176
+msgid "Acknowledged"
+msgstr "Pris en compte"
+
+#: utils/enum.py:177
+msgid "Clarification requested"
+msgstr "Précision demandée"
+
+#: utils/enum.py:182
+msgid "Clarification request"
+msgstr "Demande de précision"
+
+#~ msgid "Internship Management logo"
+#~ msgstr "Logo de la gestion des stages"
+
+#~ msgid ""
+#~ "Track attendance, intern follow-up and supervision with a clear view of "
+#~ "daily activity."
+#~ msgstr ""
+#~ "Suivez les présences, les stagiaires et la supervision grâce à une vue "
+#~ "claire de l'activité quotidienne."
+
+#~ msgid ""
+#~ "Organize interns, supervisors, groups and training activities in one shared "
+#~ "workspace."
+#~ msgstr ""
+#~ "Organisez les stagiaires, les superviseurs, les groupes et les activités de "
+#~ "formation dans un espace partagé."
+
+#~ msgid ""
+#~ "Follow assignments, validation, training progress and daily reports from "
+#~ "start to finish."
+#~ msgstr ""
+#~ "Suivez les devoirs, les validations, la progression de la formation et les "
+#~ "rapports quotidiens du début à la fin."
+
+#~ msgid ""
+#~ "A simple way to keep supervision, attendance and learning progress "
+#~ "connected."
+#~ msgstr ""
+#~ "Une façon simple de relier supervision, présence et progression de "
+#~ "l'apprentissage."
+
+#~ msgid ""
+#~ "Clear follow-up helps every intern make meaningful progress during training."
+#~ msgstr ""
+#~ "Un suivi clair aide chaque stagiaire à progresser concrètement pendant sa "
+#~ "formation."
+
+#~ msgid "Name of User"
+#~ msgstr "Nom de l'utilisateur"
+
+#, fuzzy
+#~ msgid "user account"
+#~ msgstr "Compte"
+
+#~ msgid "Ongoing"
+#~ msgstr "En cours"
+
+#~ msgid "Groups"
+#~ msgstr "Groupes"
+
+#~ msgid "Profile"
+#~ msgstr "Profil"
+
+#~ msgid "Parameters"
+#~ msgstr "Paramètres"
+
+#~ msgid "Welcome to your internship space. Keep going, your efforts matter!"
+#~ msgstr ""
+#~ "Bienvenue dans votre espace de stage. Continuez, vos efforts comptent !"
+
+#~ msgid "You are currently"
+#~ msgstr "Vous êtes actuellement"
+
+#~ msgid "Your latest assignments and activity."
+#~ msgstr "Vos derniers devoirs et activités."
+
+#~ msgid "Title"
+#~ msgstr "Titre"
+
+#~ msgid ""
+#~ "Your recent activities will appear here when assignments are published."
+#~ msgstr ""
+#~ "Vos activités récentes apparaîtront ici lorsque les devoirs seront publiés."
+
+#~ msgid "Admin Dashboard"
+#~ msgstr "Tableau de bord administrateur"
+
+#~ msgid "Monitor the internship platform and manage its users and groups."
+#~ msgstr ""
+#~ "Surveillez la plateforme de stages et gérez ses utilisateurs et ses groupes."
+
+#~ msgid "Supervisor Dashboard"
+#~ msgstr "Tableau de bord superviseur"
+
+#~ msgid "Manage interns, assignments, attendance, and reviews from here."
+#~ msgstr ""
+#~ "Gérez les stagiaires, les devoirs, les présences et les évaluations depuis "
+#~ "cet espace."
+
+#~ msgid "Updates about your internship activity."
+#~ msgstr "Mises à jour concernant votre activité de stage."
 
 #~ msgid "The following e-mail addresses are associated with your account:"
 #~ msgstr "Les adresses e-mail suivantes sont associées à votre compte :"
 
-#~ msgid "Verified"
-#~ msgstr "Vérifié"
-
 #~ msgid "Unverified"
 #~ msgstr "Non vérifié"
-
-#~ msgid "Primary"
-#~ msgstr "Primaire"
-
-#~ msgid "Make Primary"
-#~ msgstr "Changer Primaire"
-
-#~ msgid "Remove"
-#~ msgstr "Supprimer"
 
 #~ msgid "Warning:"
 #~ msgstr "Avertissement:"
 
 #~ msgid ""
-#~ "You currently do not have any e-mail address set up. You should really "
-#~ "add an e-mail address so you can receive notifications, reset your "
-#~ "password, etc."
+#~ "You currently do not have any e-mail address set up. You should really add "
+#~ "an e-mail address so you can receive notifications, reset your password, "
+#~ "etc."
 #~ msgstr ""
 #~ "Vous n'avez actuellement aucune adresse e-mail configurée. Vous devriez "
 #~ "ajouter une adresse e-mail pour reçevoir des notifications, réinitialiser "
@@ -1269,8 +3367,8 @@ msgstr "Devoirs en attente"
 
 #, python-format
 #~ msgid ""
-#~ "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an e-"
-#~ "mail address for user %(user_display)s."
+#~ "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an e-mail "
+#~ "address for user %(user_display)s."
 #~ msgstr ""
 #~ "Veuillez confirmer que <a href=\"mailto:%(email)s\">%(email)s</a> est un "
 #~ "e-mail adresse de l'utilisateur %(user_display)s."
@@ -1283,17 +3381,17 @@ msgstr "Devoirs en attente"
 #~ "This e-mail confirmation link expired or is invalid. Please <a "
 #~ "href=\"%(email_url)s\">issue a new e-mail confirmation request</a>."
 #~ msgstr ""
-#~ "Ce lien de confirmation par e-mail a expiré ou n'est pas valide. "
-#~ "Veuillez<a href=\"%(email_url)s\">émettre une nouvelle demande de "
-#~ "confirmation par e-mail</a>."
+#~ "Ce lien de confirmation par e-mail a expiré ou n'est pas valide. Veuillez<a "
+#~ "href=\"%(email_url)s\">émettre une nouvelle demande de confirmation par "
+#~ "e-mail</a>."
 
 #~ msgid "Please sign in with one of your existing third party accounts:"
 #~ msgstr "Veuillez vous connecter avec l'un de vos comptes tiers existants :"
 
 #, python-format
 #~ msgid ""
-#~ "Or, <a href=\"%(signup_url)s\">sign up</a> for a %(site_name)s account "
-#~ "and sign in below:"
+#~ "Or, <a href=\"%(signup_url)s\">sign up</a> for a %(site_name)s account and "
+#~ "sign in below:"
 #~ msgstr ""
 #~ "Ou, <a href=\"%(signup_url)s\">créez</a> un compte %(site_name)s et "
 #~ "connectez-vous ci-dessous :"
@@ -1315,15 +3413,12 @@ msgstr "Devoirs en attente"
 #~ msgid "Are you sure you want to sign out?"
 #~ msgstr "Êtes-vous certain de vouloir vous déconnecter?"
 
-#~ msgid "Change Password"
-#~ msgstr "Changer le mot de passe"
-
 #~ msgid "Password Reset"
 #~ msgstr "Réinitialisation du mot de passe"
 
 #~ msgid ""
-#~ "Forgotten your password? Enter your e-mail address below, and we'll send "
-#~ "you an e-mail allowing you to reset it."
+#~ "Forgotten your password? Enter your e-mail address below, and we'll send you"
+#~ " an e-mail allowing you to reset it."
 #~ msgstr ""
 #~ "Mot de passe oublié? Entrez votre adresse e-mail ci-dessous, et nous vous "
 #~ "enverrons un e-mail vous permettant de le réinitialiser."
@@ -1354,16 +3449,15 @@ msgstr "Devoirs en attente"
 #~ msgstr ""
 #~ "Le lien de réinitialisation du mot de passe n'était pas valide, peut-être "
 #~ "parce qu'il a déjà été utilisé. Veuillez faire une <a "
-#~ "href=\"%(passwd_reset_url)s\"> nouvelle demande de réinitialisation de "
-#~ "mot de passe</a>."
+#~ "href=\"%(passwd_reset_url)s\"> nouvelle demande de réinitialisation de mot "
+#~ "de passe</a>."
 
 #~ msgid "Signup"
 #~ msgstr "S'inscrire"
 
 #, python-format
 #~ msgid ""
-#~ "Already have an account? Then please <a href=\"%(login_url)s\">sign in</"
-#~ "a>."
+#~ "Already have an account? Then please <a href=\"%(login_url)s\">sign in</a>."
 #~ msgstr ""
 #~ "Vous avez déjà un compte? Alors veuillez <a href=\"%(login_url)s\">vous "
 #~ "connecter</a>."
@@ -1375,13 +3469,13 @@ msgstr "Devoirs en attente"
 #~ msgstr "Vérifiez votre adresse e-mail"
 
 #~ msgid ""
-#~ "We have sent an e-mail to you for verification. Follow the link provided "
-#~ "to finalize the signup process. Please contact us if you do not receive "
-#~ "it within a few minutes."
+#~ "We have sent an e-mail to you for verification. Follow the link provided to "
+#~ "finalize the signup process. Please contact us if you do not receive it "
+#~ "within a few minutes."
 #~ msgstr ""
 #~ "Nous vous avons envoyé un e-mail pour vérification. Suivez le lien fourni "
-#~ "pour finalisez le processus d'inscription. Veuillez nous contacter si "
-#~ "vous ne le recevez pas d'ici quelques minutes."
+#~ "pour finalisez le processus d'inscription. Veuillez nous contacter si vous "
+#~ "ne le recevez pas d'ici quelques minutes."
 
 #~ msgid ""
 #~ "This part of the site requires us to verify that\n"
@@ -1398,14 +3492,13 @@ msgstr "Devoirs en attente"
 #~ "contact us if you do not receive it within a few minutes."
 #~ msgstr ""
 #~ "Nous vous avons envoyé un e-mail pour\n"
-#~ "vérification. Veuillez cliquer sur le lien contenu dans cet e-mail. "
-#~ "Veuillez nous\n"
+#~ "vérification. Veuillez cliquer sur le lien contenu dans cet e-mail. Veuillez nous\n"
 #~ "contacter si vous ne le recevez pas d'ici quelques minutes."
 
 #, python-format
 #~ msgid ""
-#~ "<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change "
-#~ "your e-mail address</a>."
+#~ "<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your "
+#~ "e-mail address</a>."
 #~ msgstr ""
 #~ "<strong>Remarque :</strong> vous pouvez toujours <a "
 #~ "href=\"%(email_url)s\">changer votre e-adresse e-mail</a>."

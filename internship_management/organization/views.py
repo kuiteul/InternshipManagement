@@ -53,7 +53,7 @@ def _decorate(invitation):
 def _invitation_context(invitation):
     return {
         "invitation": _decorate(invitation),
-        "role_label": invitation.role.name,
+        "role_label": invitation.role.get_code_display(),
     }
 
 
