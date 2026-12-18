@@ -48,6 +48,8 @@ coverage.xml
 
 # Translations
 *.mo
+# Committed so French works on machines without gettext (Windows dev).
+!locale/fr_FR/LC_MESSAGES/django.mo
 *.pot
 
 # Django stuff:

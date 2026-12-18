@@ -279,3 +279,28 @@ def test_department_task_and_pages_render(client, setup):
     assert client.get(setup["project"].get_absolute_url()).status_code == HTTPStatus.OK
     url = reverse("tasks:create") + f"?department={setup['eng'].pk}"
     assert client.get(url).status_code == HTTPStatus.OK
+
+
+def test_dashboard_lists_deadline_proposals_for_the_validator(client, setup):
+    s = setup
+    task = new_task(s, title="Footer")
+    task.assign(s["intern"], by=s["manager"])
+    task.propose_deadline(s["intern"], hours=8, justification="One day")
+    client.force_login(s["manager"])
+    response = client.get(reverse("users:dashboard"))
+    review = next(
+        p for p in response.context["panels"] if p["title"] == "Waiting for my review"
+    )
+    assert [i["label"] for i in review["items"]] == ["Footer"]
+    assert review["items"][0]["badge"] == "Deadline proposed"
+    assert response.context["stats"][2]["value"] == 1
+
+
+def test_sidebar_marks_the_current_section(client, setup):
+    client.force_login(setup["manager"])
+    response = client.get(reverse("tasks:list"))
+    html = response.content.decode()
+    tasks_link = html.split(f'href="{reverse("tasks:list")}"', 1)[1].split(">", 1)[0]
+    assert "dashboard-nav-active" in tasks_link
+    assert 'aria-current="page"' in tasks_link
+    assert "data-sidebar-open" in html

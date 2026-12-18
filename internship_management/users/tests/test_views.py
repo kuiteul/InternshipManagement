@@ -120,3 +120,15 @@ def test_dashboard_renders_for_every_role(client, role_code):
     response = client.get(reverse("users:dashboard"))
     assert response.status_code == 200  # noqa: PLR2004
     assert len(response.context["stats"]) == 4  # noqa: PLR2004
+
+
+def test_dashboard_is_translated_into_french(client):
+    from internship_management.users.models import Role  # noqa: PLC0415
+    from internship_management.users.tests.factories import UserFactory  # noqa: PLC0415
+
+    user = UserFactory.create(role=Role.get("DEPARTMENT_MANAGER"))
+    client.force_login(user)
+    client.cookies["django_language"] = "fr-fr"
+    html = client.get(reverse("users:dashboard")).content.decode()
+    assert "Mes tâches ouvertes" in html
+    assert "Chef de département" in html
